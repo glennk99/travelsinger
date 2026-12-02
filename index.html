@@ -237,18 +237,11 @@ section{scroll-margin-top:76px}
 .gallery h2{color:var(--maroon);margin-bottom:2.5rem}
 .gallery-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;grid-auto-flow:dense;gap:1rem}
 .gallery-grid li{border-radius:18px;overflow:hidden;background:var(--paper)}
-.gallery-grid li:nth-child(1){grid-row:span 2}
-.gallery-grid li:nth-child(5){grid-column:span 2}
-.gallery-grid li:nth-child(6){grid-row:span 2}
-.gallery-grid li:nth-child(1) img{object-position:50% 70%}
-.gallery-grid li:nth-child(2) img{object-position:50% 60%}
-.gallery-grid li:nth-child(3) img{object-position:50% 35%}
-.gallery-grid li:nth-child(4) img{object-position:50% 30%}
-.gallery-grid li:nth-child(5) img{object-position:50% 28%}
-.gallery-grid li:nth-child(6) img{object-position:50% 30%}
-.gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gallery-grid li.tall{grid-row:span 2}
+.gallery-grid li.wide{grid-column:span 2}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);transition:transform .8s var(--ease)}
 .gallery-grid li:hover img{transform:scale(1.05)}
-@media (max-width:760px){.gallery{padding:4.5rem 0}.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gallery-grid li:nth-child(5){grid-column:auto}.gallery-grid li:nth-child(6){grid-row:auto;grid-column:span 2}}
+@media (max-width:760px){.gallery{padding:4.5rem 0}.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gallery-grid li.wide{grid-column:auto}.gallery-grid li.wide-m{grid-column:span 2}}
 
 /* Reviews */
 .review{padding:7rem 0;background:var(--white)}
@@ -740,17 +733,27 @@ footer{background:var(--maroon-dk);color:var(--paper)}
   </div>
 
   <!-- ============ GALLERY ============ -->
-  <!-- TRIP PHOTOS: save up to 6 photos as images/trip-1.jpg to images/trip-6.jpg. Missing ones are skipped, and the section stays hidden until at least one exists. -->
+  <!-- TRIP PHOTOS: photos are images/trip-1.jpg to images/trip-16.jpg. Add a list item per photo; class "tall" spans two rows, "wide" two columns. Missing ones are skipped, and the section stays hidden until at least one exists. -->
   <section class="gallery" id="gallery" aria-labelledby="gallery-h" hidden>
     <div class="wrap">
       <h2 class="glide" id="gallery-h">On the road</h2>
       <ul class="gallery-grid">
-        <li><img src="images/trip-1.jpg" alt="Damith with guests at Coconut Tree Hill, Mirissa"></li>
-        <li><img src="images/trip-2.jpg" alt="Guests on safari with a wild elephant behind them"></li>
-        <li><img src="images/trip-3.jpg" alt="Damith with a family at a hill country viewpoint"></li>
-        <li><img src="images/trip-4.jpg" alt="A roadside king coconut stop with guests"></li>
-        <li><img src="images/trip-5.jpg" alt="Lunch stop with guests"></li>
-        <li><img src="images/trip-6.jpg" alt="Damith meeting guests at the airport"></li>
+        <li class="tall" style="--focus:50% 70%"><img src="images/trip-1.jpg" alt="Damith with guests at Coconut Tree Hill, Mirissa" decoding="async"></li>
+        <li style="--focus:50% 60%"><img src="images/trip-2.jpg" alt="Guests on safari with a wild elephant behind them" decoding="async"></li>
+        <li style="--focus:50% 35%"><img src="images/trip-3.jpg" alt="Damith with a family at a hill country viewpoint" decoding="async"></li>
+        <li style="--focus:50% 30%"><img src="images/trip-4.jpg" alt="A roadside king coconut stop with guests" decoding="async"></li>
+        <li class="wide" style="--focus:50% 28%"><img src="images/trip-5.jpg" alt="Lunch stop with guests" decoding="async"></li>
+        <li class="tall" style="--focus:50% 30%"><img src="images/trip-6.jpg" alt="Damith meeting guests at the airport" decoding="async"></li>
+        <li class="tall" style="--focus:50% 60%"><img src="images/trip-11.jpg" alt="Damith with guests by the lake below Sigiriya rock" decoding="async"></li>
+        <li class="wide-m" style="--focus:50% 60%"><img src="images/trip-8.jpg" alt="A herd of wild elephants grazing, calves among them" decoding="async"></li>
+        <li class="tall" style="--focus:50% 40%"><img src="images/trip-14.jpg" alt="Damith with a couple at a waterfall viewpoint in the hill country" decoding="async"></li>
+        <li style="--focus:50% 45%"><img src="images/trip-12.jpg" alt="Damith with guests in a safari jeep" decoding="async"></li>
+        <li class="tall" style="--focus:50% 40%"><img src="images/trip-9.jpg" alt="Guests sharing a rice and curry lunch with Damith" decoding="async"></li>
+        <li style="--focus:50% 55%"><img src="images/trip-13.jpg" alt="Damith meeting two guests at the Welcome to Sri Lanka sign" decoding="async"></li>
+        <li class="tall" style="--focus:50% 35%"><img src="images/trip-16.jpg" alt="A guest's selfie with Damith paddling a canoe" decoding="async"></li>
+        <li class="tall" style="--focus:50% 45%"><img src="images/trip-7.jpg" alt="Damith welcoming two guests at the airport" decoding="async"></li>
+        <li style="--focus:50% 55%"><img src="images/trip-15.jpg" alt="Damith with guests on the grass beside a lake" decoding="async"></li>
+        <li style="--focus:50% 45%"><img src="images/trip-10.jpg" alt="Two guests at a table of clay-pot curries and fruit" decoding="async"></li>
       </ul>
     </div>
   </section>
