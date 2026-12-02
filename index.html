@@ -233,6 +233,7 @@ section{scroll-margin-top:76px}
 
 /* Gallery */
 .gallery{padding:6.5rem 0;background:var(--white)}
+.meet + .gallery{padding-top:1.5rem}
 .gallery h2{color:var(--maroon);margin-bottom:2.5rem}
 .gallery-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;grid-auto-flow:dense;gap:1rem}
 .gallery-grid li{border-radius:18px;overflow:hidden;background:var(--paper)}
@@ -738,6 +739,22 @@ footer{background:var(--maroon-dk);color:var(--paper)}
     <div class="row"><span>Trincomalee</span><span>Arugam Bay</span><span>Jaffna</span><span>Anuradhapura</span><span>Polonnaruwa</span><span>Bentota</span><span aria-hidden="true">Trincomalee</span><span aria-hidden="true">Arugam Bay</span><span aria-hidden="true">Jaffna</span></div>
   </div>
 
+  <!-- ============ GALLERY ============ -->
+  <!-- TRIP PHOTOS: save up to 6 photos as images/trip-1.jpg to images/trip-6.jpg. Missing ones are skipped, and the section stays hidden until at least one exists. -->
+  <section class="gallery" id="gallery" aria-labelledby="gallery-h" hidden>
+    <div class="wrap">
+      <h2 class="glide" id="gallery-h">On the road</h2>
+      <ul class="gallery-grid">
+        <li><img src="images/trip-1.jpg" alt="Damith with guests at Coconut Tree Hill, Mirissa"></li>
+        <li><img src="images/trip-2.jpg" alt="Guests on safari with a wild elephant behind them"></li>
+        <li><img src="images/trip-3.jpg" alt="Damith with a family at a hill country viewpoint"></li>
+        <li><img src="images/trip-4.jpg" alt="A roadside king coconut stop with guests"></li>
+        <li><img src="images/trip-5.jpg" alt="Lunch stop with guests"></li>
+        <li><img src="images/trip-6.jpg" alt="Damith meeting guests at the airport"></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ============ PLACES ============ -->
   <section class="places" id="places" aria-labelledby="places-h">
     <div class="wrap">
@@ -793,22 +810,6 @@ footer{background:var(--maroon-dk);color:var(--paper)}
           <li class="act-card c4"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 26 H44 V40 a12 12 0 0 1 -12 12 H26 a12 12 0 0 1 -12 -12 Z M44 30 h4 a6 6 0 0 1 0 12 h-5 M22 20 c-2 -3 2 -5 0 -8 M30 20 c-2 -3 2 -5 0 -8 M10 58 H48"/></svg><h3>Tea factory visit</h3><p>See how Ceylon tea is picked and made.</p></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ GALLERY ============ -->
-  <!-- TRIP PHOTOS: save up to 6 photos as images/trip-1.jpg to images/trip-6.jpg. Missing ones are skipped, and the section stays hidden until at least one exists. -->
-  <section class="gallery" id="gallery" aria-labelledby="gallery-h" hidden>
-    <div class="wrap">
-      <h2 class="glide" id="gallery-h">On the road</h2>
-      <ul class="gallery-grid">
-        <li><img src="images/trip-1.jpg" alt="Damith with guests at Coconut Tree Hill, Mirissa"></li>
-        <li><img src="images/trip-2.jpg" alt="Guests on safari with a wild elephant behind them"></li>
-        <li><img src="images/trip-3.jpg" alt="Damith with a family at a hill country viewpoint"></li>
-        <li><img src="images/trip-4.jpg" alt="A roadside king coconut stop with guests"></li>
-        <li><img src="images/trip-5.jpg" alt="Lunch stop with guests"></li>
-        <li><img src="images/trip-6.jpg" alt="Damith meeting guests at the airport"></li>
-      </ul>
     </div>
   </section>
 
