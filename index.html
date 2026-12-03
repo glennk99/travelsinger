@@ -353,12 +353,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .pick-tiles .chip input:checked + span svg{color:var(--gold)}
 .pick-tiles .chip input:checked + span small{color:rgba(255,255,255,.8)}
 .pick-tiles .chip input:checked + span::after{border-color:var(--gold);background-color:var(--maroon);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23FFBE29' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.pick-pills{display:flex;flex-wrap:wrap;gap:.5rem}
-.pick-pills .chip > span{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem .95rem;border-radius:999px;border:2px solid #E9CF92;background:var(--bg);font-weight:500;font-size:.98rem}
-.pick-pills .chip > span::before{content:"+";font-weight:700;color:var(--maroon)}
-.pick-pills .chip input:checked + span{background:var(--maroon);border-color:var(--maroon);color:var(--white)}
-.pick-pills .chip input:checked + span::before{content:"\2713";color:var(--gold)}
-@media (max-width:760px){.pick-tiles{grid-template-columns:1fr 1fr}.pick-tiles .unsure{grid-column:1 / -1}.pick-tiles .unsure > span{flex-direction:row;align-items:center;justify-content:flex-start;min-height:0;gap:.9rem}.pick-pills{gap:.4rem}.pick-pills .chip > span{padding:.4rem .75rem;font-size:.9rem;gap:.35rem}}
+@media (max-width:760px){.pick-tiles{grid-template-columns:1fr 1fr}.pick-tiles .chip > span{min-height:104px}}
 .my-trip{padding:1rem 1.1rem;border-radius:18px;background:var(--maroon);color:var(--white)}
 .my-trip h4{margin:0 0 .55rem;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em;color:var(--gold)}
 .my-trip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
@@ -1048,14 +1043,14 @@ footer{background:var(--maroon-dk);color:var(--paper)}
         </fieldset>
         <fieldset>
           <legend>Add some extras</legend>
-          <div class="pick-pills">
-            <label class="chip"><input type="checkbox" name="extra" value="Whale watching"><span>Whale watching</span></label>
-            <label class="chip"><input type="checkbox" name="extra" value="Ayurveda massage"><span>Ayurveda massage</span></label>
-            <label class="chip"><input type="checkbox" name="extra" value="Train tickets"><span>Train tickets</span></label>
-            <label class="chip"><input type="checkbox" name="extra" value="Cooking class"><span>Cooking class</span></label>
-            <label class="chip"><input type="checkbox" name="extra" value="Local food stops"><span>Local food stops</span></label>
-            <label class="chip"><input type="checkbox" name="extra" value="Surf lessons"><span>Surf lessons</span></label>
-            <label class="chip"><input type="checkbox" name="extra" value="Tea factory visit"><span>Tea factory visit</span></label>
+          <div class="pick-tiles">
+            <label class="chip"><input type="checkbox" name="extra" value="Whale watching"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 28c0-6 6-10 14-10 9 0 15 5 17 10l6-6v12l-6-3c-3 6-9 9-17 9C10 40 5 35 5 28zM17 14v-5M17 9c-1.5-2-3.5-2-5-1M17 9c1.5-2 3.5-2 5-1M5 45c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="27" r="1.6" fill="currentColor"/></svg><em>Whale watching</em></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Ayurveda massage"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 38c-5-4-7-10-5-18 4 3 6 9 5 18zM24 38c5-4 7-10 5-18-4 3-6 9-5 18zM24 38c-8 0-14-4-16-10 6 0 12 3 16 10zM24 38c8 0 14-4 16-10-6 0-12 3-16 10zM12 43h24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Ayurveda massage</em></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Train tickets"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 15h34v6a3 3 0 0 0 0 6v6H7v-6a3 3 0 0 0 0-6zM13 21h11M13 27h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16v16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3.5"/></svg><em>Train tickets</em></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Cooking class"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 23h28v11a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6zM6 23h36M18 9c-2 2.5 2 4 0 7M24 9c-2 2.5 2 4 0 7M30 9c-2 2.5 2 4 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Cooking class</em></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Local food stops"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25h34a17 15 0 0 1-34 0zM13 25c1-6 6-9 11-9s10 3 11 9M18 41h12M30 10l-6 8M36 12l-9 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Local food stops</em></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Surf lessons"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39c-5-5 1-17 11-25 7-5 13-6 13-6s1 6-4 13c-8 10-15 23-20 18zM15 37l20-25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 44c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Surf lessons</em></span></label>
+            <label class="chip"><input type="checkbox" name="extra" value="Tea factory visit"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 41V25l10 6v-6l10 6v-6l8 5V9h6v32zM4 41h40M12 35h4M20 35h4M28 35h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Tea factory visit</em></span></label>
           </div>
         </fieldset>
         <div class="my-trip" id="my-trip" aria-live="polite">
