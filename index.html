@@ -845,7 +845,7 @@ footer{background:var(--maroon-dk);color:var(--paper)}
         <li data-cat="guests" style="--focus:50% 28%"><button type="button" aria-label="View photo: Lunch stop with guests"><img src="images/thumbs/trip-5.webp" data-full="images/trip-5.jpg" alt="Lunch stop with guests" decoding="async" loading="lazy"></button></li>
         <li data-cat="guests" style="--focus:50% 45%"><button type="button" aria-label="View photo: Damith welcoming two guests at the airport"><img src="images/thumbs/trip-7.webp" data-full="images/trip-7.jpg" alt="Damith welcoming two guests at the airport" decoding="async" loading="lazy"></button></li>
       </ul>
-      <div class="gallery-more" id="gallery-more"><button type="button" class="btn btn-maroon">Show all photos</button></div>
+      <div class="gallery-more" id="gallery-more"><button type="button" class="btn btn-maroon">Show gallery</button></div>
     </div>
     <dialog class="lightbox" id="lightbox" aria-label="Photo and video viewer">
       <figure><img id="lb-img" alt=""><video id="lb-vid" controls playsinline preload="none" hidden></video></figure>
@@ -1140,8 +1140,6 @@ footer{background:var(--maroon-dk);color:var(--paper)}
     shown.forEach(function(li, i){ li.hidden = !expanded && i >= limit; });
     if (shown[0]) { shown[0].classList.add("feature"); sharpen(shown[0].querySelector("img")); }
     moreBox.hidden = expanded || shown.length <= limit;
-    var vids = shown.filter(function(li){ return li.classList.contains("is-video"); }).length;
-    moreBtn.textContent = "Show all" + (vids === shown.length ? " videos" : vids ? " photos and videos" : " photos");
   }
   tabs.forEach(function(t){
     t.addEventListener("click", function(){
