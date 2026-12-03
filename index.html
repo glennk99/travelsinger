@@ -845,6 +845,11 @@ footer{background:var(--maroon-dk);color:var(--paper)}
           <li class="act-card c2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 32 H54 C54 44 44 52 32 52 C20 52 10 44 10 32 Z M20 32 C20 24 28 20 34 24 C38 20 46 25 44 32"/></svg><h3>Local food stops</h3><p>Hoppers, kottu and fresh king coconut.</p></li>
           <li class="act-card c3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 52 C14 38 22 16 40 6 C46 20 40 42 28 54 Z M24 48 L36 12 M4 58 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0"/></svg><h3>Surf lessons</h3><p>Beginner waves at Weligama (November to April) and Arugam Bay (May to October).</p></li>
           <li class="act-card c4"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 26 H44 V40 a12 12 0 0 1 -12 12 H26 a12 12 0 0 1 -12 -12 Z M44 30 h4 a6 6 0 0 1 0 12 h-5 M22 20 c-2 -3 2 -5 0 -8 M30 20 c-2 -3 2 -5 0 -8 M10 58 H48"/></svg><h3>Tea factory visit</h3><p>See how Ceylon tea is picked and made.</p></li>
+          <li class="act-card c1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14 C24 14 20 20 20 28 C20 34 24 38 28 40 V50 C28 55 34 56 36 52 M32 14 C40 14 44 20 44 28 C44 34 40 38 36 40 V50 M20 24 C10 18 4 26 8 36 C11 42 18 40 21 34 M44 24 C54 18 60 26 56 36 C53 42 46 40 43 34 M27 28 h.5 M37 28 h.5"/></svg><h3>Elephant gathering</h3><p>Hundreds of elephants at Minneriya, July to September.</p></li>
+          <li class="act-card c2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40 H56 C54 46 48 48 32 48 C16 48 10 46 8 40 Z M22 40 L32 16 M29 20 L36 24 M4 56 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0"/></svg><h3>White water rafting</h3><p>Rapids on the Kelani river at Kitulgala.</p></li>
+          <li class="act-card c3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 L26 14 L44 30 M12 28 V50 H40 V28 M22 50 V38 H30 V50 M50 50 V24 M50 24 C44 20 40 22 38 26 M50 24 C56 20 60 22 62 26 M50 24 C48 16 44 14 40 14 M50 24 C52 16 56 14 60 14 M4 54 H62"/></svg><h3>Village tour</h3><p>Bullock cart, lake canoe and a home-cooked lunch near Sigiriya.</p></li>
+          <li class="act-card c4"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 56 L29 20 H39 L41 56 Z M25 20 H43 M30 20 V12 H38 V20 M34 12 V8 M29 32 H39 M28 44 H40 M12 56 H56 M44 14 L54 10 M44 20 H56"/></svg><h3>Galle Fort walk</h3><p>The ramparts, lighthouse and old Dutch streets at sunset.</p></li>
+          <li class="act-card c1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 22 H46 V46 H18 Z M18 22 C18 18 46 18 46 22 M18 46 C18 50 46 50 46 46 M18 30 L46 38 M18 38 L46 30 M10 12 L22 24 M54 12 L42 24"/></svg><h3>Kandyan dance show</h3><p>Drummers, dancers and fire walkers in Kandy.</p></li>
         </ul>
       </div>
     </div>
@@ -1345,7 +1350,8 @@ footer{background:var(--maroon-dk);color:var(--paper)}
 .acts-dot[aria-current="true"]{width:28px}
 .acts-dot[aria-current="true"] span{width:22px;opacity:1}
 .acts-count{font-weight:700;font-size:.95rem;color:var(--maroon,#8D153A);min-width:2.8em;text-align:center;white-space:nowrap}
-.acts-arrows{display:flex;align-items:center;gap:.5rem}
+.acts-arrows{display:flex;align-items:center;gap:.5rem;flex:none}
+@media (max-width:520px){.acts-nav.many .acts-dots{display:none}.acts-nav.many{justify-content:flex-end}}
 .acts-arrow{width:46px;height:46px;border-radius:50%;border:2px solid var(--maroon,#8D153A);background:var(--paper,#FFF4DC);color:var(--maroon,#8D153A);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .acts-arrow.next{background:var(--maroon,#8D153A);color:var(--gold,#FFBE29)}
 .acts-arrow:disabled{opacity:.3;cursor:default}
@@ -1387,7 +1393,7 @@ footer{background:var(--maroon-dk);color:var(--paper)}
 
   // Dots, counter and arrows
   var nav = document.createElement('div');
-  nav.className = 'acts-nav';
+  nav.className = 'acts-nav' + (n > 8 ? ' many' : '');
   var dots = '';
   for (var i = 0; i < n; i++) {
     var title = (cards[i].querySelector('h3') || {}).textContent || ('Activity ' + (i + 1));
