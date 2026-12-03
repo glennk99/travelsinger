@@ -248,12 +248,20 @@ section{scroll-margin-top:76px}
 .gallery-grid img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);transition:transform .8s var(--ease)}
 .gallery-grid li:hover img{transform:scale(1.05)}
 .gallery-more{display:flex;justify-content:center;margin-top:1.75rem}
+.gallery-grid li.is-video button{position:relative;cursor:pointer}
+.gallery-grid .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;display:grid;place-items:center;border-radius:50%;background:rgba(141,21,58,.88);color:var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .25s var(--ease)}
+.gallery-grid .play svg{width:26px;height:26px;margin-left:3px}
+.gallery-grid li.feature .play{width:76px;height:76px;margin:-38px 0 0 -38px}
+.gallery-grid li.is-video:hover .play{transform:scale(1.08)}
+.gallery-grid .dur{position:absolute;right:.6rem;bottom:.6rem;padding:.15rem .5rem;border-radius:999px;background:rgba(26,6,12,.72);color:var(--white);font:700 .8rem/1.4 var(--body)}
 .gallery-more[hidden]{display:none}
 .lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(26,6,12,.98);color:var(--white)}
 .lightbox::backdrop{background:rgba(26,6,12,.98)}
 .lightbox[open]{display:flex;align-items:center;justify-content:center}
 .lightbox figure{margin:0;display:flex;align-items:center;justify-content:center;padding:4rem 5.5rem;max-width:100%;max-height:100%;box-sizing:border-box;touch-action:pan-y}
-.lightbox img{display:block;max-width:100%;max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);object-fit:contain;border-radius:12px}
+.lightbox img,.lightbox video{display:block;max-width:100%;max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);object-fit:contain;border-radius:12px}
+.lightbox video{background:#000}
+.lightbox [hidden]{display:none}
 .lightbox button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:var(--white);cursor:pointer;padding:0}
 .lightbox button:hover{background:rgba(255,255,255,.26)}
 .lightbox button svg{width:24px;height:24px}
@@ -267,7 +275,7 @@ section{scroll-margin-top:76px}
   .gallery-tabs button{font-size:.98rem;padding:.4rem 1rem}
   .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px;gap:.75rem}
   .lightbox figure{padding:4.75rem .75rem 6.5rem}
-  .lightbox img{max-height:calc(100vh - 11.25rem);max-height:calc(100dvh - 11.25rem)}
+  .lightbox img,.lightbox video{max-height:calc(100vh - 11.25rem);max-height:calc(100dvh - 11.25rem)}
   .lb-prev,.lb-next{top:auto;bottom:1.25rem;transform:none}
   .lb-prev{left:calc(50% - 64px)}
   .lb-next{right:calc(50% - 64px)}
@@ -793,22 +801,25 @@ footer{background:var(--maroon-dk);color:var(--paper)}
   </div>
 
   <!-- ============ GALLERY ============ -->
-  <!-- TRIP PHOTOS: images/trip-N.jpg, plus a small copy for the tiles at images/thumbs/trip-N.webp. Add a list item per photo with data-cat="guests", "places" or "food". The first one under each tab is shown large. Missing photos are skipped. -->
+  <!-- TRIP PHOTOS: images/trip-N.jpg, plus a small copy for the tiles at images/thumbs/trip-N.webp. Add a list item per photo with data-cat="guests", "places" or "food". VIDEOS: videos/video-N.mp4 with a still at images/video-N.jpg and images/thumbs/video-N.webp; use data-cat="video", class="is-video" and data-video on the img. The first one under each tab is shown large. Missing photos are skipped. -->
   <section class="gallery" id="gallery" aria-labelledby="gallery-h" hidden>
     <div class="wrap">
       <h2 class="glide" id="gallery-h">On the road</h2>
-      <ul class="gallery-tabs" aria-label="Show photos of">
-        <li><button type="button" data-filter="all" aria-pressed="true">All<span class="n">29</span></button></li>
+      <ul class="gallery-tabs" aria-label="Show photos and videos of">
+        <li><button type="button" data-filter="all" aria-pressed="true">All<span class="n">31</span></button></li>
         <li><button type="button" data-filter="guests" aria-pressed="false">Guests<span class="n">12</span></button></li>
         <li><button type="button" data-filter="places" aria-pressed="false">Places<span class="n">8</span></button></li>
         <li><button type="button" data-filter="food" aria-pressed="false">Food and drink<span class="n">9</span></button></li>
+        <li><button type="button" data-filter="video" aria-pressed="false">Videos<span class="n">2</span></button></li>
       </ul>
       <ul class="gallery-grid">
         <li data-cat="places" style="--focus:50% 55%"><button type="button" aria-label="View photo: Damith at a hill country viewpoint"><img src="images/thumbs/trip-17.webp" data-full="images/trip-17.jpg" alt="Damith at a hill country viewpoint" decoding="async"></button></li>
+        <li data-cat="video" class="is-video" style="--focus:50% 60%"><button type="button" aria-label="Play video: The train crossing Nine Arch Bridge, Ella"><img src="images/thumbs/video-1.webp" data-full="images/video-1.jpg" data-video="videos/video-1.mp4" alt="The train crossing Nine Arch Bridge, Ella" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dur">0:36</span></button></li>
         <li data-cat="guests" style="--focus:50% 70%"><button type="button" aria-label="View photo: Damith with guests at Coconut Tree Hill, Mirissa"><img src="images/thumbs/trip-1.webp" data-full="images/trip-1.jpg" alt="Damith with guests at Coconut Tree Hill, Mirissa" decoding="async"></button></li>
         <li data-cat="places" style="--focus:50% 60%"><button type="button" aria-label="View photo: A herd of wild elephants grazing, calves among them"><img src="images/thumbs/trip-8.webp" data-full="images/trip-8.jpg" alt="A herd of wild elephants grazing, calves among them" decoding="async"></button></li>
         <li data-cat="places" style="--focus:50% 60%"><button type="button" aria-label="View photo: Damith with guests by the lake below Sigiriya rock"><img src="images/thumbs/trip-11.webp" data-full="images/trip-11.jpg" alt="Damith with guests by the lake below Sigiriya rock" decoding="async"></button></li>
         <li data-cat="food" style="--focus:50% 50%"><button type="button" aria-label="View photo: A fresh watermelon juice"><img src="images/thumbs/trip-25.webp" data-full="images/trip-25.jpg" alt="A fresh watermelon juice" decoding="async"></button></li>
+        <li data-cat="video" class="is-video" style="--focus:50% 50%"><button type="button" aria-label="Play video: Driving a road lined with palmyra palms"><img src="images/thumbs/video-2.webp" data-full="images/video-2.jpg" data-video="videos/video-2.mp4" alt="Driving a road lined with palmyra palms" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dur">0:30</span></button></li>
         <li data-cat="guests" style="--focus:40% 50%"><button type="button" aria-label="View photo: Damith with guests by a safari jeep"><img src="images/thumbs/trip-18.webp" data-full="images/trip-18.jpg" alt="Damith with guests by a safari jeep" decoding="async"></button></li>
         <li data-cat="places" style="--focus:50% 40%"><button type="button" aria-label="View photo: Damith with a couple at a waterfall viewpoint in the hill country"><img src="images/thumbs/trip-14.webp" data-full="images/trip-14.jpg" alt="Damith with a couple at a waterfall viewpoint in the hill country" decoding="async"></button></li>
         <li data-cat="food" style="--focus:50% 45%"><button type="button" aria-label="View photo: Two guests at a table of clay-pot curries and fruit"><img src="images/thumbs/trip-10.webp" data-full="images/trip-10.jpg" alt="Two guests at a table of clay-pot curries and fruit" decoding="async"></button></li>
@@ -836,8 +847,8 @@ footer{background:var(--maroon-dk);color:var(--paper)}
       </ul>
       <div class="gallery-more" id="gallery-more"><button type="button" class="btn btn-maroon">Show all photos</button></div>
     </div>
-    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
-      <figure><img id="lb-img" alt=""></figure>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo and video viewer">
+      <figure><img id="lb-img" alt=""><video id="lb-vid" controls playsinline preload="none" hidden></video></figure>
       <button type="button" class="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1129,7 +1140,8 @@ footer{background:var(--maroon-dk);color:var(--paper)}
     shown.forEach(function(li, i){ li.hidden = !expanded && i >= limit; });
     if (shown[0]) { shown[0].classList.add("feature"); sharpen(shown[0].querySelector("img")); }
     moreBox.hidden = expanded || shown.length <= limit;
-    moreBtn.textContent = "Show all " + shown.length + " photos";
+    var vids = shown.filter(function(li){ return li.classList.contains("is-video"); }).length;
+    moreBtn.textContent = "Show all " + shown.length + (vids === shown.length ? " videos" : vids ? " photos and videos" : " photos");
   }
   tabs.forEach(function(t){
     t.addEventListener("click", function(){
@@ -1154,12 +1166,21 @@ footer{background:var(--maroon-dk);color:var(--paper)}
   countTabs(); apply();
 
   // Photo viewer
-  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img");
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"), lbVid = document.getElementById("lb-vid");
   var list = [], at = 0, opener = null;
+  function stopVid(){ lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load(); lbVid.hidden = true; }
   function showAt(i){
     at = (i + list.length) % list.length;
     var img = list[at].querySelector("img");
-    lbImg.src = img.dataset.full || img.src; lbImg.alt = img.alt;
+    if (img.dataset.video) {
+      lbImg.hidden = true; lbImg.removeAttribute("src");
+      lbVid.hidden = false; lbVid.poster = img.dataset.full; lbVid.src = img.dataset.video;
+      lbVid.setAttribute("aria-label", img.alt);
+      var p = lbVid.play(); if (p && p.catch) p.catch(function(){});
+    } else {
+      stopVid(); lbImg.hidden = false;
+      lbImg.src = img.dataset.full || img.src; lbImg.alt = img.alt;
+    }
     [at + 1, at - 1].forEach(function(j){ var li = list[(j + list.length) % list.length]; if (li) new Image().src = li.querySelector("img").dataset.full; });
   }
   grid.addEventListener("click", function(e){
@@ -1171,13 +1192,14 @@ footer{background:var(--maroon-dk);color:var(--paper)}
   lb.querySelector(".lb-next").addEventListener("click", function(){ showAt(at + 1); });
   lb.querySelector(".lb-close").addEventListener("click", function(){ lb.close(); });
   lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
-  lb.addEventListener("close", function(){ lbImg.removeAttribute("src"); if (opener) opener.focus({preventScroll:true}); });
+  lb.addEventListener("close", function(){ lbImg.removeAttribute("src"); stopVid(); if (opener) opener.focus({preventScroll:true}); });
   lb.addEventListener("keydown", function(e){
+    if (e.target === lbVid) return;
     if (e.key === "ArrowLeft") showAt(at - 1);
     if (e.key === "ArrowRight") showAt(at + 1);
   });
   var x0 = null;
-  lb.addEventListener("pointerdown", function(e){ x0 = e.clientX; });
+  lb.addEventListener("pointerdown", function(e){ x0 = e.target === lbVid ? null : e.clientX; });
   lb.addEventListener("pointerup", function(e){
     if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
     if (Math.abs(dx) > 50) showAt(at + (dx < 0 ? 1 : -1));
