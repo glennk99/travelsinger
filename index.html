@@ -231,17 +231,47 @@ section{scroll-margin-top:76px}
 .stack-card h3{font-size:clamp(2rem,3.8vw,3.2rem);margin-bottom:.6rem}
 .stack-card p{font-size:clamp(1.05rem,1.6vw,1.25rem);margin:0;max-width:40ch}
 
-/* Gallery */
+/* Gallery: filter tabs, a short preview, and a full-screen photo viewer */
 .gallery{padding:6.5rem 0;background:var(--white)}
 .meet + .gallery{padding-top:1.5rem}
-.gallery h2{color:var(--maroon);margin-bottom:2.5rem}
-.gallery-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;grid-auto-flow:dense;gap:1rem}
+.gallery h2{color:var(--maroon);margin-bottom:1.5rem}
+.gallery-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.5rem;padding:0;list-style:none}
+.gallery-tabs button{font-family:var(--display);text-transform:uppercase;font-size:1.05rem;letter-spacing:.02em;min-height:44px;padding:.45rem 1.1rem;border-radius:999px;border:2px solid var(--maroon);background:transparent;color:var(--maroon);cursor:pointer;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.gallery-tabs button[aria-pressed="true"]{background:var(--maroon);color:var(--gold)}
+.gallery-tabs .n{font-family:var(--body);font-weight:700;font-size:.8rem;margin-left:.35rem;opacity:.75}
+.gallery-tabs button:focus-visible,.gallery-grid button:focus-visible,.lightbox button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gallery-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:250px;grid-auto-flow:dense;gap:1rem}
 .gallery-grid li{border-radius:18px;overflow:hidden;background:var(--paper)}
-.gallery-grid li.tall{grid-row:span 2}
-.gallery-grid li.wide{grid-column:span 2}
+.gallery-grid li[hidden]{display:none}
+.gallery-grid li.feature{grid-column:span 2;grid-row:span 2}
+.gallery-grid button{display:block;width:100%;height:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in}
 .gallery-grid img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);transition:transform .8s var(--ease)}
 .gallery-grid li:hover img{transform:scale(1.05)}
-@media (max-width:760px){.gallery{padding:4.5rem 0}.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gallery-grid li.wide{grid-column:auto}.gallery-grid li.wide-m{grid-column:span 2}}
+.gallery-more{display:flex;justify-content:center;margin-top:1.75rem}
+.gallery-more[hidden]{display:none}
+.lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(26,6,12,.98);color:var(--white)}
+.lightbox::backdrop{background:rgba(26,6,12,.98)}
+.lightbox[open]{display:flex;align-items:center;justify-content:center}
+.lightbox figure{margin:0;display:flex;align-items:center;justify-content:center;padding:4rem 5.5rem;max-width:100%;max-height:100%;box-sizing:border-box;touch-action:pan-y}
+.lightbox img{display:block;max-width:100%;max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);object-fit:contain;border-radius:12px}
+.lightbox button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:var(--white);cursor:pointer;padding:0}
+.lightbox button:hover{background:rgba(255,255,255,.26)}
+.lightbox button svg{width:24px;height:24px}
+.lb-close{top:1rem;right:1rem}
+.lb-prev{left:1.25rem;top:50%;transform:translateY(-50%)}
+.lb-next{right:1.25rem;top:50%;transform:translateY(-50%)}
+@media (max-width:760px){
+  .gallery{padding:4.5rem 0}
+  .gallery-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .gallery-tabs::-webkit-scrollbar{display:none}
+  .gallery-tabs button{font-size:.98rem;padding:.4rem 1rem}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px;gap:.75rem}
+  .lightbox figure{padding:4.75rem .75rem 6.5rem}
+  .lightbox img{max-height:calc(100vh - 11.25rem);max-height:calc(100dvh - 11.25rem)}
+  .lb-prev,.lb-next{top:auto;bottom:1.25rem;transform:none}
+  .lb-prev{left:calc(50% - 64px)}
+  .lb-next{right:calc(50% - 64px)}
+}
 
 /* Reviews */
 .review{padding:7rem 0;background:var(--white)}
@@ -763,29 +793,57 @@ footer{background:var(--maroon-dk);color:var(--paper)}
   </div>
 
   <!-- ============ GALLERY ============ -->
-  <!-- TRIP PHOTOS: photos are images/trip-1.jpg to images/trip-16.jpg. Add a list item per photo; class "tall" spans two rows, "wide" two columns. Missing ones are skipped, and the section stays hidden until at least one exists. -->
+  <!-- TRIP PHOTOS: images/trip-N.jpg. Add a list item per photo with data-cat="guests", "places" or "food". The first one under each tab is shown large. Missing photos are skipped. -->
   <section class="gallery" id="gallery" aria-labelledby="gallery-h" hidden>
     <div class="wrap">
       <h2 class="glide" id="gallery-h">On the road</h2>
-      <ul class="gallery-grid">
-        <li class="tall" style="--focus:50% 70%"><img src="images/trip-1.jpg" alt="Damith with guests at Coconut Tree Hill, Mirissa" decoding="async"></li>
-        <li style="--focus:50% 60%"><img src="images/trip-2.jpg" alt="Guests on safari with a wild elephant behind them" decoding="async"></li>
-        <li style="--focus:50% 35%"><img src="images/trip-3.jpg" alt="Damith with a family at a hill country viewpoint" decoding="async"></li>
-        <li style="--focus:50% 30%"><img src="images/trip-4.jpg" alt="A roadside king coconut stop with guests" decoding="async"></li>
-        <li class="wide" style="--focus:50% 28%"><img src="images/trip-5.jpg" alt="Lunch stop with guests" decoding="async"></li>
-        <li class="tall" style="--focus:50% 30%"><img src="images/trip-6.jpg" alt="Damith meeting guests at the airport" decoding="async"></li>
-        <li class="tall" style="--focus:50% 60%"><img src="images/trip-11.jpg" alt="Damith with guests by the lake below Sigiriya rock" decoding="async"></li>
-        <li class="wide-m" style="--focus:50% 60%"><img src="images/trip-8.jpg" alt="A herd of wild elephants grazing, calves among them" decoding="async"></li>
-        <li class="tall" style="--focus:50% 40%"><img src="images/trip-14.jpg" alt="Damith with a couple at a waterfall viewpoint in the hill country" decoding="async"></li>
-        <li style="--focus:50% 45%"><img src="images/trip-12.jpg" alt="Damith with guests in a safari jeep" decoding="async"></li>
-        <li class="tall" style="--focus:50% 40%"><img src="images/trip-9.jpg" alt="Guests sharing a rice and curry lunch with Damith" decoding="async"></li>
-        <li style="--focus:50% 55%"><img src="images/trip-13.jpg" alt="Damith meeting two guests at the Welcome to Sri Lanka sign" decoding="async"></li>
-        <li class="tall" style="--focus:50% 35%"><img src="images/trip-16.jpg" alt="A guest's selfie with Damith paddling a canoe" decoding="async"></li>
-        <li class="tall" style="--focus:50% 45%"><img src="images/trip-7.jpg" alt="Damith welcoming two guests at the airport" decoding="async"></li>
-        <li style="--focus:50% 55%"><img src="images/trip-15.jpg" alt="Damith with guests on the grass beside a lake" decoding="async"></li>
-        <li style="--focus:50% 45%"><img src="images/trip-10.jpg" alt="Two guests at a table of clay-pot curries and fruit" decoding="async"></li>
+      <ul class="gallery-tabs" aria-label="Show photos of">
+        <li><button type="button" data-filter="all" aria-pressed="true">All<span class="n">31</span></button></li>
+        <li><button type="button" data-filter="guests" aria-pressed="false">Guests<span class="n">12</span></button></li>
+        <li><button type="button" data-filter="places" aria-pressed="false">Places<span class="n">8</span></button></li>
+        <li><button type="button" data-filter="food" aria-pressed="false">Food and drink<span class="n">11</span></button></li>
       </ul>
+      <ul class="gallery-grid">
+        <li data-cat="places" style="--focus:50% 55%"><button type="button" aria-label="View photo: Damith at a hill country viewpoint"><img src="images/trip-17.jpg" alt="Damith at a hill country viewpoint" decoding="async"></button></li>
+        <li data-cat="guests" style="--focus:50% 70%"><button type="button" aria-label="View photo: Damith with guests at Coconut Tree Hill, Mirissa"><img src="images/trip-1.jpg" alt="Damith with guests at Coconut Tree Hill, Mirissa" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 60%"><button type="button" aria-label="View photo: A herd of wild elephants grazing, calves among them"><img src="images/trip-8.jpg" alt="A herd of wild elephants grazing, calves among them" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 60%"><button type="button" aria-label="View photo: Damith with guests by the lake below Sigiriya rock"><img src="images/trip-11.jpg" alt="Damith with guests by the lake below Sigiriya rock" decoding="async"></button></li>
+        <li data-cat="food" style="--focus:50% 50%"><button type="button" aria-label="View photo: A fresh watermelon juice"><img src="images/trip-25.jpg" alt="A fresh watermelon juice" decoding="async"></button></li>
+        <li data-cat="guests" style="--focus:40% 50%"><button type="button" aria-label="View photo: Damith with guests by a safari jeep"><img src="images/trip-18.jpg" alt="Damith with guests by a safari jeep" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 40%"><button type="button" aria-label="View photo: Damith with a couple at a waterfall viewpoint in the hill country"><img src="images/trip-14.jpg" alt="Damith with a couple at a waterfall viewpoint in the hill country" decoding="async"></button></li>
+        <li data-cat="food" style="--focus:50% 45%"><button type="button" aria-label="View photo: Two guests at a table of clay-pot curries and fruit"><img src="images/trip-10.jpg" alt="Two guests at a table of clay-pot curries and fruit" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 45%"><button type="button" aria-label="View photo: A Hindu temple with a Ganesha statue in the hill country"><img src="images/trip-22.jpg" alt="A Hindu temple with a Ganesha statue in the hill country" decoding="async"></button></li>
+        <li data-cat="guests" style="--focus:50% 60%"><button type="button" aria-label="View photo: Guests on safari with a wild elephant behind them"><img src="images/trip-2.jpg" alt="Guests on safari with a wild elephant behind them" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 60%"><button type="button" aria-label="View photo: Grilled chicken with chips and salad, and a lime juice"><img src="images/trip-29.jpg" alt="Grilled chicken with chips and salad, and a lime juice" decoding="async" loading="lazy"></button></li>
+        <li data-cat="places" style="--focus:50% 55%"><button type="button" aria-label="View photo: A guest crossing a rope bridge in the treetops"><img src="images/trip-21.jpg" alt="A guest crossing a rope bridge in the treetops" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 45%"><button type="button" aria-label="View photo: Damith with guests in a safari jeep"><img src="images/trip-12.jpg" alt="Damith with guests in a safari jeep" decoding="async" loading="lazy"></button></li>
+        <li data-cat="places" style="--focus:50% 35%"><button type="button" aria-label="View photo: A guest&#x27;s selfie with Damith paddling a canoe"><img src="images/trip-16.jpg" alt="A guest&#x27;s selfie with Damith paddling a canoe" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 50%"><button type="button" aria-label="View photo: Curd with kithul treacle"><img src="images/trip-23.jpg" alt="Curd with kithul treacle" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 35%"><button type="button" aria-label="View photo: Damith with a family at a hill country viewpoint"><img src="images/trip-3.jpg" alt="Damith with a family at a hill country viewpoint" decoding="async" loading="lazy"></button></li>
+        <li data-cat="places" style="--focus:50% 55%"><button type="button" aria-label="View photo: Damith with guests on the grass beside a lake"><img src="images/trip-15.jpg" alt="Damith with guests on the grass beside a lake" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 50%"><button type="button" aria-label="View photo: Chicken biryani with raita"><img src="images/trip-28.jpg" alt="Chicken biryani with raita" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 55%"><button type="button" aria-label="View photo: Damith meeting two guests at the Welcome to Sri Lanka sign"><img src="images/trip-13.jpg" alt="Damith meeting two guests at the Welcome to Sri Lanka sign" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 40%"><button type="button" aria-label="View photo: Guests sharing a rice and curry lunch with Damith"><img src="images/trip-9.jpg" alt="Guests sharing a rice and curry lunch with Damith" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 40%"><button type="button" aria-label="View photo: Guests having dinner and drinks with Damith"><img src="images/trip-19.jpg" alt="Guests having dinner and drinks with Damith" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 60%"><button type="button" aria-label="View photo: A pineapple drink"><img src="images/trip-31.jpg" alt="A pineapple drink" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 30%"><button type="button" aria-label="View photo: A roadside king coconut stop with guests"><img src="images/trip-4.jpg" alt="A roadside king coconut stop with guests" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 45%"><button type="button" aria-label="View photo: A bowl of green soup"><img src="images/trip-24.jpg" alt="A bowl of green soup" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 30%"><button type="button" aria-label="View photo: Damith meeting guests at the airport"><img src="images/trip-6.jpg" alt="Damith meeting guests at the airport" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 75%"><button type="button" aria-label="View photo: Soup on a garden terrace"><img src="images/trip-27.jpg" alt="Soup on a garden terrace" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 45%"><button type="button" aria-label="View photo: Tea with a guest at a café"><img src="images/trip-20.jpg" alt="Tea with a guest at a café" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 28%"><button type="button" aria-label="View photo: Lunch stop with guests"><img src="images/trip-5.jpg" alt="Lunch stop with guests" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 50%"><button type="button" aria-label="View photo: Vegetable and egg noodles"><img src="images/trip-26.jpg" alt="Vegetable and egg noodles" decoding="async" loading="lazy"></button></li>
+        <li data-cat="guests" style="--focus:50% 45%"><button type="button" aria-label="View photo: Damith welcoming two guests at the airport"><img src="images/trip-7.jpg" alt="Damith welcoming two guests at the airport" decoding="async" loading="lazy"></button></li>
+        <li data-cat="food" style="--focus:50% 50%"><button type="button" aria-label="View photo: A cabbage salad with creamy dressing"><img src="images/trip-30.jpg" alt="A cabbage salad with creamy dressing" decoding="async" loading="lazy"></button></li>
+      </ul>
+      <div class="gallery-more" id="gallery-more"><button type="button" class="btn btn-maroon">Show all photos</button></div>
     </div>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <figure><img id="lb-img" alt=""></figure>
+      <button type="button" class="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </dialog>
   </section>
 
   <!-- ============ PLACES ============ -->
@@ -1038,14 +1096,80 @@ footer{background:var(--maroon-dk);color:var(--paper)}
   frameScene(); window.addEventListener("resize", frameScene);
 
 
-  // Gallery: keep only photos that exist; show the section once one loads
+  // Gallery: tabs, a short preview with "Show all", and a photo viewer
   var gal = document.getElementById("gallery");
-  gal.querySelectorAll("img").forEach(function(img){
+  var grid = gal.querySelector(".gallery-grid");
+  var tabs = [].slice.call(gal.querySelectorAll(".gallery-tabs button"));
+  var moreBox = document.getElementById("gallery-more");
+  var moreBtn = moreBox.querySelector("button");
+  var small = window.matchMedia("(max-width:760px)");
+  var filter = "all", expanded = false;
+  function all(){ return [].slice.call(grid.children); }
+  function inFilter(){ return all().filter(function(li){ return filter === "all" || li.dataset.cat === filter; }); }
+  function countTabs(){
+    tabs.forEach(function(t){
+      var f = t.dataset.filter, n = all().filter(function(li){ return f === "all" || li.dataset.cat === f; }).length;
+      t.querySelector(".n").textContent = n;
+      t.parentElement.hidden = n === 0;
+    });
+  }
+  function apply(){
+    var limit = small.matches ? 7 : 9, shown = inFilter();
+    all().forEach(function(li){ li.hidden = true; li.classList.remove("feature"); });
+    shown.forEach(function(li, i){ li.hidden = !expanded && i >= limit; });
+    if (shown[0]) shown[0].classList.add("feature");
+    moreBox.hidden = expanded || shown.length <= limit;
+    moreBtn.textContent = "Show all " + shown.length + " photos";
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      filter = t.dataset.filter; expanded = false;
+      tabs.forEach(function(o){ o.setAttribute("aria-pressed", o === t); });
+      apply();
+    });
+  });
+  moreBtn.addEventListener("click", function(){
+    var first = inFilter().filter(function(li){ return li.hidden; })[0];
+    expanded = true; apply();
+    if (first) first.querySelector("button").focus({preventScroll:true});
+  });
+  if (small.addEventListener) small.addEventListener("change", apply);
+  grid.querySelectorAll("img").forEach(function(img){
     function ok(){ gal.hidden = false; }
-    function bad(){ var li = img.closest("li"); if (li) li.remove(); }
+    function bad(){ var li = img.closest("li"); if (li) { li.remove(); countTabs(); apply(); } }
     if (img.complete && img.naturalWidth) ok();
-    else if (img.complete) bad();
+    else if (img.complete && img.loading !== "lazy") bad();
     else { img.addEventListener("load", ok); img.addEventListener("error", bad); }
+  });
+  countTabs(); apply();
+
+  // Photo viewer
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img");
+  var list = [], at = 0, opener = null;
+  function showAt(i){
+    at = (i + list.length) % list.length;
+    var img = list[at].querySelector("img");
+    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+  }
+  grid.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b || typeof lb.showModal !== "function") return;
+    list = inFilter(); opener = b;
+    lb.showModal(); showAt(list.indexOf(b.closest("li")));
+  });
+  lb.querySelector(".lb-prev").addEventListener("click", function(){ showAt(at - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function(){ showAt(at + 1); });
+  lb.querySelector(".lb-close").addEventListener("click", function(){ lb.close(); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
+  lb.addEventListener("close", function(){ lbImg.removeAttribute("src"); if (opener) opener.focus({preventScroll:true}); });
+  lb.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft") showAt(at - 1);
+    if (e.key === "ArrowRight") showAt(at + 1);
+  });
+  var x0 = null;
+  lb.addEventListener("pointerdown", function(e){ x0 = e.clientX; });
+  lb.addEventListener("pointerup", function(e){
+    if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) showAt(at + (dx < 0 ? 1 : -1));
   });
 
   /* ===== Scroll engine: everything is tied to scroll position, one rAF loop ===== */
