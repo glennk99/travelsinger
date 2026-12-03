@@ -1141,7 +1141,7 @@ footer{background:var(--maroon-dk);color:var(--paper)}
     if (shown[0]) { shown[0].classList.add("feature"); sharpen(shown[0].querySelector("img")); }
     moreBox.hidden = expanded || shown.length <= limit;
     var vids = shown.filter(function(li){ return li.classList.contains("is-video"); }).length;
-    moreBtn.textContent = "Show all " + shown.length + (vids === shown.length ? " videos" : vids ? " photos and videos" : " photos");
+    moreBtn.textContent = "Show all" + (vids === shown.length ? " videos" : vids ? " photos and videos" : " photos");
   }
   tabs.forEach(function(t){
     t.addEventListener("click", function(){
