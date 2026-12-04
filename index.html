@@ -10,6 +10,11 @@
 <meta property="og:title" content="Travel Singer | Damith, Your Private Driver in Sri Lanka">
 <meta property="og:description" content="Airport pickups and private tours anywhere in Sri Lanka. Message Damith on WhatsApp.">
 <meta property="og:url" content="https://travelsinger.com/">
+<meta property="og:image" content="https://travelsinger.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sigiriya rock in Sri Lanka">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FFBE29">
 <link rel="canonical" href="https://travelsinger.com/">
@@ -953,7 +958,7 @@ footer{background:var(--maroon-dk);color:var(--paper)}
       <ol class="stack" id="stack">
         <li class="stack-card"><span class="n" aria-hidden="true">1</span><div><h3>Send a message</h3><p>Your dates, how many of you, and what you'd like to see.</p></div></li>
         <li class="stack-card"><span class="n" aria-hidden="true">2</span><div><h3>Get your plan</h3><p>I'll send a day-by-day route and one clear price.</p></div></li>
-        <li class="stack-card"><span class="n" aria-hidden="true">3</span><div><h3>Enjoy the ride</h3><p>I'll meet you at the airport and take care of the driving.</p></div></li>
+        <li class="stack-card"><span class="n" aria-hidden="true">3</span><div><h3>Enjoy the ride</h3><p>I'll pick you up from the airport or your hotel and take care of all the driving.</p></div></li>
       </ol>
     </div>
   </section>
@@ -1379,7 +1384,7 @@ footer{background:var(--maroon-dk);color:var(--paper)}
     {id:"yala", n:"Yala", r:"Safaris", x:73.6, y:85.2, d:"Leopards, elephants and early morning safaris."},
     {id:"galle", n:"Galle and Unawatuna", r:"South and west coast", x:28.9, y:93.2, d:"The old Dutch fort and Unawatuna beach."},
     {id:"tangalle", n:"Tangalle", r:"South and west coast", x:50.9, y:93.4, d:"Quiet beaches and turtle watching."},
-    {id:"mirissa", n:"Mirissa and Weligama", r:"Whale watching", x:37.6, y:94.6, loop:true, d:"Surfing and whale watching, November to April."}
+    {id:"mirissa", n:"Mirissa and Weligama", r:"South and west coast", also:"Whale watching", x:37.6, y:94.6, loop:true, d:"Surfing and whale watching, November to April."}
   ];
 
   var map = document.getElementById("map");
@@ -1410,18 +1415,25 @@ footer{background:var(--maroon-dk);color:var(--paper)}
     document.getElementById("pc-tag").textContent = p.r === "Airport transfer" ? "Airport transfers" : p.r;
     document.getElementById("pc-text").textContent = p.d;
     add.dataset.region = p.r;
+    add.dataset.also = p.also || "";
     card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
   }
   add.addEventListener("click", function(e){
     e.preventDefault();
-    var box = document.querySelector('.chip input[value="' + add.dataset.region + '"]');
-    if (box) { box.checked = true; updateSend(); }
+    [add.dataset.region, add.dataset.also].forEach(function(v){
+      var box = v && document.querySelector('.chip input[value="' + v + '"]');
+      if (box) box.checked = true;
+    });
+    var unsure = document.querySelector('.chip input[value^="Not sure"]'); if (unsure) unsure.checked = false;
+    updateSend();
     goTo("#contact");
     setTimeout(function(){ document.getElementById("name").focus({preventScroll:true}); }, reduce ? 0 : 700);
   });
 
   // Trip form: a real link that updates as you type
   var form = document.getElementById("trip-form");
+  (function(){ var d = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
+    form.arrive.min = d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); })();
   var send = document.getElementById("send-wa");
   var nameEl = document.getElementById("name");
   function picked(n){ return [].slice.call(form.querySelectorAll('input[name="' + n + '"]:checked')).map(function(i){ return i.value; }); }
@@ -1432,7 +1444,8 @@ footer{background:var(--maroon-dk);color:var(--paper)}
       var dt = new Date(form.arrive.value + "T00:00:00");
       if (!isNaN(dt)) lines.push("Arrival: " + dt.toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"}));
     }
-    if (form.days.value) lines.push("Days: " + form.days.value);
+    var days = parseInt(form.days.value, 10);
+    if (days >= 1 && days <= 60) lines.push("Days: " + days);
     lines.push("Travellers: " + form.people.value);
     var pl = picked("place"), ex = picked("extra");
     if (pl.length) lines.push("Places: " + pl.join(", "));
@@ -1454,6 +1467,12 @@ footer{background:var(--maroon-dk);color:var(--paper)}
     send.href = waUrl(message());
     if (EMAIL) sendMail.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Trip enquiry from travelsinger.com") + "&body=" + encodeURIComponent(message().replace("I found your Travel Singer website", "I found your Travel Singer website"));
   }
+  form.addEventListener("change", function(e){
+    var t = e.target; if (!t.closest || !t.closest(".pick-tiles") || !t.checked) return;
+    var unsure = form.querySelector('.pick-tiles input[value^="Not sure"]');
+    if (t === unsure) form.querySelectorAll(".pick-tiles input:checked").forEach(function(i){ if (i !== unsure) i.checked = false; });
+    else if (unsure) unsure.checked = false;
+  });
   form.addEventListener("input", updateSend);
   form.addEventListener("change", updateSend);
   updateSend();
