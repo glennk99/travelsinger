@@ -84,8 +84,8 @@ section{scroll-margin-top:76px}
 .brand .flag{width:44px;height:22px;border-radius:3px;box-shadow:0 2px 6px rgba(107,15,43,.25)}
 .nav-links{display:flex;gap:1.8rem;align-items:center}
 .nav-links a{font-family:var(--display);font-size:1.3rem;text-transform:uppercase;text-decoration:none;color:var(--paper);position:relative;padding:.5rem 0}
-.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
-.nav-links a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.nav-links a:not(.btn):not(.nav-fb)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav-links a:not(.btn):not(.nav-fb):hover::after{transform:scaleX(1);transform-origin:left}
 .nav-links a.btn{background:var(--gold);color:var(--maroon);font-size:1.1rem;min-height:44px;padding:.4rem 1.2rem}
 .menu-btn{display:none;background:var(--gold);border:0;color:var(--maroon);width:48px;height:48px;border-radius:50%;cursor:pointer}
 .menu-btn span{display:block;width:20px;height:2.5px;background:currentColor;margin:4px auto;border-radius:2px;transition:transform .3s var(--ease), opacity .2s ease}
@@ -93,6 +93,10 @@ section{scroll-margin-top:76px}
 .menu-open .menu-btn span:nth-child(2){opacity:0}
 .menu-open .menu-btn span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 .mobile-menu{display:none}
+.nav-mob{display:none}
+.nav-links a.nav-fb,.nav-fb{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:2px solid rgba(255,244,220,.6);color:var(--paper);text-decoration:none;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.nav-fb:hover{background:var(--paper);border-color:var(--paper);color:var(--maroon)}
+.nav-fb svg{width:22px;height:22px}
 
 /* Hero */
 .hero{position:relative;z-index:1;height:100vh;height:100svh;min-height:640px;max-height:980px;overflow:hidden;background:linear-gradient(180deg,#4A0B20 0%,#8D153A 30%,#D9531E 58%,#FFB23E 78%,#FFD45C 100%)}
@@ -416,6 +420,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   body{font-size:1rem}
   .nav-links{display:none}
   .menu-btn{display:block}
+  .nav-mob{display:flex;align-items:center;gap:.6rem}
   .brand{font-size:1.7rem}
   .mobile-menu{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
   .mobile-menu > div{overflow:hidden}
@@ -525,9 +530,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         <a href="#activities">Activities</a>
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
+        <a class="nav-fb" href="https://www.facebook.com/grevolankantours/" target="_blank" rel="noopener" aria-label="Damith on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22z"/></svg></a>
         <a class="btn btn-maroon wa-link" href="https://wa.me/94771949981" target="_blank" rel="noopener">WhatsApp <span class="sr">Damith (opens in a new tab)</span></a>
       </div>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+      <div class="nav-mob"><a class="nav-fb" href="https://www.facebook.com/grevolankantours/" target="_blank" rel="noopener" aria-label="Damith on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22z"/></svg></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span><b class="sr">Menu</b></button></div>
     </nav>
     <div class="mobile-menu" id="mobile-menu">
       <div>
@@ -536,6 +543,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         <a href="#how">How it works</a>
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
+        <a href="https://www.facebook.com/grevolankantours/" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
   </div>
