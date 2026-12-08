@@ -113,7 +113,7 @@ section{scroll-margin-top:76px}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
 @keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.paused *, .paused *::before, .paused *::after{animation-play-state:paused !important}
+.paused *, .paused *::before, .paused *::after, .offscreen *, .offscreen *::before, .offscreen *::after{animation-play-state:paused !important}
 
 /* Scene animation */
 .sun{animation:sunRise 2.4s var(--ease) both}
@@ -206,36 +206,39 @@ section{scroll-margin-top:76px}
 .regions-label{font-family:var(--display);text-transform:uppercase;color:var(--maroon);font-size:1.5rem;margin:4rem 0 1rem}
 
 /* Regions: image accordion. Tap or hover to open one panel, tap it again to close.
-   Photos are fixed-size and centred, so a panel reveals its photo as it grows instead of re-fitting it */
-.acc{--soft:cubic-bezier(.65,0,.35,1);--acc-open:520px;list-style:none;margin:0;padding:0;display:flex;gap:.6rem;height:clamp(380px,52vh,480px)}
-.acc-item{flex:1 1 0;min-width:0;transition:flex-grow .8s var(--soft)}
+   Kept cheap to animate: photos are fixed-size (panels reveal them), text moves with transforms only,
+   and the list has a fixed height so the rest of the page isn't re-laid out on every frame */
+.acc{--soft:cubic-bezier(.22,1,.36,1);--acc-open:520px;list-style:none;margin:0;padding:0;display:flex;gap:.6rem;height:clamp(380px,52vh,480px);contain:size layout style}
+.acc-item{flex:1 1 0;min-width:0;contain:layout style;transition:flex-grow .6s var(--soft)}
 .acc-item.is-open{flex-grow:5.5}
-.acc-btn{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--maroon-dk);color:var(--paper);text-align:left;box-shadow:0 10px 26px rgba(141,21,58,.14);-webkit-tap-highlight-color:transparent}
-.acc-btn img,.acc-art{position:absolute;top:0;left:50%;width:var(--acc-open);max-width:none;height:100%;object-fit:cover;transform:translateX(-50%);scale:1.1;transition:scale 1.2s var(--soft)}
+.acc-btn{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--maroon-dk);color:var(--paper);text-align:left;box-shadow:0 10px 26px rgba(141,21,58,.14);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.acc-btn img,.acc-art{position:absolute;top:0;left:50%;width:var(--acc-open);max-width:none;height:100%;object-fit:cover;transform:translateX(-50%);scale:1.08;transition:scale .9s var(--soft);backface-visibility:hidden}
 .acc-item.is-open .acc-btn img,.acc-item.is-open .acc-art{scale:1}
-.acc-btn::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(43,10,21,.32);transition:opacity .8s var(--soft);pointer-events:none}
+.acc-btn::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(43,10,21,.32);transition:opacity .45s ease;pointer-events:none}
 .acc-item.is-open .acc-btn::before{opacity:0}
 .acc-btn::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(43,10,21,0) 35%,rgba(43,10,21,.82) 100%);pointer-events:none}
-.acc-tab{position:absolute;z-index:2;inset:0;display:flex;justify-content:center;padding:1.2rem 0;font-family:var(--display);text-transform:uppercase;line-height:1;font-size:1.25rem;color:var(--gold);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;transition:opacity .35s ease .3s}
+.acc-tab{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:1.2rem 0;font-family:var(--display);text-transform:uppercase;line-height:1;font-size:1.25rem;color:var(--gold);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;transition:opacity .25s ease .2s}
 .acc-item.is-open .acc-tab{opacity:0;transition-delay:0s}
-.acc-text{position:absolute;z-index:2;left:0;bottom:0;width:var(--acc-open);max-width:100%;padding:1.3rem 1.4rem;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
-.acc-item.is-open .acc-text{opacity:1;transform:none;transition:opacity .5s ease .35s,transform .7s var(--soft) .3s}
+.acc-text{position:absolute;z-index:2;left:0;bottom:0;width:var(--acc-open);max-width:100%;padding:1.3rem 1.4rem;opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .3s ease}
+.acc-item.is-open .acc-text{opacity:1;transform:none;transition:opacity .35s ease .15s,transform .55s var(--soft) .1s}
 .acc-name{display:block;font-family:var(--display);text-transform:uppercase;line-height:.95;font-size:clamp(1.8rem,2.6vw,2.5rem);color:var(--gold)}
 .acc-places{display:block;max-width:34ch;margin-top:.45rem;font-size:.95rem;line-height:1.45;color:var(--paper)}
 @media (max-width:760px){
-  .acc{flex-direction:column;height:auto;gap:.5rem}
-  .acc-item{flex:none;height:62px;transition:height .7s var(--soft)}
-  .acc-item.is-open{height:300px}
-  .acc-btn{border-radius:14px}
-  .acc-btn img,.acc-art{top:50%;left:0;width:100%;height:300px;transform:translateY(-50%)}
-  .acc-btn::after{background:linear-gradient(180deg,rgba(43,10,21,.3) 0%,rgba(43,10,21,.85) 100%)}
+  .acc{--h:62px;--h-open:300px;flex-direction:column;gap:.5rem;height:auto;transition:height .6s var(--soft);contain:layout style}
+  .js .acc{contain:size layout style}
+  .acc-item{flex:none;height:var(--h);transition:height .6s var(--soft)}
+  .acc-item.is-open{height:var(--h-open)}
+  .acc-btn{border-radius:14px;box-shadow:none}
+  .acc-btn img,.acc-art{top:50%;left:0;width:100%;height:var(--h-open);transform:translateY(-50%)}
+  .acc-btn::after{background:linear-gradient(180deg,rgba(43,10,21,.25) 0%,rgba(43,10,21,.85) 100%)}
   .acc-tab{display:none}
-  .acc-text{width:100%;padding:0 1.1rem 1.05rem;opacity:1;transform:none}
-  .acc-item.is-open .acc-text{transition:none}
-  .acc-name{font-size:1.2rem;transition:font-size .6s var(--soft)}
-  .acc-item.is-open .acc-name{font-size:1.9rem}
-  .acc-places{max-height:0;margin-top:0;opacity:0;overflow:hidden;transition:max-height .5s var(--soft),margin-top .5s var(--soft),opacity .3s ease}
-  .acc-item.is-open .acc-places{max-height:5em;margin-top:.4rem;opacity:1;transition:max-height .6s var(--soft) .15s,margin-top .6s var(--soft) .15s,opacity .5s ease .3s}
+  /* Closed: the place names sit below the strip and the name is scaled down, all with transforms */
+  .acc-text{width:100%;padding:0 1.1rem 1rem;opacity:1;transform:translateY(calc(var(--drop,3rem) + .2rem));transition:transform .6s var(--soft)}
+  .acc-item.is-open .acc-text{transform:none;transition:transform .6s var(--soft)}
+  .acc-name{font-size:1.9rem;transform:scale(.63);transform-origin:0 100%;transition:transform .6s var(--soft)}
+  .acc-item.is-open .acc-name{transform:none}
+  .acc-places{margin-top:.4rem;opacity:0;transition:opacity .2s ease}
+  .acc-item.is-open .acc-places{opacity:1;transition:opacity .4s ease .15s}
 }
 
 /* Activities: cards slide sideways while the section is pinned */
@@ -490,8 +493,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .hero h1 .line > span,.hero .sub,.hero-ctas,.sun,.place-card.swap,.scroll-cue::after{animation:none !important}
   .glide,.band .row,.stack-card,.photo .scene-img,.hero-copy,.layer,.tilt-sun{transform:none !important;opacity:1 !important}
   .acc-btn img,.acc-art{scale:none !important}
-  .acc-item{transition:flex-grow .5s ease-in-out,height .5s ease-in-out !important}
-  .acc-btn::before,.acc-tab,.acc-text,.acc-places{transition:opacity .4s ease !important}
+  .acc,.acc-item{transition:flex-grow .45s ease-out,height .45s ease-out !important}
+  .acc-btn::before,.acc-tab,.acc-text,.acc-places,.acc-name{transition:opacity .3s ease,transform .45s ease-out !important}
   .js .map-wrap:not(.in) .pin{transform:none}
   .scroll-cue{display:none}
 }
@@ -1275,6 +1278,14 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     wakeTilt();
   }
 
+  // Pause the looping scene animations (hero, Damith's car) while they're off screen, so taps and scrolling stay smooth
+  if ("IntersectionObserver" in window) {
+    var offIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle("offscreen", !e.isIntersecting); });
+    });
+    [document.querySelector(".hero"), document.getElementById("photo")].forEach(function(el){ if (el) offIO.observe(el); });
+  }
+
   // Regions accordion: tap or hover opens a panel, tapping the open panel closes it
   var acc = document.getElementById("regions-acc");
   if (acc) {
@@ -1286,14 +1297,33 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         it.firstElementChild.setAttribute("aria-expanded", on ? "true" : "false");
         if (!on) it.hovered = false;
       });
+      if (typeof listHeight === "function") listHeight();
     };
     // Photos keep the open panel's width while panels grow, so they slide into view instead of re-fitting
     var sizeAcc = function(){
       var w = acc.clientWidth, gap = parseFloat(getComputedStyle(acc).columnGap) || 0;
       acc.style.setProperty("--acc-open", Math.round((w - gap * (accItems.length - 1)) * 5.5 / (5.5 + accItems.length - 1)) + "px");
     };
-    sizeAcc(); window.addEventListener("resize", sizeAcc);
+    // Phones: give the list an exact height (it only changes when every panel is closed or one opens from closed),
+    // and measure how far each panel's place names sit below its closed strip
+    var phone = window.matchMedia("(max-width:760px)");
+    var listHeight = function(){
+      if (!phone.matches) { acc.style.height = ""; return; }
+      var cs = getComputedStyle(acc), h = parseFloat(cs.getPropertyValue("--h")), ho = parseFloat(cs.getPropertyValue("--h-open")), gap = parseFloat(cs.rowGap) || 0;
+      var anyOpen = accItems.some(function(it){ return it.classList.contains("is-open"); });
+      acc.style.height = (accItems.length * h + gap * (accItems.length - 1) + (anyOpen ? ho - h : 0)) + "px";
+    };
+    var measureDrops = function(){
+      accItems.forEach(function(it){
+        var pl = it.querySelector(".acc-places");
+        it.style.setProperty("--drop", (pl.offsetHeight + parseFloat(getComputedStyle(pl).marginTop)) + "px");
+      });
+    };
+    var relayout = function(){ sizeAcc(); measureDrops(); listHeight(); };
+    relayout(); window.addEventListener("resize", relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureDrops);
     var holdAt = null; // after a click closes a panel, hover waits until the mouse has moved well away
+    var lastPt = null; // track the cursor ourselves: some browsers report no movement data
     accItems.forEach(function(li){
       var b = li.firstElementChild;
       b.addEventListener("click", function(e){
@@ -1307,7 +1337,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       b.addEventListener("focus", function(){ if (b.matches(":focus-visible")) setAcc(li); });
       // Open on real mouse movement only, so panels shifting under a still cursor can't flip-flop
       li.addEventListener("pointermove", function(e){
-        if (e.pointerType !== "mouse" || li.classList.contains("is-open") || !(e.movementX || e.movementY)) return;
+        if (e.pointerType !== "mouse") return;
+        var moved = !lastPt || lastPt.x !== e.clientX || lastPt.y !== e.clientY;
+        lastPt = {x: e.clientX, y: e.clientY};
+        if (!moved || li.classList.contains("is-open")) return;
         if (holdAt) { if (Math.abs(e.clientX - holdAt.x) + Math.abs(e.clientY - holdAt.y) < 80) return; holdAt = null; }
         setAcc(li); li.hovered = true;
       });
