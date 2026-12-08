@@ -106,9 +106,11 @@ section{scroll-margin-top:76px}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .line > span{display:inline-block;animation:lineUp 1.1s var(--ease) both}
 .hero h1 .line:nth-child(2) > span{animation-delay:.12s;color:var(--paper)}
-.hero .sub{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.3rem,2.2vw,1.8rem);color:var(--paper);margin:1.2rem 0 1.8rem;max-width:none;animation:fadeUp .9s .35s var(--ease) both}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:flex-start;animation:fadeUp .9s .5s var(--ease) both}
-.scroll-cue{position:absolute;left:50%;bottom:1.2rem;z-index:3;width:30px;height:48px;margin-left:-15px;border:2.5px solid var(--paper);border-radius:20px;opacity:.9}
+.hero .sub{display:flex;align-items:center;gap:.8rem;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.2rem,2vw,1.7rem);color:var(--gold);margin:1.3rem 0 2rem;max-width:none;animation:fadeUp .9s .35s var(--ease) both}
+.hero .sub::before{content:"";width:2.4rem;height:3px;border-radius:2px;background:currentColor;flex:none}
+.hero-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,15rem));gap:.9rem;justify-content:start;animation:fadeUp .9s .5s var(--ease) both}
+.hero-ctas .btn{min-height:60px;font-size:1.4rem;padding:.7rem 1.2rem}
+.scroll-cue{display:none;position:absolute;left:50%;bottom:5rem;z-index:3;width:30px;height:48px;margin-left:-15px;border:2.5px solid var(--paper);border-radius:20px;opacity:.9}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--white);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
 @keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
@@ -123,6 +125,7 @@ section{scroll-margin-top:76px}
 .car{offset-path:path("M-60 772 C200 752 420 776 640 764 C860 752 1080 780 1500 760");offset-rotate:auto;animation:drive 16s linear -7s infinite}
 @keyframes drive{from{offset-distance:0%}to{offset-distance:100%}}
 .birds{animation:birds 22s ease-in-out infinite alternate}
+.portrait .birds-wrap{transform:translate(760px,170px)}
 @keyframes birds{to{transform:translate(120px,-20px)}}
 .palm{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
 .palm.r{animation-delay:-3s}
@@ -240,6 +243,9 @@ section{scroll-margin-top:76px}
   .acc-places{margin-top:.4rem;opacity:0;transition:opacity .2s ease}
   .acc-item.is-open .acc-places{opacity:1;transition:opacity .4s ease .15s}
 }
+
+/* Very small phones: stack the hero buttons so their labels stay on one line */
+@media (max-width:359px){.hero .hero-ctas{grid-template-columns:1fr}.hero h1{font-size:3.3rem}.hero .hero-copy .sub{font-size:1rem;gap:.6rem}.hero .sub::before{width:1.5rem}}
 
 /* Activities: cards slide sideways while the section is pinned */
 .acts{background:var(--paper);color:var(--maroon);position:relative}
@@ -461,7 +467,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .mobile-menu a{display:block;font-family:var(--display);text-transform:uppercase;font-size:2.2rem;line-height:1;padding:.6rem 0;text-decoration:none;color:var(--paper)}
   .mobile-menu a:last-child{padding-bottom:1.4rem;color:var(--gold)}
   .hero{min-height:600px}
-  .hero .sub{padding:0 1rem}
+  .hero .sub{font-size:1.15rem;margin:1rem 0 1.5rem}
+  .hero-copy{padding-top:clamp(6.5rem,19svh,10rem)}
+  .hero-ctas{grid-template-columns:1fr 1fr;gap:.7rem}
+  .hero-ctas .btn{min-height:56px;font-size:1.15rem;padding:.5rem .6rem;gap:.45rem}
   .scroll-cue{display:none}
   .meet,.places,.how,.review,.contact{padding:4.5rem 0}
   .acts-pin{padding:4.5rem 0}
@@ -590,7 +599,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     </defs>
 
     <g class="tilt-sun"><circle class="sun" cx="1100" cy="520" r="120" fill="#FFE08A"/></g>
-    <g transform="translate(520 -60)"><g class="birds" fill="none" stroke="#FFE7A3" stroke-width="3" stroke-linecap="round">
+    <g class="birds-wrap" transform="translate(520 -60)"><g class="birds" fill="none" stroke="#FFE7A3" stroke-width="3" stroke-linecap="round">
       <path d="M260 230 q8 -8 16 0 q8 -8 16 0"/>
       <path d="M310 200 q6 -6 12 0 q6 -6 12 0"/>
       <path d="M1180 210 q7 -7 14 0 q7 -7 14 0"/>
@@ -1055,7 +1064,15 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
   // Hero framing on narrow screens
   var scene = document.getElementById("scene");
-  function frameScene(){ scene.setAttribute("viewBox", window.innerWidth < 760 ? "860 0 520 800" : "0 0 1440 800"); }
+  // Landscape screens see the whole drawing. Portrait screens (phones, tablets) get a frame around
+  // Sigiriya and the bridge, as wide as the screen allows, with the sky stretching up behind the text
+  function frameScene(){
+    var box = scene.parentNode, w = box.clientWidth || window.innerWidth, h = box.clientHeight || window.innerHeight;
+    if (w >= h) { scene.setAttribute("viewBox", "0 0 1440 800"); scene.classList.remove("portrait"); return; }
+    var vw = Math.max(720, Math.min(1000, w * 1.1)), vh = vw * h / w, cx = 955;
+    scene.setAttribute("viewBox", (cx - vw / 2).toFixed(0) + " " + (800 - vh).toFixed(0) + " " + vw.toFixed(0) + " " + vh.toFixed(0));
+    scene.classList.add("portrait");
+  }
   frameScene(); window.addEventListener("resize", frameScene);
 
 
