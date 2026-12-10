@@ -1616,7 +1616,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   form.addEventListener("change", function(e){
     var t = e.target;
     if (!canBuzz || !e.isTrusted || !t.closest || !t.closest(".chip")) return;
-    try { navigator.vibrate(t.checked ? 14 : 8); } catch (err) {}
+    try { navigator.vibrate(t.checked ? 9 : 5); } catch (err) {}
   });
   updateSend();
   send.addEventListener("click", function(e){ updateSend(); if (!validate()) e.preventDefault(); });
