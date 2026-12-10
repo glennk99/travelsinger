@@ -1687,7 +1687,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   form.addEventListener("change", function(e){
     var t = e.target;
     if (!canBuzz || !e.isTrusted || !t.closest || !t.closest(".chip")) return;
-    try { navigator.vibrate(t.checked ? [6, 6, 6, 6, 6, 6, 6] : [5, 6, 5, 6, 5]); } catch (err) {}  /* pulsed = softer, ~40ms / ~25ms */
+    try { navigator.vibrate(t.checked ? 18 : 11); } catch (err) {}  /* one smooth buzz; pulsed patterns felt like a double tap on Samsung */
   });
   updateSend();
   send.addEventListener("click", function(e){ updateSend(); if (!validate()) e.preventDefault(); });
