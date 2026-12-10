@@ -43,6 +43,12 @@
   --display:"Anton", Impact, "Arial Narrow Bold", sans-serif;
   --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
+  /* Motion system: every press uses the same two curves. Quint = instant, soft ease-out. Spring = release with a small overshoot */
+  --quint:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.4,.64,1);
+  --spring:linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);
+  --press-in:.13s;
+  --press-out:.6s;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -65,7 +71,7 @@ section{scroll-margin-top:76px}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.7rem 1.6rem;border-radius:6px;font-family:var(--display);font-size:1.25rem;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .3s var(--ease), background-color .25s ease, color .25s ease, box-shadow .3s var(--ease)}
 .btn:hover{transform:translateY(-3px)}
-.btn:active{transform:translateY(0) scale(.97)}
+.btn:active{transform:translateY(0)}
 .btn svg{width:1.3rem;height:1.3rem;flex:none}
 .btn-maroon{background:var(--maroon);color:var(--gold)}
 .btn-maroon:hover{box-shadow:0 12px 26px rgba(141,21,58,.3)}
@@ -137,6 +143,22 @@ section{scroll-margin-top:76px}
 
 /* Scroll-linked headings */
 .glide{will-change:transform}
+/* Scroll-driven motion. Where the browser supports it, these run off the main thread, side by side with taps
+   and other animations, so nothing queues behind JavaScript. Older browsers keep the JS version below. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline: view()){
+    .sda .glide{animation:glide-in linear both;animation-timing-function:cubic-bezier(.33,1,.68,1);animation-timeline:view();animation-range:cover 0% cover 30vh}
+    .sda .band{view-timeline-name:--band}
+    .sda .band .row{animation:band-a linear both;animation-timeline:--band;animation-range:cover 0% cover 100%}
+    .sda .band .row:nth-child(2){animation-name:band-b}
+    .sda .photo{view-timeline-name:--photo}
+    .sda .photo .scene-img,.sda .photo .real-photo{animation:photo-drift linear both;animation-timeline:--photo;animation-range:cover 0% cover 100%}
+  }
+}
+@keyframes glide-in{from{transform:translate3d(-12vw,0,0)}to{transform:none}}
+@keyframes band-a{from{transform:translate3d(-5%,0,0)}to{transform:translate3d(-30%,0,0)}}
+@keyframes band-b{from{transform:translate3d(-30%,0,0)}to{transform:translate3d(-5%,0,0)}}
+@keyframes photo-drift{from{transform:translate3d(0,6%,0)}to{transform:translate3d(0,-6%,0)}}
 
 /* Meet */
 .meet{padding:7rem 0;background:var(--white)}
@@ -260,7 +282,7 @@ section{scroll-margin-top:76px}
 .acts-viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1rem 0 1.5rem}
 .acts-viewport::-webkit-scrollbar{display:none}
 .acts-track{list-style:none;margin:0;padding:0 max(1.25rem, calc((100vw - 1200px) / 2));display:flex;gap:1.4rem;width:max-content;will-change:transform;filter:drop-shadow(0 14px 22px rgba(141,21,58,.2))}
-.act-card{--stub:136px;position:relative;scroll-snap-align:start;flex:none;width:300px;min-height:380px;border-radius:16px;padding:1.8rem 1.6rem 1.4rem;display:flex;flex-direction:column;will-change:transform;transition:box-shadow .3s ease;
+.act-card{--stub:136px;position:relative;scroll-snap-align:start;flex:none;width:300px;min-height:380px;border-radius:16px;padding:1.8rem 1.6rem 1.4rem;display:flex;flex-direction:column;transition:box-shadow .3s ease;
   -webkit-mask:radial-gradient(circle 15px at 0 calc(100% - var(--stub)),transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% calc(100% - var(--stub)),transparent 97%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 15px at 0 calc(100% - var(--stub)),transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% calc(100% - var(--stub)),transparent 97%,#000) right/51% 100% no-repeat}
 .act-card::after{content:"";position:absolute;left:22px;right:22px;bottom:var(--stub);border-top:2px dashed currentColor;opacity:.35}
@@ -405,12 +427,17 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* Press: quick ease-out quint squish on touch, springy release with a tiny overshoot.
    Only transform animates (GPU); the icon squishes a little deeper than the tile for a layered, soft feel */
-.chip{--quint:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1);--spring:linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1)}
-.chip > span{transition:background-color .2s var(--quint),border-color .2s var(--quint),color .2s var(--quint),transform .65s var(--spring);will-change:transform;backface-visibility:hidden}
+.chip > span{transition:background-color .2s var(--quint),border-color .2s var(--quint),color .2s var(--quint),transform .65s var(--spring)}
 .chip:active > span{transform:scale(.93);transition:background-color .2s var(--quint),border-color .1s var(--quint),color .2s var(--quint),transform .14s var(--quint)}
 .pick-tiles .chip > span svg{transition:color .2s var(--quint),transform .7s var(--spring)}
 .pick-tiles .chip:active > span svg{transform:scale(.86);transition:color .2s var(--quint),transform .14s var(--quint)}
 .pick-tiles .chip:active > span{border-color:var(--maroon)}
+.chip > span{transform-origin:var(--px,50%) var(--py,50%)}
+.pick-tiles .chip > span{isolation:isolate;overflow:hidden}
+.pick-tiles .chip > span::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(255,190,41,.45),rgba(255,190,41,0) 65%);
+  opacity:0;transform:scale(.6);transform-origin:var(--px,50%) var(--py,50%);transition:opacity .7s var(--quint),transform .7s var(--quint)}
+.pick-tiles .chip:active > span::before{opacity:1;transform:none;transition:opacity .12s var(--quint),transform .35s var(--quint)}
 .chip i{font-style:normal}
 .pick-hint{margin:-.2rem 0 .9rem;font-size:.95rem;color:#6B4A52}
 .pick-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
@@ -584,6 +611,21 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .foot-links button.cookie-link{display:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:inherit}
 .has-analytics .foot-links button.cookie-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--paper)}
 .foot-links button.cookie-link:hover{text-decoration:underline}
+/* ===== Motion system: one press feel everywhere =====
+   Finger down: quick ease-out quint squish toward the exact touch point. Release: spring back with a tiny overshoot.
+   Uses the separate `scale` property so it never fights the transforms these elements already use. */
+.btn,.gallery-tabs button,.wa-float,.acc-btn,.acts-arrows button,.menu-btn{transform-origin:var(--px,50%) var(--py,50%);-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:transform .3s var(--ease),background-color .25s ease,color .25s ease,box-shadow .3s var(--ease),border-color .25s ease,scale var(--press-out) var(--spring)}
+  .btn:active{scale:.94;transition:transform .3s var(--ease),background-color .25s ease,color .25s ease,box-shadow .3s var(--ease),border-color .25s ease,scale var(--press-in) var(--quint)}
+  .gallery-tabs button,.acts-arrows button,.menu-btn{transition:background-color .2s var(--quint),color .2s var(--quint),border-color .2s var(--quint),opacity .2s var(--quint),scale var(--press-out) var(--spring)}
+  .gallery-tabs button:active,.acts-arrows button:active,.menu-btn:active{scale:.92;transition:background-color .2s var(--quint),color .2s var(--quint),border-color .2s var(--quint),opacity .2s var(--quint),scale var(--press-in) var(--quint)}
+  .wa-float{transition:opacity .35s ease,transform .35s var(--ease),visibility 0s .35s,scale var(--press-out) var(--spring)}
+  .wa-float.show{transition:opacity .35s ease,transform .35s var(--ease),scale var(--press-out) var(--spring)}
+  .wa-float.show:active{scale:.88;transition:opacity .35s ease,transform .35s var(--ease),scale var(--press-in) var(--quint)}
+  .acc-btn{transition:scale var(--press-out) var(--spring)}
+  .acc-btn:active{scale:.98;transition:scale var(--press-in) var(--quint)}
+}
 </style>
 </head>
 <body>
@@ -1078,6 +1120,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var root = document.documentElement;
   root.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Browsers that can run scroll-linked motion on the compositor get it in CSS; the rest use the JS loop */
+  var sda = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) && !reduce;
+  if (sda) root.classList.add("sda");
   document.getElementById("year").textContent = new Date().getFullYear();
   function waUrl(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 
@@ -1214,6 +1259,17 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   /* ===== Scroll engine: everything is tied to scroll position, one rAF loop ===== */
   var nav = document.getElementById("nav-bar");
   document.addEventListener("touchstart", function(){}, { passive: true }); /* lets iPhone show the press state */
+  /* Presses start where you touch: record the finger position so the squish and glow grow from that point */
+  var PRESSABLE = ".chip, .btn, .gallery-tabs button, .wa-float, .acc-btn, .acts-arrows button, .menu-btn";
+  document.addEventListener("pointerdown", function(e){
+    var el = e.target.closest && e.target.closest(PRESSABLE);
+    if (!el) return;
+    if (el.classList.contains("chip")) el = el.querySelector("span") || el;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--px", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+    el.style.setProperty("--py", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+  }, { passive: true, capture: true });
   var floatBtn = document.querySelector(".wa-float");
   /* Scroll-aware floating button: the trip form has its own send button, so get out of its way */
   if ("IntersectionObserver" in window) {
@@ -1222,6 +1278,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     }, { rootMargin: "0px 0px -10% 0px" }).observe(document.getElementById("trip-form"));
   }
   var hero = document.querySelector(".hero");
+  var heroH = hero.offsetHeight;
+  window.addEventListener("resize", function(){ heroH = hero.offsetHeight; }, { passive: true });
   var heroCopy = document.getElementById("hero-copy");
   var layers = [].slice.call(document.querySelectorAll(".layer"));
   var glides = [].slice.call(document.querySelectorAll(".glide"));
@@ -1231,6 +1289,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var photoImg = function(){ return document.querySelector("#photo.has-photo .real-photo") || document.querySelector("#photo .scene-img"); };
   var photo = document.getElementById("photo");
   var lastY = 0, ticking = false;
+  var stackOn = true;
+  if (cards.length && "IntersectionObserver" in window) {
+    stackOn = false;
+    new IntersectionObserver(function(es){ stackOn = es[0].isIntersecting; }).observe(cards[0].parentNode);
+  }
   function clamp(v,a,b){ return Math.min(b, Math.max(a, v)); }
   function ease(t){ return 1 - Math.pow(1 - t, 3); }
 
@@ -1239,25 +1302,25 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     nav.classList.toggle("scrolled", y > 20);
     nav.classList.toggle("hide", y > lastY && y > vh && !document.body.classList.contains("menu-open"));
     lastY = y;
-    floatBtn.classList.toggle("show", y > hero.offsetHeight * 0.75);
+    floatBtn.classList.toggle("show", y > heroH * 0.75);
     if (reduce || root.classList.contains("paused")) { ticking = false; return; }
 
     // Hero: layered parallax and copy drifting away
-    if (y < hero.offsetHeight) {
+    if (y < heroH) {
       heroPaint(y);
-      heroCopy.style.opacity = String(1 - (y / hero.offsetHeight) * 1.4);
+      heroCopy.style.opacity = String(1 - (y / heroH) * 1.4);
       wakeTilt();
     }
 
-    // Headings glide in from the left as they enter
-    glides.forEach(function(el){
+    // Headings glide in from the left as they enter (CSS does this where supported)
+    if (!sda) glides.forEach(function(el){
       var r = el.getBoundingClientRect();
       var p = ease(clamp((vh - r.top) / (vh * 0.3), 0, 1));  /* fully in place by the time it's 70% up the screen */
       el.style.transform = p >= 0.999 ? "none" : "translate3d(" + ((1 - p) * -12) + "vw,0,0)";
     });
 
     // Place-name band moves with scroll, rows in opposite directions
-    if (band) {
+    if (band && !sda) {
       var br = band.getBoundingClientRect();
       if (br.bottom > 0 && br.top < vh) {
         var bp = (vh - br.top) / (vh + br.height);
@@ -1269,7 +1332,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     }
 
     // Photo: slow parallax inside its frame
-    var pi = photoImg();
+    var pi = sda ? null : photoImg();
     if (pi && photo) {
       var pr = photo.getBoundingClientRect();
       if (pr.bottom > 0 && pr.top < vh) {
@@ -1279,14 +1342,15 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     }
 
     // Stacking cards: earlier cards shrink and dim as the next one slides over
-    cards.forEach(function(c, i){
-      var next = cards[i + 1];
-      if (!next) return;
-      var cr = c.getBoundingClientRect(), nr = next.getBoundingClientRect();
-      var p = clamp((cr.bottom - nr.top) / cr.height, 0, 1);
-      c.style.transform = "scale(" + (1 - p * 0.06) + ")";
-      c.style.filter = "brightness(" + (1 - p * 0.18) + ")";
-    });
+    if (stackOn) {
+      var rects = cards.map(function(c){ return c.getBoundingClientRect(); });  /* all reads first */
+      cards.forEach(function(c, i){                                             /* then all writes */
+        if (!cards[i + 1]) return;
+        var p = clamp((rects[i].bottom - rects[i + 1].top) / rects[i].height, 0, 1);
+        c.style.transform = "scale(" + (1 - p * 0.06) + ")";
+        c.style.filter = "brightness(" + (1 - p * 0.18) + ")";
+      });
+    }
     ticking = false;
   }
   window.addEventListener("scroll", function(){ if (!ticking) { requestAnimationFrame(update); ticking = true; } }, {passive:true});
@@ -1310,9 +1374,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       tilt.tx = Math.sin(t * 0.7) * 0.45; tilt.ty = 0.5 + Math.sin(t * 0.45) * 0.3;
     }
     tilt.x += (tilt.tx - tilt.x) * 0.08; tilt.y += (tilt.ty - tilt.y) * 0.08;
-    if (y < hero.offsetHeight) heroPaint(y);
+    if (y < heroH && !ticking) heroPaint(y);
     var still = Math.abs(tilt.tx - tilt.x) < 0.002 && Math.abs(tilt.ty - tilt.y) < 0.002;
-    if ((still && tilt.src !== "idle") || y >= hero.offsetHeight || document.hidden || root.classList.contains("paused")) { tilt.run = false; return; }
+    if ((still && tilt.src !== "idle") || y >= heroH || document.hidden || root.classList.contains("paused")) { tilt.run = false; return; }
     requestAnimationFrame(tiltStep);
   }
   function wakeTilt(){ if (!reduce && !tilt.run) { tilt.run = true; requestAnimationFrame(tiltStep); } }
