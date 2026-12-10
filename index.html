@@ -400,14 +400,16 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .chip input{position:absolute;top:0;left:0;width:1px;height:1px;min-height:0;margin:0;padding:0;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
 .chip:has(input:focus-visible) > span{outline:3px solid var(--maroon);outline-offset:3px}
 .chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.chip > span{transition:background-color .14s ease,border-color .14s ease,color .14s ease,box-shadow .2s ease,transform .22s cubic-bezier(.34,1.56,.64,1)}
-.chip:active > span{transform:scale(.95);transition-duration:.08s}
+/* Press: instant squish on touch, soft ease-out quint release. Only transform animates, so it runs on the GPU */
+.chip{--quint:cubic-bezier(.22,1,.36,1)}
+.chip > span{transition:background-color .2s var(--quint),border-color .2s var(--quint),color .2s var(--quint),transform .5s var(--quint);will-change:transform;backface-visibility:hidden}
+.chip:active > span{transform:scale(.96);transition:background-color .2s var(--quint),border-color .1s var(--quint),color .2s var(--quint),transform .12s var(--quint)}
 .pick-tiles .chip:active > span{border-color:var(--maroon)}
 .chip i{font-style:normal}
 .pick-hint{margin:-.2rem 0 .9rem;font-size:.95rem;color:#6B4A52}
 .pick-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
 .pick-tiles .chip > span{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.6rem;height:100%;min-height:112px;padding:.85rem .9rem;border-radius:16px;border:2px solid #E9CF92;background:var(--bg);color:var(--ink);font-weight:600;font-size:.98rem;line-height:1.2}
-.pick-tiles svg{width:40px;height:40px;color:var(--maroon);transition:color .2s ease}
+.pick-tiles svg{width:40px;height:40px;color:var(--maroon);transition:color .2s cubic-bezier(.22,1,.36,1)}
 .pick-tiles em{font-style:normal}
 .pick-tiles small{display:block;font-weight:500;font-size:.85rem;color:#6B4A52;margin-top:.15rem}
 .pick-tiles .chip > span::after{content:"";position:absolute;top:.6rem;right:.6rem;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:2px solid #E9CF92;background:var(--white) center/14px no-repeat}
@@ -417,7 +419,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .pick-tiles .chip:has(input:checked) > span::after{animation:tick-pop .5s cubic-bezier(.34,1.56,.64,1) both;animation-timing-function:linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);border-color:var(--gold);background-color:var(--maroon);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23FFBE29' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 @keyframes tick-pop{from{transform:scale(.3) rotate(-25deg)}to{transform:none}}
 @media (hover:hover){.pick-tiles .chip:hover > span{border-color:var(--maroon)}}
-@media (prefers-reduced-motion:reduce){.chip > span{transition:background-color .14s ease,border-color .14s ease,color .14s ease}.chip:active > span{transform:none}.pick-tiles .chip:has(input:checked) > span::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.chip > span{transition:background-color .2s ease,border-color .2s ease,color .2s ease}.chip:active > span{transform:none}.pick-tiles .chip:has(input:checked) > span::after{animation:none}}
 @media (max-width:760px){.pick-tiles{grid-template-columns:1fr 1fr}.pick-tiles .chip > span{min-height:104px}}
 .my-trip{padding:1rem 1.1rem;border-radius:18px;background:var(--maroon);color:var(--white)}
 .my-trip h4{margin:0 0 .55rem;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em;color:var(--gold)}
