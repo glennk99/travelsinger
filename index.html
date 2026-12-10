@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Travel Singer | Damith, Your Private Driver in Sri Lanka</title>
 <meta name="description" content="Ayubowan! I'm Damith, a private driver in Sri Lanka. Airport pickups and tours anywhere on the island: Sigiriya, Kandy, Ella, Galle, Mirissa, Yala, Trincomalee, Jaffna and more.">
@@ -21,13 +21,14 @@
 <meta name="theme-color" content="#FFBE29">
 <link rel="canonical" href="https://travelsinger.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%238D153A%22/%3E%3Cpath d=%22M14 44 C16 34 20 26 26 22 L38 21 C44 26 48 34 50 44 Z%22 fill=%22%23FFBE29%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TravelAgency","name":"Travel Singer","url":"https://travelsinger.com/","telephone":"+94771949981","description":"Private driver tours across Sri Lanka with Damith.","areaServed":"Sri Lanka","sameAs":["https://www.facebook.com/grevolankantours/"]}
 </script>
 <style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dmsans-latin.woff2) format('woff2')}
 :root{
   --paper:#FFF4DC;
   --bg:#FFF3CF;
@@ -291,7 +292,7 @@ section{scroll-margin-top:76px}
 .gallery-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.5rem;padding:0;list-style:none}
 .gallery-tabs button{font-family:var(--display);text-transform:uppercase;font-size:1.05rem;letter-spacing:.02em;min-height:44px;padding:.45rem 1.1rem;border-radius:999px;border:2px solid var(--maroon);background:transparent;color:var(--maroon);cursor:pointer;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
 .gallery-tabs button[aria-pressed="true"]{background:var(--maroon);color:var(--gold)}
-.gallery-tabs .n{font-family:var(--body);font-weight:700;font-size:.8rem;margin-left:.35rem;opacity:.75}
+.gallery-tabs .n{font-family:var(--body);font-weight:700;font-size:.8rem;margin-left:.35rem;opacity:1}
 .gallery-tabs button:focus-visible,.gallery-grid button:focus-visible,.lightbox button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .gallery-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:250px;grid-auto-flow:dense;gap:1rem}
 .gallery-grid li{border-radius:18px;overflow:hidden;background:var(--paper)}
@@ -554,6 +555,16 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .acts-dot:focus-visible,.acts-arrow:focus-visible{outline:3px solid #2A6FDB;outline-offset:2px}
 .pin-mode .acts-nav,.pin-mode .acts-swipe,.pin-mode .acts-fade{display:none}
 @media (prefers-reduced-motion:reduce){.acts-swipe svg{animation:none}}
+.consent{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;max-width:330px;margin-right:5.5rem;padding:1rem 1.1rem;border-radius:14px;background:var(--maroon-dk);color:var(--paper);box-shadow:0 12px 30px rgba(43,10,21,.3);font-size:.95rem;line-height:1.4}
+.consent[hidden]{display:none}
+.consent p{margin:0 0 .75rem}
+.consent div{display:flex;gap:.5rem}
+.consent button{min-height:44px;padding:.4rem 1rem;border-radius:6px;border:2px solid var(--gold);font-family:var(--display);text-transform:uppercase;font-size:1.05rem;cursor:pointer;background:none;color:var(--gold)}
+.consent button.yes{background:var(--gold);color:var(--maroon)}
+.consent button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.foot-links button.cookie-link{display:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:inherit}
+.has-analytics .foot-links button.cookie-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--paper)}
+.foot-links button.cookie-link:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -754,18 +765,18 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         <li><button type="button" data-filter="video" aria-pressed="false">Videos<span class="n">3</span></button></li>
       </ul>
       <ul class="gallery-grid">
-        <li data-cat="places" style="--focus:50% 50%"><button type="button" aria-label="View photo: Sigiriya"><img src="images/thumbs/trip-37.webp" data-full="images/trip-37.jpg" alt="Sigiriya" decoding="async"></button></li>
-        <li data-cat="places" style="--focus:50% 55%"><button type="button" aria-label="View photo: Hill country viewpoint"><img src="images/thumbs/trip-17.webp" data-full="images/trip-17.jpg" alt="Hill country viewpoint" decoding="async"></button></li>
-        <li data-cat="video" class="is-video" style="--focus:50% 60%"><button type="button" aria-label="Play video: Nine Arch Bridge, Ella"><img src="images/thumbs/video-1.webp" data-full="images/video-1.jpg" data-video="videos/video-1.mp4" alt="Nine Arch Bridge, Ella" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dur">0:36</span></button></li>
-        <li data-cat="guests" style="--focus:50% 70%"><button type="button" aria-label="View photo: Coconut Tree Hill, Mirissa"><img src="images/thumbs/trip-1.webp" data-full="images/trip-1.jpg" alt="Coconut Tree Hill, Mirissa" decoding="async"></button></li>
-        <li data-cat="places" style="--focus:50% 45%"><button type="button" aria-label="View photo: Hill country views"><img src="images/thumbs/trip-36.webp" data-full="images/trip-36.jpg" alt="Hill country views" decoding="async"></button></li>
-        <li data-cat="video" class="is-video" style="--focus:50% 45%"><button type="button" aria-label="Play video: Wild elephant by the road"><img src="images/thumbs/video-3.webp" data-full="images/video-3.jpg" data-video="videos/video-3.mp4" alt="Wild elephant by the road" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dur">0:10</span></button></li>
-        <li data-cat="places" style="--focus:72% 18%"><button type="button" aria-label="View photo: Galle Fort lighthouse"><img src="images/thumbs/trip-33.webp" data-full="images/trip-33.jpg" alt="Galle Fort lighthouse" decoding="async"></button></li>
-        <li data-cat="food" style="--focus:50% 78%"><button type="button" aria-label="View photo: Burger and grilled chicken"><img src="images/thumbs/trip-38.webp" data-full="images/trip-38.jpg" alt="Burger and grilled chicken" decoding="async"></button></li>
-        <li data-cat="places" style="--focus:50% 45%"><button type="button" aria-label="View photo: South coast from the sea"><img src="images/thumbs/trip-32.webp" data-full="images/trip-32.jpg" alt="South coast from the sea" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 50%"><button type="button" aria-label="View photo: Sigiriya"><img src="images/thumbs/trip-37.webp" data-full="images/trip-37.jpg" alt="Sigiriya" loading="lazy" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 55%"><button type="button" aria-label="View photo: Hill country viewpoint"><img src="images/thumbs/trip-17.webp" data-full="images/trip-17.jpg" alt="Hill country viewpoint" loading="lazy" decoding="async"></button></li>
+        <li data-cat="video" class="is-video" style="--focus:50% 60%"><button type="button" aria-label="Play video: Nine Arch Bridge, Ella"><img src="images/thumbs/video-1.webp" data-full="images/video-1.jpg" data-video="videos/video-1.mp4" alt="Nine Arch Bridge, Ella" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dur" aria-hidden="true">0:36</span></button></li>
+        <li data-cat="guests" style="--focus:50% 70%"><button type="button" aria-label="View photo: Coconut Tree Hill, Mirissa"><img src="images/thumbs/trip-1.webp" data-full="images/trip-1.jpg" alt="Coconut Tree Hill, Mirissa" loading="lazy" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 45%"><button type="button" aria-label="View photo: Hill country views"><img src="images/thumbs/trip-36.webp" data-full="images/trip-36.jpg" alt="Hill country views" loading="lazy" decoding="async"></button></li>
+        <li data-cat="video" class="is-video" style="--focus:50% 45%"><button type="button" aria-label="Play video: Wild elephant by the road"><img src="images/thumbs/video-3.webp" data-full="images/video-3.jpg" data-video="videos/video-3.mp4" alt="Wild elephant by the road" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dur" aria-hidden="true">0:10</span></button></li>
+        <li data-cat="places" style="--focus:72% 18%"><button type="button" aria-label="View photo: Galle Fort lighthouse"><img src="images/thumbs/trip-33.webp" data-full="images/trip-33.jpg" alt="Galle Fort lighthouse" loading="lazy" decoding="async"></button></li>
+        <li data-cat="food" style="--focus:50% 78%"><button type="button" aria-label="View photo: Burger and grilled chicken"><img src="images/thumbs/trip-38.webp" data-full="images/trip-38.jpg" alt="Burger and grilled chicken" loading="lazy" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 45%"><button type="button" aria-label="View photo: South coast from the sea"><img src="images/thumbs/trip-32.webp" data-full="images/trip-32.jpg" alt="South coast from the sea" loading="lazy" decoding="async"></button></li>
         <li data-cat="places" style="--focus:50% 60%"><button type="button" aria-label="View photo: Wild elephants"><img src="images/thumbs/trip-8.webp" data-full="images/trip-8.jpg" alt="Wild elephants" decoding="async" loading="lazy"></button></li>
         <li data-cat="places" style="--focus:50% 40%"><button type="button" aria-label="View photo: Waterfall viewpoint, hill country"><img src="images/thumbs/trip-14.webp" data-full="images/trip-14.jpg" alt="Waterfall viewpoint, hill country" decoding="async" loading="lazy"></button></li>
-        <li data-cat="video" class="is-video" style="--focus:50% 50%"><button type="button" aria-label="Play video: Road through the palmyra palms"><img src="images/thumbs/video-2.webp" data-full="images/video-2.jpg" data-video="videos/video-2.mp4" alt="Road through the palmyra palms" decoding="async" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dur">0:30</span></button></li>
+        <li data-cat="video" class="is-video" style="--focus:50% 50%"><button type="button" aria-label="Play video: Road through the palmyra palms"><img src="images/thumbs/video-2.webp" data-full="images/video-2.jpg" data-video="videos/video-2.mp4" alt="Road through the palmyra palms" decoding="async" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="dur" aria-hidden="true">0:30</span></button></li>
         <li data-cat="guests" style="--focus:40% 50%"><button type="button" aria-label="View photo: Safari jeep"><img src="images/thumbs/trip-18.webp" data-full="images/trip-18.jpg" alt="Safari jeep" decoding="async" loading="lazy"></button></li>
         <li data-cat="places" style="--focus:50% 60%"><button type="button" aria-label="View photo: Lake below Sigiriya"><img src="images/thumbs/trip-11.webp" data-full="images/trip-11.jpg" alt="Lake below Sigiriya" decoding="async" loading="lazy"></button></li>
         <li data-cat="places" style="--focus:50% 45%"><button type="button" aria-label="View photo: Hindu temple, hill country"><img src="images/thumbs/trip-22.webp" data-full="images/trip-22.jpg" alt="Hindu temple, hill country" decoding="async" loading="lazy"></button></li>
@@ -1008,6 +1019,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       <a class="email-link" data-email-link href="#contact">Email</a>
       <a href="#places">Places</a>
       <a href="#activities">Activities</a>
+      <button type="button" class="cookie-link" data-cookie-settings>Cookies</button>
     </nav>
     <p class="foot-base">&copy; <span id="year">2026</span> Travel Singer</p>
   </div>
@@ -1039,7 +1051,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   /* ===== SETTINGS =====
      EMAIL: Damith's email address (leave empty to hide email links)
      TRIPADVISOR_URL: paste Damith's Tripadvisor page link between the quotes to show the review buttons */
-  var EMAIL = "damithgrevo20@gmail.com";
+  var EMAIL = ["damithgrevo20", "gmail.com"].join("@");
   var WA = "94771949981";
   var TRIPADVISOR_URL = "";
 
@@ -1093,8 +1105,19 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       t.parentElement.hidden = n === 0;
     });
   }
+  /* Only fetch the big photo for the feature tile once the gallery is close to the screen. */
+  var galNear = !("IntersectionObserver" in window), galPending = null;
+  if (!galNear) {
+    var galIO = new IntersectionObserver(function(es){
+      if (!es.some(function(e){ return e.isIntersecting; })) return;
+      galNear = true; galIO.disconnect();
+      if (galPending) sharpen(galPending);
+    }, { rootMargin: "300px 0px" });
+    galIO.observe(document.getElementById("gallery"));
+  }
   function sharpen(img){
     if (!img || img.dataset.sharp) return;
+    if (!galNear) { galPending = img; return; }
     img.dataset.sharp = "1";
     var big = new Image();
     big.onload = function(){ img.src = big.src; };
@@ -1733,6 +1756,78 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   }
 
   update();
+})();
+</script>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I use cookies to see how people find and use this site? No ads, nothing sold.</p>
+  <div><button type="button" class="yes" data-consent="yes">Yes</button><button type="button" data-consent="no">No thanks</button></div>
+</div>
+<script>
+/* ANALYTICS. Paste the Google Analytics ID (starts with G-) below, and the Microsoft Clarity ID if you want heatmaps.
+   Nothing loads and no cookie is set until an ID is filled in AND the visitor taps Yes. */
+(function(){
+  var GA_ID = "";       // e.g. "G-ABC123XYZ9"
+  var CLARITY_ID = "";  // optional, e.g. "abcd1234ef"
+  var KEY = "ts-consent", loaded = false;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  if (!GA_ID && !CLARITY_ID) return;
+  document.documentElement.classList.add("has-analytics");
+
+  function getChoice(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function setChoice(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+  function addScript(src){ var t = document.createElement("script"); t.async = true; t.src = src; document.head.appendChild(t); }
+
+  function load(){
+    if (loaded) return; loaded = true;
+    if (GA_ID) {
+      gtag("consent", "default", { ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied", analytics_storage:"granted" });
+      gtag("js", new Date());
+      gtag("config", GA_ID, { allow_google_signals:false, allow_ad_personalization_signals:false });
+      addScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID));
+    }
+    if (CLARITY_ID) {
+      window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+      window.clarity("consentv2", { ad_Storage:"denied", analytics_Storage:"granted" });
+      addScript("https://www.clarity.ms/tag/" + encodeURIComponent(CLARITY_ID));
+    }
+  }
+
+  var box = document.getElementById("consent");
+  function ask(){ box.hidden = false; }
+  box.addEventListener("click", function(e){
+    var b = e.target.closest("[data-consent]"); if (!b) return;
+    var was = getChoice(), v = b.getAttribute("data-consent");
+    setChoice(v); box.hidden = true;
+    if (v === "yes") load();
+    else if (was === "yes") location.reload(); /* stop tracking straight away */
+  });
+  document.addEventListener("click", function(e){ if (e.target.closest("[data-cookie-settings]")) ask(); });
+
+  var c = getChoice();
+  if (c === "yes") load(); else if (c !== "no") setTimeout(ask, 1500);
+
+  /* Events: every WhatsApp, call and email tap is sent as generate_lead (mark it as a key event in GA). */
+  function where(el){
+    if (el.closest(".wa-float")) return "floating_button";
+    var sec = el.closest("section[id], header, footer");
+    return sec ? (sec.id || sec.tagName.toLowerCase()) : "page";
+  }
+  function track(name, params){ if (loaded && GA_ID) gtag("event", name, params); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("a, button"); if (!a) return;
+    var href = a.getAttribute("href") || "", method = null;
+    if (a.id === "send-wa") method = "trip_form_whatsapp";
+    else if (a.id === "send-mail") method = "trip_form_email";
+    else if (href.indexOf("wa.me/") > -1) method = "whatsapp";
+    else if (href.indexOf("tel:") === 0) method = "phone";
+    else if (href.indexOf("mailto:") === 0 || a.classList.contains("email-link")) method = "email";
+    if (method) track("generate_lead", { method: method, link_location: where(a) });
+    else if (href.indexOf("facebook.com") > -1) track("social_click", { network: "facebook", link_location: where(a) });
+  }, true);
+  var vid = document.getElementById("lb-vid");
+  if (vid) vid.addEventListener("play", function(){ track("video_play", { video: (vid.currentSrc || "").split("/").pop() }); });
 })();
 </script>
 </body>
