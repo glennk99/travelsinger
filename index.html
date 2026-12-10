@@ -169,7 +169,10 @@ section{scroll-margin-top:76px}
 .sc-carflag{transform-box:fill-box;transform-origin:0 50%;animation:flutter .5s ease-in-out infinite alternate}
 .sc-birds{animation:birds 18s ease-in-out infinite alternate}
 .meet h2{color:var(--maroon);margin-bottom:1.6rem}
-.meet .big{font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.5;color:var(--ink);max-width:34ch;margin-bottom:2rem}
+/* Magazine-style intro: one confident lead line, then a quieter body line */
+.meet .lead{font-size:clamp(1.375rem,2.2vw,1.85rem);line-height:1.3;font-weight:500;color:var(--maroon);max-width:26ch;margin:0 0 .9rem;text-wrap:balance}
+.meet .big{font-size:clamp(1.0625rem,1.3vw,1.2rem);line-height:1.6;color:var(--ink);opacity:.82;max-width:40ch;margin:0 0 2rem;text-wrap:pretty}
+.nowrap{white-space:nowrap}
 
 /* Scroll band */
 .band{background:var(--maroon);color:var(--gold);overflow:hidden;padding:2.2rem 0;border-block:5px solid var(--gold)}
@@ -460,8 +463,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 @media (max-width:1100px){
   .meet-grid{grid-template-columns:1fr;gap:3rem}
   .review-grid{grid-template-columns:1fr;gap:2.5rem}
-  .photo-wrap{max-width:300px;margin-left:18px}
-  .exp-badge{width:96px;height:96px;left:-16px;top:18px}
+  .photo-wrap{max-width:none;margin-left:0}
+  .photo{border-radius:28px;aspect-ratio:1/1}
+  .exp-badge{width:96px;height:96px;left:-4px;top:-14px}
+  .meet h2{margin-bottom:1.25rem}
+  .meet .lead{max-width:none}
   .exp-badge b{font-size:1.85rem}
   .exp-badge span{font-size:.8rem}
   .where-grid{grid-template-columns:1fr}
@@ -754,7 +760,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       </div>
       <div>
         <h2 class="glide" id="meet-h">Hi, I'm Damith</h2>
-        <p class="big">I've been driving since 2018, taking guests all around Sri Lanka in a comfortable, air-conditioned car. Tell me what you'd love to see and I'll plan an easy route, with good food stops on the way.</p>
+        <p class="lead">I take guests all around Sri Lanka in a comfortable, <span class="nowrap">air-conditioned</span> car.</p>
+        <p class="big">Tell me what you'd love to see and I'll plan an easy route, with good food stops on the way.</p>
         <a class="btn btn-maroon wa-link" href="https://wa.me/94771949981" target="_blank" rel="noopener">Say hello <span class="sr">on WhatsApp (opens in a new tab)</span></a>
       </div>
     </div>
@@ -1245,8 +1252,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     // Headings glide in from the left as they enter
     glides.forEach(function(el){
       var r = el.getBoundingClientRect();
-      var p = ease(clamp((vh - r.top) / (vh * 0.55), 0, 1));
-      el.style.transform = "translate3d(" + ((1 - p) * -12) + "vw,0,0)";
+      var p = ease(clamp((vh - r.top) / (vh * 0.3), 0, 1));  /* fully in place by the time it's 70% up the screen */
+      el.style.transform = p >= 0.999 ? "none" : "translate3d(" + ((1 - p) * -12) + "vw,0,0)";
     });
 
     // Place-name band moves with scroll, rows in opposite directions
