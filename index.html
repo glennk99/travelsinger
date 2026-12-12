@@ -651,8 +651,29 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .wa-float{background:#25D366 !important;color:#fff}
 .wa-float:hover{background:#1ebe5b !important}
 .brand{white-space:nowrap}
-@media (max-width:380px){.brand{font-size:1.25rem;gap:.4rem}.brand .flag{width:34px;height:17px}}
-@media (max-width:400px){.nav-mob{gap:.35rem}.soc-sm{width:30px;height:30px}.soc-sm svg{width:16px;height:16px}.brand{font-size:1.45rem}}
+@media (max-width:760px){
+  .nav{gap:.6rem}
+  .nav-bar .wrap{width:min(1200px,100% - 1.6rem)}
+  .brand{font-size:1.5rem;gap:.45rem}
+  .brand .flag{width:38px;height:19px}
+  .nav-mob{gap:.55rem}
+  .soc-sm{width:32px;height:32px}.soc-sm svg{width:17px;height:17px}
+  .nav-mob .menu-btn{width:42px;height:42px;margin-left:.2rem}
+}
+@media (max-width:460px){
+  .brand{font-size:1.3rem;gap:.4rem}
+  .brand .flag{width:34px;height:17px}
+  .nav-mob{gap:.5rem}
+  .soc-sm{width:30px;height:30px}.soc-sm svg{width:16px;height:16px}
+  .nav-mob .menu-btn{width:40px;height:40px;margin-left:.15rem}
+}
+@media (max-width:375px){
+  .brand{font-size:1.15rem;gap:.35rem}
+  .brand .flag{width:30px;height:15px}
+  .nav-mob{gap:.42rem}
+  .soc-sm{width:28px;height:28px}.soc-sm svg{width:15px;height:15px}
+  .nav-mob .menu-btn{width:38px;height:38px;margin-left:.1rem}
+}
 
 /* Big screens: the regions strip breaks out wider and taller so the photos fill more of a monitor */
 @media (min-width:1300px){
