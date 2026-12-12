@@ -626,6 +626,18 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .acc-btn{transition:scale var(--press-out) var(--spring)}
   .acc-btn:active{scale:.98;transition:scale var(--press-in) var(--quint)}
 }
+/* Micro-interactions: field shake on errors, tick on send, loading shimmer on photos */
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
+#send-wa.sent{background:#1F7A4D;border-color:#1F7A4D;color:var(--white)}
+#send-wa .tick{width:24px;height:24px}
+#send-wa .tick path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .45s .05s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-20% 0}}
+.gallery-grid.skel li:not(.ok){background:linear-gradient(100deg,#F3E2BC 30%,#FFF4DC 50%,#F3E2BC 70%) 0 0/250% 100%;animation:shimmer 1.3s linear infinite}
+.gallery-grid.skel img{opacity:0;transition:opacity .45s ease,transform .8s var(--ease)}
+.gallery-grid.skel li.ok img{opacity:1}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}#send-wa .tick path{animation:none;stroke-dashoffset:0}.gallery-grid.skel li:not(.ok){animation:none}}
 </style>
 </head>
 <body>
@@ -1208,7 +1220,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     if (first) first.querySelector("button").focus({preventScroll:true});
   });
   if (small.addEventListener) small.addEventListener("change", apply);
+  grid.classList.add("skel");
   grid.querySelectorAll("img").forEach(function(img){
+    function ok(){ var li = img.closest("li"); if (li) li.classList.add("ok"); }
+    if (img.complete && img.naturalWidth) ok(); else img.addEventListener("load", ok);
     function bad(){ var li = img.closest("li"); if (li) { li.remove(); countTabs(); apply(); if (!grid.children.length) gal.hidden = true; } }
     if (img.complete && !img.naturalWidth && img.loading !== "lazy") bad();
     else img.addEventListener("error", bad);
@@ -1671,10 +1686,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       return !(n >= 1 && n <= 60 && Math.floor(n) === n);
     }}
   ];
+  function shake(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); el.addEventListener("animationend", function(){ el.classList.remove("shake"); }, {once:true}); }
   function mark(c, bad){ c.msg.hidden = !bad; if (bad) c.el.setAttribute("aria-invalid", "true"); else c.el.removeAttribute("aria-invalid"); }
   function validate(){
     var first = null;
-    checks.forEach(function(c){ var bad = c.bad(); mark(c, bad); if (bad && !first) first = c.el; });
+    checks.forEach(function(c){ var bad = c.bad(); mark(c, bad); if (bad) shake(c.el); if (bad && !first) first = c.el; });
     if (first) first.focus();
     return !first;
   }
@@ -1690,7 +1706,17 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     try { navigator.vibrate(t.checked ? 18 : 11); } catch (err) {}  /* one smooth buzz; pulsed patterns felt like a double tap on Samsung */
   });
   updateSend();
-  send.addEventListener("click", function(e){ updateSend(); if (!validate()) e.preventDefault(); });
+  var sentTimer = null, sendHTML = send.innerHTML;
+  send.addEventListener("click", function(e){
+    updateSend();
+    if (!validate()) { e.preventDefault(); return; }
+    setTimeout(function(){
+      send.classList.add("sent");
+      send.innerHTML = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Opening WhatsApp</span>';
+      clearTimeout(sentTimer);
+      sentTimer = setTimeout(function(){ send.classList.remove("sent"); send.innerHTML = sendHTML; }, 3000);
+    }, 0);
+  });
 
   /* ===== Email chooser: Gmail (app on iPhone and Android, web on computers), the phone's mail app, or copy ===== */
   var sheet = document.getElementById("mail-sheet");
