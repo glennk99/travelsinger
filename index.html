@@ -715,6 +715,32 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .rev-who b{display:block;color:var(--paper)}
 .rev-who small{display:block;font-size:.9rem;color:var(--cream);opacity:.85}
 .g-hidden [data-g]{display:none !important}
+.rev-carousel{min-width:0}
+.rev-track{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:.4rem .2rem 1.6rem;margin:-.4rem -.2rem -1.6rem;-webkit-overflow-scrolling:touch}
+.rev-track::-webkit-scrollbar{display:none}
+.rev-track:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:30px}
+.rev-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column}
+.rev-slide blockquote{flex:1}
+.rev-slide blockquote p + p{margin-top:.8rem}
+.ta-head{display:flex;align-items:center;gap:.75rem}
+.ta-badge{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#34E0A1;color:#000;flex:none}
+.ta-badge svg{width:26px;height:26px}
+.ta-src b{display:block;color:var(--paper);font-size:1rem;letter-spacing:.02em}
+.ta-bubbles{display:flex;gap:4px;margin-top:4px}
+.ta-bubbles i{width:14px;height:14px;border-radius:50%;background:#34E0A1}
+.rev-who .ta-more{margin-left:auto;align-self:center;color:var(--gold);font-weight:700;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.rev-who .ta-more:hover{color:var(--cream)}
+.rev-nav{display:flex;align-items:center;gap:.8rem;margin-top:1.1rem}
+.rev-arrow{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--maroon);background:transparent;color:var(--maroon);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.rev-arrow svg{width:20px;height:20px}
+.rev-arrow:hover:not(:disabled){background:var(--maroon);color:var(--gold)}
+.rev-arrow:disabled{opacity:.3;cursor:default}
+.rev-dots{display:flex;gap:.45rem}
+.rev-dots i{width:9px;height:9px;border-radius:999px;background:rgba(141,21,58,.25);transition:width .3s,background .3s}
+.rev-dots i.on{width:26px;background:var(--maroon)}
+.rev-hint{margin-left:auto;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);opacity:.7}
+@media (hover:hover) and (pointer:fine){.rev-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.rev-track{scroll-behavior:auto}.rev-dots i{transition:none}}
 @media (max-width:760px){.rev-card{padding:2.1rem 1.4rem 1.8rem}.rev-q{width:48px;height:40px;right:1.3rem;top:1.3rem}}
 </style>
 </head>
@@ -1059,7 +1085,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           <div class="rev-plat-txt"><b>Tripadvisor</b><span>Read and write reviews</span></div>
           <div class="rev-btns">
             <a class="btn btn-maroon ta-link" href="https://www.tripadvisor.com/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read reviews <span class="sr">(opens in a new tab)</span></a>
-            <a class="btn btn-line ta-write" href="https://www.tripadvisor.com/UserReviewEdit-g293962-d34865549-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Write a review <span class="sr">(opens in a new tab)</span></a>
+            <a class="btn btn-line ta-write" href="https://www.tripadvisor.co.uk/UserReview-g293962-d34865549-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Write a review <span class="sr">(opens in a new tab)</span></a>
           </div>
         </div>
         <div class="rev-plat" data-g>
@@ -1071,19 +1097,45 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </div>
       </div>
-      <figure class="rev-card">
-        <svg class="rev-q" viewBox="0 0 48 40" aria-hidden="true"><path fill="currentColor" d="M0 40V24C0 10.5 6.3 2.5 19 0l2 5.4C13.6 7.6 10.2 12 10 18h9v22H0Zm27 0V24C27 10.5 33.3 2.5 46 0l2 5.4C40.6 7.6 37.2 12 37 18h9v22H27Z"/></svg>
-        <div class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></div>
-        <h3>Great driver for our week in Sri Lanka</h3>
-        <blockquote>
-          <p>Damith took us from Colombo to Sigiriya, then Ella and the Nine Arch Bridge, and down to the beach at Weligama. He was always flexible with our timings, including late pickups, and never once made us feel rushed. He even sorted an early morning whale watching trip for us, which was one of the highlights of the holiday.</p>
-        </blockquote>
-        <ul class="rev-route" aria-label="Their route"><li>Colombo</li><li>Sigiriya</li><li>Ella</li><li>Weligama</li></ul>
-        <figcaption class="rev-who">
-          <span class="rev-avatar" aria-hidden="true">GJ</span>
-          <span><b>Glenn and Maya</b><small>London, honeymoon · November 2026</small></span>
-        </figcaption>
-      </figure>
+      <div class="rev-carousel" role="region" aria-roledescription="carousel" aria-label="Guest reviews">
+        <div class="rev-track" tabindex="0">
+        <figure class="rev-card rev-slide rev-ta-card" aria-roledescription="slide" aria-label="1 of 2">
+          <div class="ta-head">
+            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
+            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
+          </div>
+          <h3>You only live once!</h3>
+          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
+            <p>We had a fantastic experience with Damith during our time in Sri Lanka. He is an excellent guide who is approachable, attentive, knowledgeable and caring. He always went the extra mile to make sure we were comfortable and had the best possible experience.</p>
+            <p>We would highly recommend Damith to anyone visiting Sri Lanka. Thank you for making our trip so memorable!</p>
+          </blockquote>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">TK</span>
+            <span><b>Tommy K</b><small>Couples · November 2026</small></span>
+            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
+          </figcaption>
+        </figure>
+        <figure class="rev-card rev-slide" aria-roledescription="slide" aria-label="2 of 2">
+          <svg class="rev-q" viewBox="0 0 48 40" aria-hidden="true"><path fill="currentColor" d="M0 40V24C0 10.5 6.3 2.5 19 0l2 5.4C13.6 7.6 10.2 12 10 18h9v22H0Zm27 0V24C27 10.5 33.3 2.5 46 0l2 5.4C40.6 7.6 37.2 12 37 18h9v22H27Z"/></svg>
+          <div class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></div>
+          <h3>Great driver for our week in Sri Lanka</h3>
+          <blockquote>
+            <p>Damith took us from Colombo to Sigiriya, then Ella and the Nine Arch Bridge, and down to the beach at Weligama. He was always flexible with our timings, including late pickups, and never once made us feel rushed. He even sorted an early morning whale watching trip for us, which was one of the highlights of the holiday.</p>
+          </blockquote>
+          <ul class="rev-route" aria-label="Their route"><li>Colombo</li><li>Sigiriya</li><li>Ella</li><li>Weligama</li></ul>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">GJ</span>
+            <span><b>Glenn and Maya</b><small>London, honeymoon · November 2026</small></span>
+          </figcaption>
+        </figure>
+        </div>
+        <div class="rev-nav">
+          <button class="rev-arrow rev-prev" type="button" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="rev-dots" aria-hidden="true"><i class="on"></i><i></i></div>
+          <button class="rev-arrow rev-next" type="button" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="rev-hint" aria-hidden="true">Swipe</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1218,7 +1270,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var EMAIL = ["travelsingersrilanka", "gmail.com"].join("@");
   var WA = "94771949981";
   var TRIPADVISOR_URL = "https://www.tripadvisor.com/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html";
-  var TRIPADVISOR_WRITE_URL = "https://www.tripadvisor.com/UserReviewEdit-g293962-d34865549-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html";
+  var TRIPADVISOR_WRITE_URL = "https://www.tripadvisor.co.uk/UserReview-g293962-d34865549-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html";
   /* GOOGLE_REVIEWS_URL / GOOGLE_WRITE_URL: paste once Damith's Google profile is verified (Google gives the review link then) */
   var GOOGLE_REVIEWS_URL = "";
   var GOOGLE_WRITE_URL = "";
@@ -1239,6 +1291,23 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     document.querySelectorAll("a.ta-link").forEach(function(a){ a.href = TRIPADVISOR_URL; });
     document.querySelectorAll("a.ta-write").forEach(function(a){ a.href = TRIPADVISOR_WRITE_URL || TRIPADVISOR_URL; });
   } else { root.classList.add("ta-hidden"); }
+  /* Reviews carousel: swipe on phones, arrows and dots on desktop */
+  (function(){
+    var track = document.querySelector(".rev-track");
+    if (!track) return;
+    var slides = track.querySelectorAll(".rev-slide"), dots = document.querySelectorAll(".rev-dots i");
+    var prev = document.querySelector(".rev-prev"), next = document.querySelector(".rev-next"), cur = 0;
+    if (slides.length < 2) { document.querySelector(".rev-nav").hidden = true; return; }
+    function show(i){ cur = i; dots.forEach(function(d, k){ d.classList.toggle("on", k === i); }); prev.disabled = i === 0; next.disabled = i === slides.length - 1; }
+    function step(){ return slides[1].offsetLeft - slides[0].offsetLeft; }
+    function go(i){ i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: i * step(), behavior: reduce ? "auto" : "smooth" }); }
+    prev.addEventListener("click", function(){ go(cur - 1); });
+    next.addEventListener("click", function(){ go(cur + 1); });
+    track.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } });
+    var tick = null;
+    track.addEventListener("scroll", function(){ if (tick) return; tick = requestAnimationFrame(function(){ tick = null; show(Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step())))); }); }, { passive: true });
+    show(0);
+  })();
   if (GOOGLE_REVIEWS_URL) {
     document.querySelectorAll("a.g-link").forEach(function(a){ a.href = GOOGLE_REVIEWS_URL; });
     document.querySelectorAll("a.g-write").forEach(function(a){ a.href = GOOGLE_WRITE_URL || GOOGLE_REVIEWS_URL; });
