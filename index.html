@@ -1258,7 +1258,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     }
     if ("IntersectionObserver" in window) {
       var taIO = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { taIO.disconnect(); load(); } }, { rootMargin: "600px 0px" });
-      taIO.observe(box);
+      taIO.observe(box.parentNode); /* the empty box is hidden, so watch its card */
     } else { load(); }
   })();
   if (GOOGLE_REVIEWS_URL) {
