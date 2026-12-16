@@ -118,6 +118,11 @@ section{scroll-margin-top:76px}
 .hero .sub::before{content:"";width:2.4rem;height:3px;border-radius:2px;background:currentColor;flex:none}
 .hero-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,15rem));gap:.9rem;justify-content:start;animation:fadeUp .9s .5s var(--ease) both}
 .hero-ctas .btn{min-height:60px;font-size:1.4rem;padding:.7rem 1.2rem}
+.hero-rating{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.1rem;min-height:44px;color:var(--paper);text-decoration:none;font-weight:700;font-size:1rem;animation:fadeUp .9s .7s var(--ease) both}
+.hero-rating .hr-owl{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#34E0A1;color:#000;flex:none}
+.hero-rating .hr-owl svg{width:21px;height:21px}
+.hr-bub{display:flex;gap:3px}.hr-bub i{width:12px;height:12px;border-radius:50%;background:#34E0A1}
+.hero-rating:hover .hr-txt{text-decoration:underline;text-underline-offset:3px}
 .scroll-cue{display:none;position:absolute;left:50%;bottom:5rem;z-index:3;width:30px;height:48px;margin-left:-15px;border:2.5px solid var(--paper);border-radius:20px;opacity:.9}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--white);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
@@ -547,7 +552,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none !important}
-  .hero h1 .line > span,.hero .sub,.hero-ctas,.sun,.place-card.swap,.scroll-cue::after{animation:none !important}
+  .hero h1 .line > span,.hero .sub,.hero-ctas,.hero-rating,.sun,.place-card.swap,.scroll-cue::after{animation:none !important}
   .glide,.band .row,.stack-card,.photo .scene-img,.hero-copy,.layer,.tilt-sun{transform:none !important;opacity:1 !important}
   .acc-btn img,.acc-art{scale:none !important}
   .acc,.acc-item{transition:flex-grow .45s ease-out,height .45s ease-out !important}
@@ -867,6 +872,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       <a class="btn btn-gold wa-link" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>WhatsApp me <span class="sr">(opens in a new tab)</span></a>
       <a class="btn btn-light email-link" data-email-link href="#contact">Email me</a>
     </div>
+    <a class="hero-rating ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener"><span class="hr-owl" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-ta"/></svg></span><span class="hr-bub" role="img" aria-label="Rated 5 out of 5"><i></i><i></i><i></i><i></i><i></i></span><span class="hr-txt">5.0 on Tripadvisor</span><span class="sr"> (opens in a new tab)</span></a>
   </div>
   <span class="scroll-cue" aria-hidden="true"></span>
 </header>
