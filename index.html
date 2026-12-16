@@ -215,7 +215,7 @@ section{scroll-margin-top:76px}
 @media (min-width:900px){.feat-slide{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:center;gap:4rem}}
 .feat-stage{position:relative;container-type:inline-size;aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
 .feat-bg,.feat-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.feat-title{position:absolute;left:0;right:0;top:calc(var(--cy) * 125cqw);transform:translateY(-50%);margin:0;text-align:center;font-family:var(--display);font-weight:400;font-size:calc(var(--fs) * 1cqw);line-height:.86;letter-spacing:0;text-transform:uppercase;white-space:nowrap;color:var(--maroon);z-index:1}
+.feat-title{position:absolute;left:0;right:0;top:calc(var(--cy) * 125cqw);transform:translateY(-50%);margin:0;text-align:center;font-family:var(--display);font-weight:400;font-size:calc(var(--fs) * 1cqw);line-height:.86;letter-spacing:0;text-transform:uppercase;white-space:nowrap;color:var(--tc,var(--maroon));-webkit-text-stroke:calc(var(--fs) * .035cqw) var(--ts,transparent);paint-order:stroke fill;z-index:1}
 .feat-fg{z-index:2;pointer-events:none}
 .feat-print{position:absolute;right:4%;bottom:3.5%;width:27%;margin:0;padding:2.4% 2.4% 0;background:#fff;transform:rotate(-5deg);box-shadow:0 10px 24px rgba(43,10,21,.22);z-index:3}
 .feat-print img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
@@ -1121,12 +1121,13 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   </section>
 
   <!-- ============ FEATURED PLACES ============ -->
+  <!-- Kandy, Ella, Mirissa and Jaffna photos: Unsplash License (Promodhya Abeysekara, Hendrik Cornelissen, Boyan Ji, Ajai S). Others: Damith's own. -->
   <section class="feat" id="featured" aria-labelledby="feat-h">
     <div class="wrap">
       <h2 class="glide" id="feat-h">Places to see</h2>
       <div class="feat-carousel" role="region" aria-roledescription="carousel" aria-label="Places to see">
         <div class="feat-track" tabindex="0">
-        <article class="feat-slide" aria-roledescription="slide" aria-label="1 of 4: Galle">
+        <article class="feat-slide" aria-roledescription="slide" aria-label="1 of 8: Galle">
           <div class="feat-stage" style="--fs:42.3;--cy:0.36">
             <img class="feat-bg" src="images/feat/galle.webp" alt="Galle Fort lighthouse between palm trees" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Galle</h3>
@@ -1139,7 +1140,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <button type="button" class="btn btn-maroon feat-add" data-trip-region="South and west coast" aria-pressed="false">Add to my trip</button>
           </div>
         </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="2 of 4: Sigiriya">
+        <article class="feat-slide" aria-roledescription="slide" aria-label="2 of 8: Sigiriya">
           <div class="feat-stage" style="--fs:30.6;--cy:0.165">
             <img class="feat-bg" src="images/feat/sigiriya.webp" alt="Sigiriya rock rising above the jungle" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Sigiriya</h3>
@@ -1152,7 +1153,33 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <button type="button" class="btn btn-maroon feat-add" data-trip-region="Cultural Triangle" aria-pressed="false">Add to my trip</button>
           </div>
         </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="3 of 4: Safari">
+        <article class="feat-slide" aria-roledescription="slide" aria-label="3 of 8: Kandy">
+          <div class="feat-stage" style="--fs:38.4;--cy:0.19">
+            <img class="feat-bg" src="images/feat/kandy.webp" alt="The Temple of the Sacred Tooth Relic in Kandy under a blue sky" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Kandy</h3>
+            <img class="feat-fg" src="images/feat/kandy-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-kandy.webp" alt="" loading="lazy" decoding="async"><figcaption>Temple of the Tooth</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Kandy and tea country</p>
+            <p class="feat-text">The Temple of the Tooth, the lake and the botanical gardens.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Kandy and tea country" aria-pressed="false">Add to my trip</button>
+          </div>
+        </article>
+        <article class="feat-slide" aria-roledescription="slide" aria-label="4 of 8: Ella">
+          <div class="feat-stage" style="--fs:54.4;--cy:0.37">
+            <img class="feat-bg" src="images/feat/ella.webp" alt="A blue train crossing the Nine Arch Bridge in the jungle" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Ella</h3>
+            <img class="feat-fg" src="images/feat/ella-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-ella.webp" alt="" loading="lazy" decoding="async"><figcaption>Nine Arch Bridge</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Ella</p>
+            <p class="feat-text">Watch the blue train cross the Nine Arch Bridge.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Ella" aria-pressed="false">Add to my trip</button>
+          </div>
+        </article>
+        <article class="feat-slide" aria-roledescription="slide" aria-label="5 of 8: Safari">
           <div class="feat-stage" style="--fs:36.4;--cy:0.35">
             <img class="feat-bg" src="images/feat/safari.webp" alt="A herd of wild elephants grazing" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Safari</h3>
@@ -1165,7 +1192,20 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <button type="button" class="btn btn-maroon feat-add" data-trip-region="Safaris" aria-pressed="false">Add to my trip</button>
           </div>
         </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="4 of 4: Temples">
+        <article class="feat-slide" aria-roledescription="slide" aria-label="6 of 8: Mirissa">
+          <div class="feat-stage" style="--fs:29.8;--cy:0.44;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/mirissa.webp" alt="Palm trees silhouetted against the sunset at Coconut Tree Hill" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Mirissa</h3>
+            <img class="feat-fg" src="images/feat/mirissa-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-mirissa.webp" alt="" loading="lazy" decoding="async"><figcaption>Coconut Tree Hill</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">South coast</p>
+            <p class="feat-text">Coconut Tree Hill at sunset, and whale watching from November to April.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-trip-region="South and west coast" aria-pressed="false">Add to my trip</button>
+          </div>
+        </article>
+        <article class="feat-slide" aria-roledescription="slide" aria-label="7 of 8: Temples">
           <div class="feat-stage" style="--fs:27.9;--cy:0.4">
             <img class="feat-bg" src="images/feat/temple.webp" alt="A brightly painted Ganesh statue at a Hindu temple" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Temples</h3>
@@ -1178,10 +1218,23 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <button type="button" class="btn btn-maroon feat-add" data-trip-region="Kandy and tea country" aria-pressed="false">Add to my trip</button>
           </div>
         </article>
+        <article class="feat-slide" aria-roledescription="slide" aria-label="8 of 8: Jaffna">
+          <div class="feat-stage" style="--fs:33.7;--cy:0.17">
+            <img class="feat-bg" src="images/feat/jaffna.webp" alt="The golden gopuram of Nallur Kandaswamy Kovil in Jaffna" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Jaffna</h3>
+            <img class="feat-fg" src="images/feat/jaffna-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-jaffna.webp" alt="" loading="lazy" decoding="async"><figcaption>Nallur Kovil</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Jaffna and the north</p>
+            <p class="feat-text">The golden tower of Nallur Kandaswamy Kovil, crab curry and island hopping.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Jaffna and the north" aria-pressed="false">Add to my trip</button>
+          </div>
+        </article>
         </div>
         <div class="rev-nav feat-nav">
           <button class="rev-arrow feat-prev" type="button" aria-label="Previous place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="rev-dots feat-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="rev-dots feat-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <button class="rev-arrow feat-next" type="button" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <span class="rev-hint" aria-hidden="true">Swipe</span>
         </div>
