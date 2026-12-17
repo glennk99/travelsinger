@@ -232,7 +232,36 @@ section{scroll-margin-top:76px}
 .feat-hint i:nth-of-type(3){animation-delay:.36s}
 @keyframes feat-chev{0%,60%,100%{opacity:.15}25%{opacity:1}}
 @media (hover:none){.feat-nav .rev-arrow{display:none}}
-@media (hover:hover) and (pointer:fine){.feat-hint{display:none}}
+@media (hover:hover) and (pointer:fine){.feat:not(.stack) .feat-hint .h-swipe{display:none}.feat:not(.stack) .feat-hint .h-scroll{display:inline}}
+/* Desktop: the posters pin to the screen and scrolling down deals them like a stack of cards, one stop per place */
+.feat-rail,.h-scroll{display:none}
+.feat.stack{padding:0;height:calc(100vh + (var(--n) - 1) * var(--step))}
+.feat.stack .feat-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;padding-top:4.5rem}
+.feat.stack .wrap{--ph:calc(100vh - 9rem);--pw:min(calc(var(--ph) * .8),46vw);position:relative;width:min(1440px,100% - 6rem);padding-right:3rem;box-sizing:border-box;display:grid;grid-template-columns:var(--pw) 1fr;column-gap:clamp(2.5rem,5vw,5.5rem)}
+.feat.stack h2{grid-column:2;grid-row:1;align-self:start;margin:0;font-size:clamp(2.4rem,4vw,4rem);position:relative;z-index:2}
+.feat.stack .feat-carousel{grid-column:1 / -1;grid-row:1}
+.feat.stack .feat-track{display:block;position:relative;height:var(--ph);overflow:visible}
+.feat.stack .feat-slide{position:absolute;inset:0;grid-template-columns:var(--pw) 1fr;column-gap:inherit;align-items:center;gap:clamp(2.5rem,5vw,5.5rem);opacity:0;transform:translateY(14%);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .45s ease;pointer-events:none}
+.feat.stack .feat-slide.is-on{opacity:1;transform:none;pointer-events:auto;z-index:2}
+.feat.stack .feat-slide.is-past{opacity:0;transform:translateY(-6%) scale(.94)}
+.feat.stack .feat-stage{height:var(--ph);width:var(--pw);aspect-ratio:auto;border-radius:20px;box-shadow:0 24px 60px rgba(43,10,21,.18)}
+.feat.stack .feat-copy{padding-top:5rem}
+.feat.stack .feat-label{font-size:1.5rem}
+.feat.stack .feat-text{font-size:clamp(1.4rem,1.9vw,1.9rem);max-width:30rem}
+.feat.stack .feat-btns{max-width:30rem}
+.feat.stack .feat-nav{position:absolute;left:calc(var(--pw) + clamp(2.5rem,5vw,5.5rem));bottom:0;margin:0;justify-content:flex-start;z-index:3}
+.feat.stack .feat-nav .rev-arrow{display:grid}
+.feat.stack .feat-prev svg,.feat.stack .feat-next svg{transform:rotate(90deg)}
+.feat.stack .feat-hint{display:inline-flex;margin-left:.6rem;transition:opacity .4s ease}
+.feat.stack.scrolled .feat-hint{opacity:0}
+.feat.stack .h-swipe{display:none}
+.feat.stack .h-scroll{display:inline}
+.feat.stack .feat-hint i{transform:rotate(135deg)}
+.feat.stack .feat-rail{display:flex;flex-direction:column;gap:5px;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3}
+.feat-rail button{width:6px;height:18px;padding:0;border:0;border-radius:3px;background:var(--maroon);opacity:.18;cursor:pointer;transition:height .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+.feat-rail button:hover{opacity:.5}
+.feat-rail button[aria-current="true"]{height:38px;opacity:1}
+@media (prefers-reduced-motion:reduce){.feat.stack .feat-slide{transition:opacity .2s ease;transform:none !important}}
 /* First time the posters come into view they lean left, so the next one peeks in */
 .feat-track.nudge .feat-slide{animation:feat-nudge 1.5s cubic-bezier(.45,0,.2,1) .3s 2}
 @keyframes feat-nudge{0%,100%{transform:none}35%,50%{transform:translateX(-64px)}}
@@ -995,6 +1024,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   <!-- ============ FEATURED PLACES ============ -->
   <!-- Photos under the Unsplash License: Kandy Promodhya Abeysekara, Ella Hendrik Cornelissen, Mirissa Boyan Ji, Jaffna Ajai S, Trinco Sajeevan Balachandran, Wilpattu Thisuka Weerasinghe, Anuradhapura Rathna Deepaya, Polonnaruwa Rathna Deepaya, Pasikudah SATHTHIYATHAS Morris Patric, Nuwara Eliya Ranmali Kirinde, Colombo Zoshua Colah, Arugam Bay Djordje Djordjevic, Adam's Peak Dhanura Munasinghe, Hikkaduwa Zoshua Colah, Yala Anupa Uthsara, Tangalle Florian Wehde. Sigiriya, Udawalawe and Galle: Damith's own. -->
   <section class="feat" id="featured" aria-labelledby="feat-h">
+    <div class="feat-pin">
     <div class="wrap">
       <h2 class="glide" id="feat-h">Places to see</h2>
       <div class="feat-carousel" role="region" aria-roledescription="carousel" aria-label="Places to see">
@@ -1305,9 +1335,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         <div class="rev-nav feat-nav">
           <button class="rev-arrow feat-prev" type="button" aria-label="Previous place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <button class="rev-arrow feat-next" type="button" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="feat-hint" aria-hidden="true">Swipe<i></i><i></i><i></i></span>
+          <span class="feat-hint" aria-hidden="true"><span class="h-swipe">Swipe</span><span class="h-scroll">Scroll</span><i></i><i></i><i></i></span>
         </div>
+        <div class="feat-rail" aria-label="Jump to a place"></div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -1642,25 +1674,80 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       more.textContent = open ? "Show fewer" : "Show " + extra + " more ideas";
     });
   })();
-  /* Places to see: free-flick carousel, kept in step with the map pins */
+  /* Places to see. Phones: free-flick sideways. Desktop: the section pins and scrolling down deals the posters
+     like a stack of cards, settling on one place per stop. Either way it stays in step with the map pins. */
   (function(){
     var track = document.querySelector(".feat-track");
     if (!track) return;
+    var sec = document.getElementById("featured");
     var slides = [].slice.call(track.querySelectorAll(".feat-slide"));
-    var prev = document.querySelector(".feat-prev"), next = document.querySelector(".feat-next");
-    var cur = -1;
+    var prev = document.querySelector(".feat-prev"), next = document.querySelector(".feat-next"), cur = -1;
+    var rail = sec.querySelector(".feat-rail"), ticks = [];
+    var deskMQ = window.matchMedia("(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)");
+    var stack = false, settled = 0, settleTimer = 0;
+    slides.forEach(function(s, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", s.getAttribute("aria-label").replace(/^\d+ of \d+: /, ""));
+      b.title = b.getAttribute("aria-label");
+      b.addEventListener("click", function(){ go(i); });
+      rail.appendChild(b); ticks.push(b);
+    });
+    sec.style.setProperty("--n", slides.length);
     function step(){ return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+    function stepY(){ return Math.round(window.innerHeight * 0.6); }
+    function secTop(){ return sec.getBoundingClientRect().top + window.pageYOffset; }
     function show(i){
+      if (stack) slides.forEach(function(s, k){
+        s.classList.toggle("is-on", k === i); s.classList.toggle("is-past", k < i);
+        if (k === i) s.removeAttribute("inert"); else s.setAttribute("inert", "");
+      });
       if (i === cur) return;
       cur = i;
-      var s = slides[i], id = s.getAttribute("data-place");
+      ticks.forEach(function(t, k){ t.setAttribute("aria-current", k === i ? "true" : "false"); });
       prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-      track.setAttribute("data-current", id);
-      document.dispatchEvent(new CustomEvent("featchange", { detail: { id: id } }));
+      track.setAttribute("data-current", slides[i].getAttribute("data-place"));
+      document.dispatchEvent(new CustomEvent("featchange", { detail: { id: slides[i].getAttribute("data-place") } }));
     }
+    function clamp(i){ return Math.max(0, Math.min(slides.length - 1, i)); }
     function go(i, instant){
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: i * step(), behavior: instant || reduce ? "auto" : "smooth" });
+      i = clamp(i);
+      var how = instant || reduce ? "auto" : "smooth";
+      if (stack) { settled = i; window.scrollTo({ top: secTop() + i * stepY(), behavior: how }); }
+      else track.scrollTo({ left: i * step(), behavior: how });
+    }
+    // Desktop: which card is showing comes from how far into the section you have scrolled
+    function onPageScroll(){
+      if (!stack) return;
+      var pos = -sec.getBoundingClientRect().top, st = stepY();
+      show(clamp(Math.round(pos / st)));
+      if (cur > 0) sec.classList.add("scrolled");
+      // When the scrolling stops, glide to the nearest card in the direction you were going: one stop per place
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(function(){
+        var p = -sec.getBoundingClientRect().top, max = (slides.length - 1) * st;
+        if (p < -st * 0.25 || p > max + st * 0.25) return; // leaving the section, let it go
+        var d = p - settled * st, t = settled;
+        if (d > st * 0.12) t = settled + Math.max(1, Math.round(d / st));
+        else if (d < -st * 0.12) t = settled - Math.max(1, Math.round(-d / st));
+        t = clamp(t); settled = t;
+        if (Math.abs(p - t * st) > 2) window.scrollTo({ top: secTop() + t * st, behavior: reduce ? "auto" : "smooth" });
+      }, 130);
+    }
+    function setMode(){
+      var want = deskMQ.matches;
+      if (want === stack && want) { onPageScroll(); return; }
+      stack = want;
+      sec.classList.toggle("stack", stack);
+      sec.style.setProperty("--step", stepY() + "px");
+      if (stack) {
+        cur = -1; settled = clamp(Math.round(-sec.getBoundingClientRect().top / stepY()));
+        onPageScroll();
+      } else {
+        slides.forEach(function(s){ s.classList.remove("is-on", "is-past"); s.removeAttribute("inert"); });
+        var keep = Math.max(cur, 0); cur = -1; show(keep);
+        track.scrollLeft = keep * step();
+      }
     }
     prev.addEventListener("click", function(){ go(cur - 1); });
     next.addEventListener("click", function(){ go(cur + 1); });
@@ -1669,22 +1756,26 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       if (k !== undefined) { e.preventDefault(); go(k); }
     });
     var tick = null;
-    track.addEventListener("scroll", function(){ if (tick) return; tick = requestAnimationFrame(function(){ tick = null; show(Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step())))); }); }, { passive: true });
-    // A map pin was tapped: jump straight there if the posters are off screen, glide if they are in view
+    track.addEventListener("scroll", function(){ if (stack || tick) return; tick = requestAnimationFrame(function(){ tick = null; show(clamp(Math.round(track.scrollLeft / step()))); }); }, { passive: true });
+    window.addEventListener("scroll", onPageScroll, { passive: true });
+    window.addEventListener("resize", function(){ sec.style.setProperty("--step", stepY() + "px"); setMode(); });
+    // A map pin was tapped (the map sits below): on phones move the strip; on desktop the cards follow the page, so leave the page where it is
     document.addEventListener("featgo", function(e){
+      if (stack) return;
       var i = slides.findIndex(function(s){ return s.getAttribute("data-place") === e.detail.id; });
       if (i < 0) return;
       var r = track.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight;
       go(i, !seen || Math.abs(i - cur) > 3);
     });
     show(0);
-    // A gentle nudge the first time the posters are on screen, so people know they can swipe
+    setMode();
+    // Phones: a gentle nudge the first time the posters are on screen, so people know they can swipe
     if (!reduce && "IntersectionObserver" in window) {
       var stop = function(){ track.classList.remove("nudge"); };
       var seen = new IntersectionObserver(function(es){
         if (!es[0].isIntersecting) return;
         seen.disconnect();
-        if (cur === 0) { track.classList.add("nudge"); setTimeout(stop, 3600); }
+        if (!stack && cur === 0) { track.classList.add("nudge"); setTimeout(stop, 3600); }
       }, { threshold: 0.6 });
       seen.observe(track);
       ["pointerdown", "wheel", "keydown"].forEach(function(t){ track.addEventListener(t, stop, { passive: true }); });
