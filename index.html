@@ -1781,6 +1781,70 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       ["pointerdown", "wheel", "keydown"].forEach(function(t){ track.addEventListener(t, stop, { passive: true }); });
     }
   })();
+  /* Page feel: a slow, gentle scroll settles on the start of the next section like turning a page.
+     A fast flick is left alone, so you can still fly down the page. */
+  (function(){
+    if (reduce) return;
+    var FAST = 2.2;            // px per ms: quicker than this counts as a flick
+    var NEAR_NEXT = 0.25;      // settle forward if the next section starts within this much of the screen
+    var LAND = 0.6;            // after crossing into a section slowly, land on its start if within this much
+    var samples = [], startY = null, maxSpeed = 0, idle = 0, auto = false, touching = false, autoTimer = 0;
+    function stops(){
+      return [].slice.call(document.querySelectorAll(".hero, main > section, footer")).map(function(el){
+        return Math.round(el.getBoundingClientRect().top + window.pageYOffset);
+      }).sort(function(a, b){ return a - b; });
+    }
+    // Inside the pinned poster stack or the pinned activities strip, their own scrolling takes over
+    function inPinned(y){
+      var on = { featured: (document.getElementById("featured") || {classList: {contains: function(){ return false; }}}).classList.contains("stack"),
+                 activities: document.documentElement.classList.contains("pin-mode") };
+      return Object.keys(on).some(function(id){
+        var el = document.getElementById(id);
+        if (!el || !on[id]) return false;
+        var t = el.getBoundingClientRect().top + window.pageYOffset, h = el.offsetHeight;
+        return y > t + 4 && y < t + h - window.innerHeight * 0.75;
+      });
+    }
+    function glide(y){
+      auto = true; clearTimeout(autoTimer);
+      window.scrollTo({ top: y, behavior: "smooth" });
+      autoTimer = setTimeout(function(){ auto = false; }, 900);
+    }
+    function settle(){
+      var y = window.pageYOffset, vh = window.innerHeight, dir = y - startY;
+      var fast = maxSpeed > FAST;
+      startY = null; maxSpeed = 0; samples = [];
+      if (fast || Math.abs(dir) < 2 || inPinned(y)) return;
+      var st = stops(), prev = null, next = null;
+      st.forEach(function(t){ if (t <= y) prev = t; else if (next === null) next = t; });
+      var bottom = document.documentElement.scrollHeight - vh;
+      if (dir > 0) {
+        var crossed = prev !== null && y - dir < prev;
+        if (crossed && y - prev < vh * LAND) return glide(prev);
+        if (next !== null && next <= bottom && next - y < vh * NEAR_NEXT) return glide(next);
+      } else {
+        if (prev !== null && y - prev < vh * NEAR_NEXT && y - prev > 1) return glide(prev);
+      }
+    }
+    function onScroll(){
+      if (auto && !touching) return;
+      var now = performance.now(), y = window.pageYOffset;
+      if (startY === null) startY = y;
+      samples.push([now, y]);
+      while (samples.length && now - samples[0][0] > 90) samples.shift();
+      if (samples.length > 1) {
+        var dt = now - samples[0][0];
+        if (dt > 30) maxSpeed = Math.max(maxSpeed, Math.abs(y - samples[0][1]) / dt);
+      }
+      clearTimeout(idle);
+      if (!touching) idle = setTimeout(settle, 140);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("touchstart", function(){ touching = true; clearTimeout(idle); auto = false; if (startY === null) startY = window.pageYOffset; }, { passive: true });
+    window.addEventListener("touchend", function(){ touching = false; clearTimeout(idle); idle = setTimeout(settle, 140); }, { passive: true });
+    // Any wheel, key or tap from the person cancels a settle that is under way
+    ["wheel", "keydown", "mousedown"].forEach(function(t){ window.addEventListener(t, function(){ auto = false; }, { passive: true }); });
+  })();
   /* Reviews carousel: swipe on phones, arrows and dots on desktop */
   (function(){
     var track = document.querySelector(".rev-track");
