@@ -233,6 +233,11 @@ section{scroll-margin-top:76px}
 @keyframes feat-chev{0%,60%,100%{opacity:.15}25%{opacity:1}}
 @media (hover:none){.feat-nav .rev-arrow{display:none}}
 @media (hover:hover) and (pointer:fine){.feat:not(.stack) .feat-hint .h-swipe{display:none}.feat:not(.stack) .feat-hint .h-scroll{display:inline}}
+/* Desktop: the whole map fits on one screen, so the section stop shows all of it */
+@media (min-width:900px) and (min-height:600px){
+  .places .places-head{margin-bottom:1.5rem}
+  .places .map-wrap{max-width:min(440px,calc((100vh - 19rem) * .617))}
+}
 /* Desktop: the posters pin to the screen and scrolling down deals them like a stack of cards, one stop per place */
 .feat-rail,.h-scroll{display:none}
 .feat.stack{padding:0;height:calc(100vh + (var(--n) - 1) * var(--step))}
@@ -1789,11 +1794,27 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     var NEAR_NEXT = 0.25;      // settle forward if the next section starts within this much of the screen
     var LAND = 0.6;            // after crossing into a section slowly, land on its start if within this much
     var samples = [], startY = null, maxSpeed = 0, idle = 0, auto = false, touching = false, autoTimer = 0;
+    // Each stop is the start of a section, nudged up where needed so its first content clears the top bar
+    var bar = document.getElementById("nav-bar");
     function stops(){
-      return [].slice.call(document.querySelectorAll(".hero, main > section, footer")).map(function(el){
-        return Math.round(el.getBoundingClientRect().top + window.pageYOffset);
+      var barH = bar ? bar.offsetHeight : 0;
+      return [].slice.call(document.querySelectorAll(".hero, main > section")).map(function(el){
+        var top = el.getBoundingClientRect().top + window.pageYOffset;
+        if (el.classList.contains("hero")) return 0;
+        // Pinned sections lay themselves out on screen, so stop exactly at their start
+        if (el.classList.contains("stack") || (el.id === "activities" && root.classList.contains("pin-mode"))) return Math.round(top);
+        // Otherwise find where the first heading or photo starts and keep it below the bar
+        var first = Infinity;
+        [].forEach.call(el.querySelectorAll("h2, img, .btn"), function(c){
+          if (!c.offsetHeight) return;
+          var t = c.getBoundingClientRect().top + window.pageYOffset;
+          if (t >= top - 1 && t < first) first = t;
+        });
+        var gap = first === Infinity ? 0 : first - top;
+        return Math.max(0, Math.round(top - Math.max(0, barH + 20 - gap)));
       }).sort(function(a, b){ return a - b; });
     }
+    window.pageStops = stops;
     // Inside the pinned poster stack or the pinned activities strip, their own scrolling takes over
     function inPinned(y){
       var on = { featured: (document.getElementById("featured") || {classList: {contains: function(){ return false; }}}).classList.contains("stack"),
