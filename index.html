@@ -117,7 +117,6 @@ section{scroll-margin-top:76px}
 .ha-land{left:0;top:0;width:100%}
 .ha-land img{display:block;width:100%;height:auto;animation:haRise 1.4s .15s var(--ease) both}
 .ha-sun{left:58cqw;top:3cqw;width:30cqw}
-.ha-sun img{display:block;width:100%;height:auto;animation:haSun 1.8s .1s var(--ease) both}
 .ha-word{left:49cqw;bottom:calc(100% - 6.6cqw);translate:-50% 0;white-space:nowrap}
 .ha-word span{display:block;font-family:var(--display);text-transform:uppercase;font-size:21.5vw;line-height:.86;color:var(--gold);text-shadow:0 .045em 0 rgba(74,11,32,.4);animation:lineUp 1.1s var(--ease) both}
 /* Birds drifting across the sunset, behind the greeting and the rock */
@@ -128,6 +127,10 @@ section{scroll-margin-top:76px}
 @keyframes hbBob{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(8px) rotate(4deg)}}
 @media (max-width:899px){.hero-birds{--bz:.95;z-index:2}.hb{top:calc(13% + var(--t) * .45)}}
 @media (prefers-reduced-motion:reduce){.hero-birds{display:none}}
+/* The sun: a soft glowing disc that breathes slowly */
+.ha-sun{aspect-ratio:1}
+.sun-glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#FFF3C4 0 34%,#FFD86B 46%,rgba(255,190,80,.55) 52%,rgba(255,170,70,.18) 64%,rgba(255,160,60,0) 72%);animation:haSun 1.8s .1s var(--ease) both,sunPulse 6s 2s ease-in-out infinite alternate}
+@keyframes sunPulse{from{transform:scale(.97);opacity:.92}to{transform:scale(1.04);opacity:1}}
 @keyframes haRise{from{transform:translateY(8%);opacity:0}to{transform:none;opacity:1}}
 @keyframes haSun{from{transform:translateY(30%) scale(.9);opacity:0}to{transform:none;opacity:1}}
 .hero .hero-copy{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;height:100%;box-sizing:border-box;padding-top:0;padding-bottom:2.6rem}
@@ -940,7 +943,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   </div>
   <!-- Sigiriya photo: Jannes Jacobs, Unsplash License (sky replaced with the site sunset) -->
   <div class="hero-art" aria-hidden="true">
-    <div class="layer ha-sun" data-depth="0.25" data-tilt="6"><img src="images/hero-sun.webp" alt="" width="700" height="700"></div>
+    <div class="layer ha-sun" data-depth="0.25" data-tilt="6"><i class="sun-glow"></i></div>
     <div class="layer ha-word" data-depth="0.12" data-tilt="14"><span>Ayubowan!</span></div>
     <div class="layer ha-land" data-depth="0" data-tilt="24"><img src="images/hero-sigiriya.webp" alt="" width="1400" height="980" fetchpriority="high">
         </div>
