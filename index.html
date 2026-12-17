@@ -208,10 +208,10 @@ section{scroll-margin-top:76px}
 .places{padding:7rem 0;background:var(--paper);color:var(--ink)}
 .feat{padding:6.5rem 0 5rem;background:var(--paper);color:var(--ink)}
 .feat h2{color:var(--maroon);margin-bottom:2rem}
-.feat-track{display:flex;gap:2.5rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+.feat-track{display:flex;gap:2.5rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .feat-track::-webkit-scrollbar{display:none}
 .feat-track:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.feat-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
+.feat-slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
 @media (min-width:900px){.feat-slide{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:center;gap:4rem}}
 .feat-stage{position:relative;container-type:inline-size;aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
 .feat-bg,.feat-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -224,6 +224,11 @@ section{scroll-margin-top:76px}
 .feat-text{margin:.4rem 0 1.1rem;font-size:1.15rem;line-height:1.5;max-width:28rem}
 .feat-add{min-height:48px}
 .feat-nav{margin-top:1.4rem}
+.feat-count{margin:0;min-width:9.5rem;text-align:center;font-family:var(--display);text-transform:uppercase;color:var(--maroon);font-size:1.05rem;letter-spacing:.04em;white-space:nowrap}
+.feat-count b{font-weight:400;font-size:1.35em}
+.feat-name{display:block;font-family:var(--body,inherit);text-transform:none;letter-spacing:0;font-size:.8rem;opacity:.75;overflow:hidden;text-overflow:ellipsis}
+.feat-map{display:inline-block;margin:.9rem 0 0 .2rem;color:var(--maroon);font-weight:600;text-underline-offset:3px}
+@media (min-width:900px){.feat-copy .feat-map{display:block;margin-left:0}}
 @media (min-width:900px){.feat-label{font-size:1.35rem}.feat-text{font-size:1.5rem;max-width:26rem}.feat-add{min-height:56px;font-size:1.2rem;padding:0 1.6rem}}
 .places h2{color:var(--maroon)}
 .places-head{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:end;margin-bottom:3rem}
@@ -252,43 +257,7 @@ section{scroll-margin-top:76px}
 @keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .map-hint{display:flex;align-items:center;gap:.5rem;justify-content:center;margin:0 0 .5rem;font-size:.95rem;color:#6B4A52}
 .map-hint::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--maroon);flex:none}
-.regions-label{font-family:var(--display);text-transform:uppercase;color:var(--maroon);font-size:1.5rem;margin:4rem 0 1rem}
 
-/* Regions: image accordion. Tap or hover to open one panel, tap it again to close.
-   Kept cheap to animate: photos are fixed-size (panels reveal them), text moves with transforms only,
-   and the list has a fixed height so the rest of the page isn't re-laid out on every frame */
-.acc{--soft:cubic-bezier(.22,1,.36,1);--acc-open:520px;list-style:none;margin:0;padding:0;display:flex;gap:.6rem;height:clamp(380px,52vh,480px);contain:size layout style}
-.acc-item{flex:1 1 0;min-width:0;contain:layout style;transition:flex-grow .6s var(--soft)}
-.acc-item.is-open{flex-grow:5.5}
-.acc-btn{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--maroon-dk);color:var(--paper);text-align:left;box-shadow:0 10px 26px rgba(141,21,58,.14);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.acc-btn img,.acc-art{position:absolute;top:0;left:50%;width:var(--acc-open);max-width:none;height:100%;object-fit:cover;transform:translateX(-50%);scale:1.08;transition:scale .9s var(--soft);backface-visibility:hidden}
-.acc-item.is-open .acc-btn img,.acc-item.is-open .acc-art{scale:1}
-.acc-btn::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(43,10,21,.32);transition:opacity .45s ease;pointer-events:none}
-.acc-item.is-open .acc-btn::before{opacity:0}
-.acc-btn::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(43,10,21,0) 35%,rgba(43,10,21,.82) 100%);pointer-events:none}
-.acc-tab{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:1.2rem 0;font-family:var(--display);text-transform:uppercase;line-height:1;font-size:1.25rem;color:var(--gold);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;transition:opacity .25s ease .2s}
-.acc-item.is-open .acc-tab{opacity:0;transition-delay:0s}
-.acc-text{position:absolute;z-index:2;left:0;bottom:0;width:var(--acc-open);max-width:100%;padding:1.3rem 1.4rem;opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .3s ease}
-.acc-item.is-open .acc-text{opacity:1;transform:none;transition:opacity .35s ease .15s,transform .55s var(--soft) .1s}
-.acc-name{display:block;font-family:var(--display);text-transform:uppercase;line-height:.95;font-size:clamp(1.8rem,2.6vw,2.5rem);color:var(--gold)}
-.acc-places{display:block;max-width:34ch;margin-top:.45rem;font-size:.95rem;line-height:1.45;color:var(--paper)}
-@media (max-width:760px){
-  .acc{--h:62px;--h-open:300px;flex-direction:column;gap:.5rem;height:auto;transition:height .6s var(--soft);contain:layout style}
-  .js .acc{contain:size layout style}
-  .acc-item{flex:none;height:var(--h);transition:height .6s var(--soft)}
-  .acc-item.is-open{height:var(--h-open)}
-  .acc-btn{border-radius:14px;box-shadow:none}
-  .acc-btn img,.acc-art{top:50%;left:0;width:100%;height:var(--h-open);transform:translateY(-50%)}
-  .acc-btn::after{background:linear-gradient(180deg,rgba(43,10,21,.25) 0%,rgba(43,10,21,.85) 100%)}
-  .acc-tab{display:none}
-  /* Closed: the place names sit below the strip and the name is scaled down, all with transforms */
-  .acc-text{width:100%;padding:0 1.1rem 1rem;opacity:1;transform:translateY(calc(var(--drop,3rem) + .2rem));transition:transform .6s var(--soft)}
-  .acc-item.is-open .acc-text{transform:none;transition:transform .6s var(--soft)}
-  .acc-name{font-size:1.9rem;transform:scale(.63);transform-origin:0 100%;transition:transform .6s var(--soft)}
-  .acc-item.is-open .acc-name{transform:none}
-  .acc-places{margin-top:.4rem;opacity:0;transition:opacity .2s ease}
-  .acc-item.is-open .acc-places{opacity:1;transition:opacity .4s ease .15s}
-}
 
 /* Very small phones: stack the hero buttons so their labels stay on one line */
 @media (max-width:359px){.hero .hero-ctas{grid-template-columns:1fr}.hero h1{font-size:3.3rem}.hero .hero-copy .sub{font-size:1rem;gap:.6rem}.hero .sub::before{width:1.5rem}}
@@ -554,7 +523,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .places-head{grid-template-columns:1fr;gap:1rem;margin-bottom:2rem}
   .where-grid{gap:1rem}
   .map-wrap{width:84%}
-  .regions-label{margin-top:2.75rem;font-size:1.35rem}
   .place-card{padding:1.3rem 1.4rem;border-radius:22px}
   .place-card h3{font-size:1.9rem}
   .place-card .tag{font-size:1rem;margin:.2rem 0 .5rem}
@@ -575,9 +543,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   *,*::before,*::after{transition:none !important}
   .hero h1 .line > span,.hero .sub,.hero-ctas,.sun,.place-card.swap,.scroll-cue::after{animation:none !important}
   .glide,.band .row,.stack-card,.photo .scene-img,.hero-copy,.layer,.tilt-sun{transform:none !important;opacity:1 !important}
-  .acc-btn img,.acc-art{scale:none !important}
-  .acc,.acc-item{transition:flex-grow .45s ease-out,height .45s ease-out !important}
-  .acc-btn::before,.acc-tab,.acc-text,.acc-places,.acc-name{transition:opacity .3s ease,transform .45s ease-out !important}
   .js .map-wrap:not(.in) .pin{transform:none}
   .scroll-cue{display:none}
 }
@@ -631,7 +596,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 /* ===== Motion system: one press feel everywhere =====
    Finger down: quick ease-out quint squish toward the exact touch point. Release: spring back with a tiny overshoot.
    Uses the separate `scale` property so it never fights the transforms these elements already use. */
-.btn,.gallery-tabs button,.wa-float,.acc-btn,.acts-arrows button,.menu-btn{transform-origin:var(--px,50%) var(--py,50%);-webkit-user-select:none;user-select:none}
+.btn,.gallery-tabs button,.wa-float,.acts-arrows button,.menu-btn{transform-origin:var(--px,50%) var(--py,50%);-webkit-user-select:none;user-select:none}
 @media (prefers-reduced-motion:no-preference){
   .btn{transition:transform .3s var(--ease),background-color .25s ease,color .25s ease,box-shadow .3s var(--ease),border-color .25s ease,scale var(--press-out) var(--spring)}
   .btn:active{scale:.94;transition:transform .3s var(--ease),background-color .25s ease,color .25s ease,box-shadow .3s var(--ease),border-color .25s ease,scale var(--press-in) var(--quint)}
@@ -640,8 +605,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .wa-float{transition:opacity .35s ease,transform .35s var(--ease),visibility 0s .35s,scale var(--press-out) var(--spring)}
   .wa-float.show{transition:opacity .35s ease,transform .35s var(--ease),scale var(--press-out) var(--spring)}
   .wa-float.show:active{scale:.88;transition:opacity .35s ease,transform .35s var(--ease),scale var(--press-in) var(--quint)}
-  .acc-btn{transition:scale var(--press-out) var(--spring)}
-  .acc-btn:active{scale:.98;transition:scale var(--press-in) var(--quint)}
 }
 /* Micro-interactions: field shake on errors, tick on send, loading shimmer on photos */
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
@@ -702,11 +665,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .nav-mob .menu-btn{width:38px;height:38px;margin-left:.1rem}
 }
 
-/* Big screens: the regions strip breaks out wider and taller so the photos fill more of a monitor */
-@media (min-width:1300px){
-  .acc{margin-inline:calc(50% - min(820px, 50vw - 2rem));height:clamp(520px,74vh,820px)}
-  .acc-tab{font-size:1.5rem}
-}
 
 /* Badge: round photo of Damith with a "since" tag */
 .exp-badge{width:128px;height:128px;padding:0;background:var(--gold);transform:none;animation:badgefloat 6s ease-in-out infinite;overflow:visible}
@@ -1121,104 +1079,13 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   </section>
 
   <!-- ============ FEATURED PLACES ============ -->
-  <!-- Kandy, Ella, Mirissa and Jaffna photos: Unsplash License (Promodhya Abeysekara, Hendrik Cornelissen, Boyan Ji, Ajai S). Others: Damith's own. -->
+  <!-- Photos under the Unsplash License: Kandy Promodhya Abeysekara, Ella Hendrik Cornelissen, Mirissa Boyan Ji, Jaffna Ajai S, Trinco Sajeevan Balachandran, Wilpattu Thisuka Weerasinghe, Anuradhapura Rathna Deepaya, Polonnaruwa Rathna Deepaya, Pasikudah SATHTHIYATHAS Morris Patric, Nuwara Eliya Ranmali Kirinde, Colombo Zoshua Colah, Arugam Bay Djordje Djordjevic, Adam's Peak Dhanura Munasinghe, Hikkaduwa Zoshua Colah, Yala Anupa Uthsara, Tangalle Florian Wehde. Sigiriya, Udawalawe and Galle: Damith's own. -->
   <section class="feat" id="featured" aria-labelledby="feat-h">
     <div class="wrap">
       <h2 class="glide" id="feat-h">Places to see</h2>
       <div class="feat-carousel" role="region" aria-roledescription="carousel" aria-label="Places to see">
         <div class="feat-track" tabindex="0">
-        <article class="feat-slide" aria-roledescription="slide" aria-label="1 of 8: Galle">
-          <div class="feat-stage" style="--fs:42.3;--cy:0.36">
-            <img class="feat-bg" src="images/feat/galle.webp" alt="Galle Fort lighthouse between palm trees" width="1000" height="1250" loading="lazy" decoding="async">
-            <h3 class="feat-title">Galle</h3>
-            <img class="feat-fg" src="images/feat/galle-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
-            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-33.webp" alt="" loading="lazy" decoding="async"><figcaption>Galle Fort</figcaption></figure>
-          </div>
-          <div class="feat-copy">
-            <p class="feat-label">South coast</p>
-            <p class="feat-text">Walk the ramparts of the old Dutch fort at sunset.</p>
-            <button type="button" class="btn btn-maroon feat-add" data-trip-region="South and west coast" aria-pressed="false">Add to my trip</button>
-          </div>
-        </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="2 of 8: Sigiriya">
-          <div class="feat-stage" style="--fs:30.6;--cy:0.165">
-            <img class="feat-bg" src="images/feat/sigiriya.webp" alt="Sigiriya rock rising above the jungle" width="1000" height="1250" loading="lazy" decoding="async">
-            <h3 class="feat-title">Sigiriya</h3>
-            <img class="feat-fg" src="images/feat/sigiriya-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
-            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-37.webp" alt="" loading="lazy" decoding="async"><figcaption>Sigiriya</figcaption></figure>
-          </div>
-          <div class="feat-copy">
-            <p class="feat-label">Cultural Triangle</p>
-            <p class="feat-text">Climb Lion Rock, then watch sunrise from Pidurangala.</p>
-            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Cultural Triangle" aria-pressed="false">Add to my trip</button>
-          </div>
-        </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="3 of 8: Kandy">
-          <div class="feat-stage" style="--fs:38.4;--cy:0.19">
-            <img class="feat-bg" src="images/feat/kandy.webp" alt="The Temple of the Sacred Tooth Relic in Kandy under a blue sky" width="1000" height="1250" loading="lazy" decoding="async">
-            <h3 class="feat-title">Kandy</h3>
-            <img class="feat-fg" src="images/feat/kandy-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
-            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-kandy.webp" alt="" loading="lazy" decoding="async"><figcaption>Temple of the Tooth</figcaption></figure>
-          </div>
-          <div class="feat-copy">
-            <p class="feat-label">Kandy and tea country</p>
-            <p class="feat-text">The Temple of the Tooth, the lake and the botanical gardens.</p>
-            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Kandy and tea country" aria-pressed="false">Add to my trip</button>
-          </div>
-        </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="4 of 8: Ella">
-          <div class="feat-stage" style="--fs:54.4;--cy:0.37">
-            <img class="feat-bg" src="images/feat/ella.webp" alt="A blue train crossing the Nine Arch Bridge in the jungle" width="1000" height="1250" loading="lazy" decoding="async">
-            <h3 class="feat-title">Ella</h3>
-            <img class="feat-fg" src="images/feat/ella-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
-            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-ella.webp" alt="" loading="lazy" decoding="async"><figcaption>Nine Arch Bridge</figcaption></figure>
-          </div>
-          <div class="feat-copy">
-            <p class="feat-label">Ella</p>
-            <p class="feat-text">Watch the blue train cross the Nine Arch Bridge.</p>
-            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Ella" aria-pressed="false">Add to my trip</button>
-          </div>
-        </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="5 of 8: Safari">
-          <div class="feat-stage" style="--fs:36.4;--cy:0.35">
-            <img class="feat-bg" src="images/feat/safari.webp" alt="A herd of wild elephants grazing" width="1000" height="1250" loading="lazy" decoding="async">
-            <h3 class="feat-title">Safari</h3>
-            <img class="feat-fg" src="images/feat/safari-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
-            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-8.webp" alt="" loading="lazy" decoding="async"><figcaption>Wild elephants</figcaption></figure>
-          </div>
-          <div class="feat-copy">
-            <p class="feat-label">Safaris</p>
-            <p class="feat-text">Wild elephants up close, on an early morning jeep safari.</p>
-            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Safaris" aria-pressed="false">Add to my trip</button>
-          </div>
-        </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="6 of 8: Mirissa">
-          <div class="feat-stage" style="--fs:29.8;--cy:0.44;--tc:var(--gold);--ts:var(--maroon)">
-            <img class="feat-bg" src="images/feat/mirissa.webp" alt="Palm trees silhouetted against the sunset at Coconut Tree Hill" width="1000" height="1250" loading="lazy" decoding="async">
-            <h3 class="feat-title">Mirissa</h3>
-            <img class="feat-fg" src="images/feat/mirissa-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
-            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-mirissa.webp" alt="" loading="lazy" decoding="async"><figcaption>Coconut Tree Hill</figcaption></figure>
-          </div>
-          <div class="feat-copy">
-            <p class="feat-label">South coast</p>
-            <p class="feat-text">Coconut Tree Hill at sunset, and whale watching from November to April.</p>
-            <button type="button" class="btn btn-maroon feat-add" data-trip-region="South and west coast" aria-pressed="false">Add to my trip</button>
-          </div>
-        </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="7 of 8: Temples">
-          <div class="feat-stage" style="--fs:27.9;--cy:0.4">
-            <img class="feat-bg" src="images/feat/temple.webp" alt="A brightly painted Ganesh statue at a Hindu temple" width="1000" height="1250" loading="lazy" decoding="async">
-            <h3 class="feat-title">Temples</h3>
-            <img class="feat-fg" src="images/feat/temple-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
-            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-22.webp" alt="" loading="lazy" decoding="async"><figcaption>Hill country temple</figcaption></figure>
-          </div>
-          <div class="feat-copy">
-            <p class="feat-label">Hill country</p>
-            <p class="feat-text">Colourful Hindu temples on the drive through the hills.</p>
-            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Kandy and tea country" aria-pressed="false">Add to my trip</button>
-          </div>
-        </article>
-        <article class="feat-slide" aria-roledescription="slide" aria-label="8 of 8: Jaffna">
+        <article class="feat-slide" id="see-jaffna" data-place="jaffna" aria-roledescription="slide" aria-label="1 of 19: Jaffna">
           <div class="feat-stage" style="--fs:33.7;--cy:0.17">
             <img class="feat-bg" src="images/feat/jaffna.webp" alt="The golden gopuram of Nallur Kandaswamy Kovil in Jaffna" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Jaffna</h3>
@@ -1228,13 +1095,264 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           <div class="feat-copy">
             <p class="feat-label">Jaffna and the north</p>
             <p class="feat-text">The golden tower of Nallur Kandaswamy Kovil, crab curry and island hopping.</p>
-            <button type="button" class="btn btn-maroon feat-add" data-trip-region="Jaffna and the north" aria-pressed="false">Add to my trip</button>
+            <button type="button" class="btn btn-maroon feat-add" data-place="jaffna" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="jaffna">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-trinco" data-place="trinco" aria-roledescription="slide" aria-label="2 of 19: Trincomalee">
+          <div class="feat-stage" style="--fs:36.0;--cy:0.31">
+            <img class="feat-bg" src="images/feat/trinco.webp" alt="A palmyra palm under a big blue sky near Nilaveli" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Trinco</h3>
+            <img class="feat-fg" src="images/feat/trinco-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-trinco.webp" alt="" loading="lazy" decoding="async"><figcaption>Nilaveli</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">East coast</p>
+            <p class="feat-text">Nilaveli beach and snorkelling at Pigeon Island.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="trinco" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="trinco">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-wilpattu" data-place="wilpattu" aria-roledescription="slide" aria-label="3 of 19: Wilpattu">
+          <div class="feat-stage" style="--fs:26.1;--cy:0.2">
+            <img class="feat-bg" src="images/feat/wilpattu.webp" alt="A spotted deer in green leaves" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Wilpattu</h3>
+            <img class="feat-fg" src="images/feat/wilpattu-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-wilpattu.webp" alt="" loading="lazy" decoding="async"><figcaption>Spotted deer</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Safaris</p>
+            <p class="feat-text">Leopards, sloth bears and spotted deer, with fewer jeeps.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="wilpattu" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="wilpattu">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-anuradhapura" data-place="anuradhapura" aria-roledescription="slide" aria-label="4 of 19: Anuradhapura">
+          <div class="feat-stage" style="--fs:15.9;--cy:0.095">
+            <img class="feat-bg" src="images/feat/anuradhapura.webp" alt="The white dome of Ruwanwelisaya stupa in Anuradhapura" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Anuradhapura</h3>
+            <img class="feat-fg" src="images/feat/anuradhapura-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-anuradhapura.webp" alt="" loading="lazy" decoding="async"><figcaption>Ruwanwelisaya</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Cultural Triangle</p>
+            <p class="feat-text">Giant white stupas and the sacred Bodhi tree.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="anuradhapura" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="anuradhapura">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-sigiriya" data-place="sigiriya" aria-roledescription="slide" aria-label="5 of 19: Sigiriya">
+          <div class="feat-stage" style="--fs:30.6;--cy:0.165">
+            <img class="feat-bg" src="images/feat/sigiriya.webp" alt="Sigiriya rock rising above the jungle" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Sigiriya</h3>
+            <img class="feat-fg" src="images/feat/sigiriya-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-37.webp" alt="" loading="lazy" decoding="async"><figcaption>Sigiriya</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Cultural Triangle</p>
+            <p class="feat-text">Climb Lion Rock, then watch sunrise from Pidurangala.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="sigiriya" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="sigiriya">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-polonnaruwa" data-place="polonnaruwa" aria-roledescription="slide" aria-label="6 of 19: Polonnaruwa">
+          <div class="feat-stage" style="--fs:16.9;--cy:0.17">
+            <img class="feat-bg" src="images/feat/polonnaruwa.webp" alt="The brick dome and spire of Rankoth Vehera in Polonnaruwa" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Polonnaruwa</h3>
+            <img class="feat-fg" src="images/feat/polonnaruwa-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-polonnaruwa.webp" alt="" loading="lazy" decoding="async"><figcaption>Rankoth Vehera</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Cultural Triangle</p>
+            <p class="feat-text">Ancient ruins by bike, and Minneriya elephants nearby.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="polonnaruwa" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="polonnaruwa">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-pasikudah" data-place="pasikudah" aria-roledescription="slide" aria-label="7 of 19: Pasikudah">
+          <div class="feat-stage" style="--fs:22.7;--cy:0.22">
+            <img class="feat-bg" src="images/feat/pasikudah.webp" alt="Sunset over still water on the east coast" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Pasikudah</h3>
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-pasikudah.webp" alt="" loading="lazy" decoding="async"><figcaption>Batticaloa lagoon</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">East coast</p>
+            <p class="feat-text">Calm, shallow bay. Great for families.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="pasikudah" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="pasikudah">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-kandy" data-place="kandy" aria-roledescription="slide" aria-label="8 of 19: Kandy">
+          <div class="feat-stage" style="--fs:38.4;--cy:0.19">
+            <img class="feat-bg" src="images/feat/kandy.webp" alt="The Temple of the Sacred Tooth Relic in Kandy under a blue sky" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Kandy</h3>
+            <img class="feat-fg" src="images/feat/kandy-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-kandy.webp" alt="" loading="lazy" decoding="async"><figcaption>Temple of the Tooth</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Kandy and tea country</p>
+            <p class="feat-text">The Temple of the Tooth, the lake and the botanical gardens.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="kandy" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="kandy">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-nuwara" data-place="nuwara" aria-roledescription="slide" aria-label="9 of 19: Nuwara Eliya">
+          <div class="feat-stage" style="--fs:17.4;--cy:0.24">
+            <img class="feat-bg" src="images/feat/nuwara.webp" alt="The red brick post office in Nuwara Eliya" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Nuwara Eliya</h3>
+            <img class="feat-fg" src="images/feat/nuwara-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-nuwara.webp" alt="" loading="lazy" decoding="async"><figcaption>The old post office</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Kandy and tea country</p>
+            <p class="feat-text">Tea estates, cool air and Horton Plains.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="nuwara" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="nuwara">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-colombo" data-place="colombo" aria-roledescription="slide" aria-label="10 of 19: Colombo">
+          <div class="feat-stage" style="--fs:25.9;--cy:0.37">
+            <img class="feat-bg" src="images/feat/colombo.webp" alt="The Lotus Tower in Colombo against a cloudy sky" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Colombo</h3>
+            <img class="feat-fg" src="images/feat/colombo-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-colombo.webp" alt="" loading="lazy" decoding="async"><figcaption>Lotus Tower</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">South and west coast</p>
+            <p class="feat-text">Markets, street food and Galle Face at sunset.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="colombo" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="colombo">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-ella" data-place="ella" aria-roledescription="slide" aria-label="11 of 19: Ella">
+          <div class="feat-stage" style="--fs:54.4;--cy:0.37">
+            <img class="feat-bg" src="images/feat/ella.webp" alt="A blue train crossing the Nine Arch Bridge in the jungle" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Ella</h3>
+            <img class="feat-fg" src="images/feat/ella-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-ella.webp" alt="" loading="lazy" decoding="async"><figcaption>Nine Arch Bridge</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Ella</p>
+            <p class="feat-text">Watch the blue train cross the Nine Arch Bridge.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="ella" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="ella">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-arugam" data-place="arugam" aria-roledescription="slide" aria-label="12 of 19: Arugam Bay">
+          <div class="feat-stage" style="--fs:19.3;--cy:0.15;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/arugam.webp" alt="Fishing boats on the beach at Arugam Bay" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Arugam Bay</h3>
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-arugam.webp" alt="" loading="lazy" decoding="async"><figcaption>Arugam Bay</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">East coast</p>
+            <p class="feat-text">Surf town, best May to October.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="arugam" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="arugam">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-adams" data-place="adams" aria-roledescription="slide" aria-label="13 of 19: Adam&#x27;s Peak">
+          <div class="feat-stage" style="--fs:18.5;--cy:0.33;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/adams.webp" alt="The cone of Adam&#x27;s Peak against the evening sky" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Adam&#x27;s Peak</h3>
+            <img class="feat-fg" src="images/feat/adams-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-adams.webp" alt="" loading="lazy" decoding="async"><figcaption>Sri Pada</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Kandy and tea country</p>
+            <p class="feat-text">Night climb for sunrise, December to May.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="adams" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="adams">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-udawalawe" data-place="udawalawe" aria-roledescription="slide" aria-label="14 of 19: Udawalawe">
+          <div class="feat-stage" style="--fs:19.9;--cy:0.35;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/udawalawe.webp" alt="A herd of wild elephants grazing" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Udawalawe</h3>
+            <img class="feat-fg" src="images/feat/udawalawe-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-8.webp" alt="" loading="lazy" decoding="async"><figcaption>Wild elephants</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Safaris</p>
+            <p class="feat-text">Wild elephants up close, on an early morning jeep safari.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="udawalawe" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="udawalawe">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-bentota" data-place="bentota" aria-roledescription="slide" aria-label="15 of 19: Bentota and Hikkaduwa">
+          <div class="feat-stage" style="--fs:21.4;--cy:0.26;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/bentota.webp" alt="A sea turtle swimming" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Hikkaduwa</h3>
+            <img class="feat-fg" src="images/feat/bentota-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-bentota.webp" alt="" loading="lazy" decoding="async"><figcaption>Sea turtle</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">South and west coast</p>
+            <p class="feat-text">River safaris, beaches and turtles.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="bentota" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="bentota">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-yala" data-place="yala" aria-roledescription="slide" aria-label="16 of 19: Yala">
+          <div class="feat-stage" style="--fs:51.4;--cy:0.21">
+            <img class="feat-bg" src="images/feat/yala.webp" alt="A Sri Lankan leopard resting on a rock" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Yala</h3>
+            <img class="feat-fg" src="images/feat/yala-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-yala.webp" alt="" loading="lazy" decoding="async"><figcaption>Leopard</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">Safaris</p>
+            <p class="feat-text">Leopards, elephants and early morning safaris.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="yala" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="yala">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-galle" data-place="galle" aria-roledescription="slide" aria-label="17 of 19: Galle and Unawatuna">
+          <div class="feat-stage" style="--fs:42.3;--cy:0.36">
+            <img class="feat-bg" src="images/feat/galle.webp" alt="Galle Fort lighthouse between palm trees" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Galle</h3>
+            <img class="feat-fg" src="images/feat/galle-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-33.webp" alt="" loading="lazy" decoding="async"><figcaption>Galle Fort</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">South and west coast</p>
+            <p class="feat-text">Walk the ramparts of the old Dutch fort at sunset.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="galle" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="galle">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-tangalle" data-place="tangalle" aria-roledescription="slide" aria-label="18 of 19: Tangalle">
+          <div class="feat-stage" style="--fs:26.0;--cy:0.42">
+            <img class="feat-bg" src="images/feat/tangalle.webp" alt="A coconut on the sand under palm trees" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Tangalle</h3>
+            <img class="feat-fg" src="images/feat/tangalle-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-tangalle.webp" alt="" loading="lazy" decoding="async"><figcaption>Tangalle beach</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">South and west coast</p>
+            <p class="feat-text">Quiet beaches and turtle watching.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="tangalle" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="tangalle">See it on the map</a>
+          </div>
+        </article>
+        <article class="feat-slide" id="see-mirissa" data-place="mirissa" aria-roledescription="slide" aria-label="19 of 19: Mirissa and Weligama">
+          <div class="feat-stage" style="--fs:29.8;--cy:0.44;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/mirissa.webp" alt="Palm trees silhouetted against the sunset at Coconut Tree Hill" width="1000" height="1250" loading="lazy" decoding="async">
+            <h3 class="feat-title">Mirissa</h3>
+            <img class="feat-fg" src="images/feat/mirissa-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-mirissa.webp" alt="" loading="lazy" decoding="async"><figcaption>Coconut Tree Hill</figcaption></figure>
+          </div>
+          <div class="feat-copy">
+            <p class="feat-label">South and west coast</p>
+            <p class="feat-text">Coconut Tree Hill at sunset, and whale watching from November to April.</p>
+            <button type="button" class="btn btn-maroon feat-add" data-place="mirissa" aria-pressed="false">Add to my trip</button>
+            <a class="feat-map" href="#places" data-place="mirissa">See it on the map</a>
           </div>
         </article>
         </div>
         <div class="rev-nav feat-nav">
           <button class="rev-arrow feat-prev" type="button" aria-label="Previous place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="rev-dots feat-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="feat-count" aria-live="polite"><b class="feat-now">1</b> / 19 <span class="feat-name">Jaffna</span></p>
           <button class="rev-arrow feat-next" type="button" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <span class="rev-hint" aria-hidden="true">Swipe</span>
         </div>
@@ -1261,23 +1379,12 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         </div>
         </div>
         <div class="place-card" id="place-card" aria-live="polite">
-          <h3 id="pc-name">Sigiriya</h3>
-          <p class="tag" id="pc-tag">Cultural Triangle</p>
-          <p id="pc-text">Lion Rock, Dambulla caves and sunrise at Pidurangala.</p>
+          <h3 id="pc-name">Jaffna</h3>
+          <p class="tag" id="pc-tag">Jaffna and the north</p>
+          <p id="pc-text">Temples, island hopping and famous crab curry.</p>
           <button type="button" class="btn btn-maroon" id="pc-add" aria-pressed="false">Add to my trip</button>
         </div>
       </div>
-      <h3 class="regions-label">All regions</h3>
-      <ul class="acc" id="regions-acc">
-        <li class="acc-item is-open"><button type="button" class="acc-btn" aria-expanded="true"><img src="images/thumbs/trip-37.webp" srcset="images/thumbs/trip-37.webp 500w, images/trip-37.jpg 787w" sizes="(min-width:1300px) 800px, 520px" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="acc-tab" aria-hidden="true">Cultural Triangle</span><span class="acc-text"><span class="acc-name">Cultural Triangle</span><span class="acc-places">Sigiriya, Dambulla, Polonnaruwa, Anuradhapura, Minneriya</span></span></button></li>
-        <li class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><img src="images/thumbs/trip-35.webp" srcset="images/thumbs/trip-35.webp 500w, images/trip-35.jpg 788w" sizes="(min-width:1300px) 800px, 520px" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="acc-tab" aria-hidden="true">Kandy and tea country</span><span class="acc-text"><span class="acc-name">Kandy and tea country</span><span class="acc-places">Kandy, Nuwara Eliya, Horton Plains, Adam's Peak</span></span></button></li>
-        <li class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><img src="images/thumbs/video-1.webp" srcset="images/thumbs/video-1.webp 887w, images/video-1.jpg 848w" sizes="(min-width:1300px) 800px, 520px" alt="" loading="lazy" decoding="async" style="object-position:70% 50%"><span class="acc-tab" aria-hidden="true">Ella</span><span class="acc-text"><span class="acc-name">Ella</span><span class="acc-places">Nine Arch Bridge, Little Adam's Peak, Ella Rock, Ravana Falls</span></span></button></li>
-        <li class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><img src="images/thumbs/trip-33.webp" srcset="images/thumbs/trip-33.webp 500w, images/trip-33.jpg 787w" sizes="(min-width:1300px) 800px, 520px" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="acc-tab" aria-hidden="true">South and west coast</span><span class="acc-text"><span class="acc-name">South and west coast</span><span class="acc-places">Bentota, Hikkaduwa, Galle, Unawatuna, Mirissa, Weligama, Tangalle</span></span></button></li>
-        <li class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><img src="images/thumbs/east-coast.webp" srcset="images/thumbs/east-coast.webp 667w, images/east-coast.jpg 1400w" sizes="(min-width:1300px) 800px, 520px" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="acc-tab" aria-hidden="true">East coast</span><span class="acc-text"><span class="acc-name">East coast</span><span class="acc-places">Trincomalee, Nilaveli, Pasikudah, Arugam Bay</span></span></button></li>
-        <li class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><img src="images/thumbs/trip-8.webp" srcset="images/thumbs/trip-8.webp 667w, images/trip-8.jpg 1400w" sizes="(min-width:1300px) 800px, 520px" alt="" loading="lazy" decoding="async" style="object-position:45% 60%"><span class="acc-tab" aria-hidden="true">Safaris</span><span class="acc-text"><span class="acc-name">Safaris</span><span class="acc-places">Yala, Udawalawe, Wilpattu, Minneriya</span></span></button></li>
-        <li class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><img src="images/thumbs/video-2.webp" srcset="images/thumbs/video-2.webp 500w, images/video-2.jpg 478w" sizes="(min-width:1300px) 800px, 520px" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="acc-tab" aria-hidden="true">Jaffna and the north</span><span class="acc-text"><span class="acc-name">Jaffna and the north</span><span class="acc-places">Jaffna, Nallur Kovil, the islands, Point Pedro</span></span></button></li>
-        <li class="acc-item"><button type="button" class="acc-btn" aria-expanded="false"><img src="images/thumbs/trip-13.webp" srcset="images/thumbs/trip-13.webp 667w, images/trip-13.jpg 1280w" sizes="(min-width:1300px) 800px, 520px" alt="" loading="lazy" decoding="async" style="object-position:45% 60%"><span class="acc-tab" aria-hidden="true">Airport transfers</span><span class="acc-text"><span class="acc-name">Airport transfers</span><span class="acc-places">Colombo airport (Katunayake), Negombo, Colombo</span></span></button></li>
-      </ul>
     </div>
   </section>
 
@@ -1489,20 +1596,43 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       more.textContent = open ? "Show fewer" : "Show " + extra + " more ideas";
     });
   })();
-  /* Places to see: swipe carousel */
+  /* Places to see: free-flick carousel, kept in step with the map pins */
   (function(){
     var track = document.querySelector(".feat-track");
     if (!track) return;
-    var slides = track.querySelectorAll(".feat-slide"), dots = document.querySelectorAll(".feat-dots i");
-    var prev = document.querySelector(".feat-prev"), next = document.querySelector(".feat-next"), cur = 0;
+    var slides = [].slice.call(track.querySelectorAll(".feat-slide"));
+    var prev = document.querySelector(".feat-prev"), next = document.querySelector(".feat-next");
+    var now = document.querySelector(".feat-now"), nm = document.querySelector(".feat-name"), cur = -1;
     function step(){ return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
-    function show(i){ cur = i; [].forEach.call(dots, function(d, k){ d.classList.toggle("on", k === i); }); prev.disabled = i === 0; next.disabled = i === slides.length - 1; }
-    function go(i){ i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: i * step(), behavior: reduce ? "auto" : "smooth" }); }
+    function show(i){
+      if (i === cur) return;
+      cur = i;
+      var s = slides[i], id = s.getAttribute("data-place");
+      now.textContent = i + 1;
+      nm.textContent = s.getAttribute("aria-label").replace(/^\d+ of \d+: /, "");
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+      track.setAttribute("data-current", id);
+      document.dispatchEvent(new CustomEvent("featchange", { detail: { id: id } }));
+    }
+    function go(i, instant){
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * step(), behavior: instant || reduce ? "auto" : "smooth" });
+    }
     prev.addEventListener("click", function(){ go(cur - 1); });
     next.addEventListener("click", function(){ go(cur + 1); });
-    track.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } });
+    track.addEventListener("keydown", function(e){
+      var k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: slides.length - 1 }[e.key];
+      if (k !== undefined) { e.preventDefault(); go(k); }
+    });
     var tick = null;
     track.addEventListener("scroll", function(){ if (tick) return; tick = requestAnimationFrame(function(){ tick = null; show(Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step())))); }); }, { passive: true });
+    // A map pin was tapped: jump straight there if the posters are off screen, glide if they are in view
+    document.addEventListener("featgo", function(e){
+      var i = slides.findIndex(function(s){ return s.getAttribute("data-place") === e.detail.id; });
+      if (i < 0) return;
+      var r = track.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight;
+      go(i, !seen || Math.abs(i - cur) > 3);
+    });
     show(0);
   })();
   /* Reviews carousel: swipe on phones, arrows and dots on desktop */
@@ -1656,7 +1786,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var nav = document.getElementById("nav-bar");
   document.addEventListener("touchstart", function(){}, { passive: true }); /* lets iPhone show the press state */
   /* Presses start where you touch: record the finger position so the squish and glow grow from that point */
-  var PRESSABLE = ".chip, .btn, .gallery-tabs button, .wa-float, .acc-btn, .acts-arrows button, .menu-btn";
+  var PRESSABLE = ".chip, .btn, .gallery-tabs button, .wa-float, .acts-arrows button, .menu-btn";
   document.addEventListener("pointerdown", function(e){
     var el = e.target.closest && e.target.closest(PRESSABLE);
     if (!el) return;
@@ -1813,73 +1943,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     [document.querySelector(".hero"), document.getElementById("photo")].forEach(function(el){ if (el) offIO.observe(el); });
   }
 
-  // Regions accordion: tap or hover opens a panel, tapping the open panel closes it
-  var acc = document.getElementById("regions-acc");
-  if (acc) {
-    var accItems = [].slice.call(acc.children);
-    var setAcc = function(li){
-      accItems.forEach(function(it){
-        var on = it === li;
-        it.classList.toggle("is-open", on);
-        it.firstElementChild.setAttribute("aria-expanded", on ? "true" : "false");
-        if (!on) it.hovered = false;
-      });
-      if (typeof listHeight === "function") listHeight();
-    };
-    // Photos keep the open panel's width while panels grow, so they slide into view instead of re-fitting
-    var sizeAcc = function(){
-      var w = acc.clientWidth, gap = parseFloat(getComputedStyle(acc).columnGap) || 0;
-      acc.style.setProperty("--acc-open", Math.round((w - gap * (accItems.length - 1)) * 5.5 / (5.5 + accItems.length - 1)) + "px");
-    };
-    // Phones: give the list an exact height (it only changes when every panel is closed or one opens from closed),
-    // and measure how far each panel's place names sit below its closed strip
-    var phone = window.matchMedia("(max-width:760px)");
-    var listHeight = function(){
-      if (!phone.matches) { acc.style.height = ""; return; }
-      var cs = getComputedStyle(acc), h = parseFloat(cs.getPropertyValue("--h")), ho = parseFloat(cs.getPropertyValue("--h-open")), gap = parseFloat(cs.rowGap) || 0;
-      var anyOpen = accItems.some(function(it){ return it.classList.contains("is-open"); });
-      acc.style.height = (accItems.length * h + gap * (accItems.length - 1) + (anyOpen ? ho - h : 0)) + "px";
-    };
-    var measureDrops = function(){
-      accItems.forEach(function(it){
-        var pl = it.querySelector(".acc-places");
-        it.style.setProperty("--drop", (pl.offsetHeight + parseFloat(getComputedStyle(pl).marginTop)) + "px");
-      });
-    };
-    var relayout = function(){ sizeAcc(); measureDrops(); listHeight(); };
-    relayout(); window.addEventListener("resize", relayout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureDrops);
-    var holdAt = null; // after a click closes a panel, hover waits until the mouse has moved well away
-    var lastPt = null; // track the cursor ourselves: some browsers report no movement data
-    accItems.forEach(function(li){
-      var b = li.firstElementChild;
-      b.addEventListener("click", function(e){
-        if (!li.classList.contains("is-open")) { setAcc(li); return; }
-        // Just opened by hovering: the first click keeps it open, the next one closes it
-        if (li.hovered) { li.hovered = false; return; }
-        setAcc(null);
-        holdAt = e.detail ? {x: e.clientX, y: e.clientY} : null;
-      });
-      // Keyboard focus opens a panel; mouse clicks are handled above
-      b.addEventListener("focus", function(){ if (b.matches(":focus-visible")) setAcc(li); });
-      // Open on real mouse movement only, so panels shifting under a still cursor can't flip-flop
-      li.addEventListener("pointermove", function(e){
-        if (e.pointerType !== "mouse") return;
-        var moved = !lastPt || lastPt.x !== e.clientX || lastPt.y !== e.clientY;
-        lastPt = {x: e.clientX, y: e.clientY};
-        if (!moved || li.classList.contains("is-open")) return;
-        if (holdAt) { if (Math.abs(e.clientX - holdAt.x) + Math.abs(e.clientY - holdAt.y) < 80) return; holdAt = null; }
-        setAcc(li); li.hovered = true;
-      });
-      li.addEventListener("pointerleave", function(e){
-        // Resizing panels can fire a false "leave" under a still cursor, so check the cursor really left
-        var r = li.getBoundingClientRect();
-        if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) return;
-        li.hovered = false;
-      });
-    });
-  }
-
   // Activities: pin the section and slide the cards sideways with scroll (desktop only)
   var acts = document.getElementById("activities");
   var pin = document.getElementById("acts-pin");
@@ -1971,8 +2034,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     b.style.left = p.x + "%"; b.style.top = p.y + "%";
     b.style.transitionDelay = (i * 45) + "ms";
     b.setAttribute("aria-label", p.n);
-    b.setAttribute("aria-pressed", p.id === "sigiriya");
-    b.addEventListener("click", function(){ show(p, b); });
+    b.setAttribute("aria-pressed", p.id === "jaffna");
+    b.addEventListener("click", function(){ show(p, b); document.dispatchEvent(new CustomEvent("featgo", { detail: { id: p.id } })); });
     map.appendChild(b); pins.push(b);
   });
   if ("IntersectionObserver" in window) {
@@ -1993,16 +2056,20 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     syncAdd();
     card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
   }
-  var current = places.filter(function(p){ return p.id === "sigiriya"; })[0];
+  var current = places.filter(function(p){ return p.id === "jaffna"; })[0];
   var toast = document.getElementById("trip-toast"), toastText = document.getElementById("trip-toast-text"), toastTimer = 0;
   function boxesFor(p){ return [p.r, p.also].filter(Boolean).map(function(v){ return document.querySelector('.chip input[value="' + v + '"]'); }).filter(Boolean); }
+  function placeById(id){ return places.filter(function(p){ return p.id === id; })[0]; }
+  function pinFor(p){ return pins[places.indexOf(p)]; }
   function syncFeat(){
     [].forEach.call(document.querySelectorAll(".feat-add"), function(btn){
-      var box = document.querySelector('.chip input[value="' + btn.getAttribute("data-trip-region") + '"]');
-      var on = !!(box && box.checked);
+      var bx = boxesFor(placeById(btn.getAttribute("data-place")));
+      var on = bx.length > 0 && bx.every(function(b){ return b.checked; });
       btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Added \u2713" : "Add to my trip";
     });
   }
+  // Swiping the posters moves the map to the same place
+  document.addEventListener("featchange", function(e){ var p = placeById(e.detail.id); if (p && p !== current) show(p, pinFor(p)); });
   function syncAdd(){
     syncFeat();
     var on = boxesFor(current).every(function(b){ return b.checked; });
@@ -2023,13 +2090,22 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   });
   [].forEach.call(document.querySelectorAll(".feat-add"), function(btn){
     btn.addEventListener("click", function(){
-      var box = document.querySelector('.chip input[value="' + btn.getAttribute("data-trip-region") + '"]');
-      if (!box) return;
+      var boxes = boxesFor(placeById(btn.getAttribute("data-place")));
+      if (!boxes.length) return;
       var on = btn.getAttribute("aria-pressed") !== "true";
-      box.checked = on; updateSend(); syncAdd();
+      boxes.forEach(function(b){ b.checked = on; }); updateSend(); syncAdd();
       say(on ? "\u2713 Added to your trip" : "Removed from your trip");
     });
   });
+  [].forEach.call(document.querySelectorAll(".feat-map"), function(a){
+    a.addEventListener("click", function(e){
+      var p = placeById(a.getAttribute("data-place"));
+      if (!p) return;
+      e.preventDefault(); show(p, pinFor(p)); goTo("#places");
+    });
+  });
+  // Start the map on the poster that is showing
+  (function(){ var t = document.querySelector(".feat-track"), p = t && placeById(t.getAttribute("data-current")); if (p) show(p, pinFor(p)); })();
   document.getElementById("trip-toast-link").addEventListener("click", function(e){
     e.preventDefault(); toast.classList.remove("show"); goTo("#contact");
     setTimeout(function(){ document.getElementById("name").focus({preventScroll:true}); }, reduce ? 0 : 700);
