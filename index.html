@@ -307,12 +307,22 @@ section{scroll-margin-top:76px}
 .feat.stack .feat-btns{max-width:30rem}
 .feat.stack .feat-nav{position:absolute;left:calc(var(--pw) + clamp(2.5rem,5vw,5.5rem));bottom:0;margin:0;justify-content:flex-start;z-index:3}
 .feat.stack .feat-nav .rev-arrow{display:grid}
-.feat.stack .feat-prev svg,.feat.stack .feat-next svg{transform:rotate(90deg)}
+/* Sliding sideways: the posters run past inside one fixed frame and the words fade in place */
+.feat.stack.side .feat-slide{transform:none;opacity:1}
+.feat.stack.side .feat-track::before{content:"";position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(43,10,21,.18)}
+.feat.stack.side .feat-stage{box-shadow:none;transform:translateX(100%);clip-path:inset(0 100% 0 0 round var(--r-lg));transition:transform .55s cubic-bezier(.2,.8,.2,1),clip-path .55s cubic-bezier(.2,.8,.2,1)}
+.feat.stack.side .is-past .feat-stage{transform:translateX(-100%);clip-path:inset(0 0 0 100% round var(--r-lg))}
+.feat.stack.side .is-on .feat-stage{transform:translateX(0);clip-path:inset(0 0 0 0 round var(--r-lg))}
+.feat.stack.side .feat-copy{opacity:0;transition:opacity .18s ease}
+.feat.stack.side .is-on .feat-copy{opacity:1;transition:opacity .3s ease .15s}
+.feat.stack .still .feat-slide,.feat.stack .still .feat-stage,.feat.stack .still .feat-copy,.feat.stack .dragging .feat-stage,.feat.stack .dragging .feat-copy{transition:none !important}
+@media (prefers-reduced-motion:reduce){.feat.stack.side .feat-stage{transition:none}}
+.feat.stack .feat-stage{touch-action:pan-y}
+@media (hover:hover) and (pointer:fine){.feat-stage{cursor:grab;-webkit-user-select:none;user-select:none}.feat-track.dragging,.feat-track.dragging .feat-stage{cursor:grabbing}}
 .feat.stack .feat-hint{display:inline-flex;margin-left:.6rem;transition:opacity .4s ease}
 .feat.stack.scrolled .feat-hint{opacity:0}
 .feat.stack .h-swipe{display:none}
 .feat.stack .h-scroll{display:inline}
-.feat.stack .feat-hint i{transform:rotate(135deg)}
 .feat.stack .feat-rail{display:flex;flex-direction:column;gap:5px;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3}
 .feat-rail button{width:6px;height:18px;padding:0;border:0;border-radius:3px;background:var(--maroon);opacity:.18;cursor:pointer;transition:height .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
 .feat-rail button:hover{opacity:.5}
@@ -1402,7 +1412,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         <div class="rev-nav feat-nav">
           <button class="rev-arrow feat-prev" type="button" aria-label="Previous place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <button class="rev-arrow feat-next" type="button" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="feat-hint" aria-hidden="true"><span class="h-swipe">Swipe</span><span class="h-scroll">Scroll</span><i></i><i></i><i></i></span>
+          <span class="feat-hint" aria-hidden="true"><span class="h-swipe">Swipe</span><span class="h-scroll">Slide</span><i></i><i></i><i></i></span>
         </div>
         <div class="feat-rail" aria-label="Jump to a place"></div>
       </div>
@@ -1742,7 +1752,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     });
   })();
   /* Places to see. Phones: free-flick sideways. Desktop: the section pins and scrolling down deals the posters
-     like a stack of cards, settling on one place per stop. Either way it stays in step with the map pins. */
+     like a stack of cards, settling on one place per stop; they also slide sideways by mouse drag, trackpad or arrows. Either way it stays in step with the map pins. */
   (function(){
     var track = document.querySelector(".feat-track");
     if (!track) return;
@@ -1816,11 +1826,84 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         track.scrollLeft = keep * step();
       }
     }
-    prev.addEventListener("click", function(){ go(cur - 1); });
-    next.addEventListener("click", function(){ go(cur + 1); });
+    // Desktop: slide sideways to a poster. The page jumps to that poster's stop unseen (the section is pinned), so scrolling carries on from there
+    var sideTimer = 0;
+    function side(on){
+      if (sec.classList.contains("side") === on) return;
+      track.classList.add("still"); sec.classList.toggle("side", on);
+      void track.offsetWidth; track.classList.remove("still");
+    }
+    function slideTo(i){
+      i = clamp(i);
+      if (!stack) { go(i); return; }
+      side(true);
+      if (i !== cur) { settled = i; window.scrollTo({ top: secTop() + i * stepY(), behavior: "instant" }); show(i); if (i > 0) sec.classList.add("scrolled"); }
+      clearTimeout(sideTimer); sideTimer = setTimeout(function(){ side(false); }, 800);
+    }
+    // Drag a poster with the mouse (and by touch on a touch-screen laptop). Phones keep their own swipe.
+    var drag = null, snapTimer = 0;
+    function unpaint(){
+      slides.forEach(function(s){ var st = s.querySelector(".feat-stage").style; st.transform = st.clipPath = s.querySelector(".feat-copy").style.opacity = ""; });
+    }
+    function place(s, x, o){ // x: how far the poster sits from its frame; whatever is outside the frame is cut off
+      var st = s.querySelector(".feat-stage").style;
+      st.transform = "translateX(" + x + "px)";
+      st.clipPath = "inset(0 " + Math.max(0, x) + "px 0 " + Math.max(0, -x) + "px round var(--r-lg))";
+      s.querySelector(".feat-copy").style.opacity = Math.max(0, Math.min(1, o));
+    }
+    function paint(dx){
+      var w = drag.w, to = clamp(drag.i + (dx < 0 ? 1 : -1));
+      if (to === drag.i) dx *= 0.25; // nothing that way: a little give, then it springs back
+      dx = Math.max(-w, Math.min(w, dx));
+      var f = Math.abs(dx) / w;
+      unpaint();
+      place(slides[drag.i], dx, to === drag.i ? 1 : 1 - f * 2);
+      if (to !== drag.i) place(slides[to], dx + (dx < 0 ? w : -w), f * 2 - 1);
+    }
+    track.addEventListener("dragstart", function(e){ if (e.target.closest(".feat-stage")) e.preventDefault(); });
+    track.addEventListener("pointerdown", function(e){
+      if (e.button !== 0 || !e.isPrimary || !e.target.closest(".feat-stage") || (!stack && e.pointerType !== "mouse")) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, i: cur, w: e.target.closest(".feat-stage").offsetWidth, left: track.scrollLeft, stack: stack, on: false };
+    });
+    track.addEventListener("pointermove", function(e){
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.on) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+        drag.on = true; drag.i = cur; track.setPointerCapture(e.pointerId); track.classList.add("dragging");
+        if (drag.stack) { clearTimeout(sideTimer); side(true); } else { clearTimeout(snapTimer); track.style.scrollSnapType = "none"; }
+      }
+      drag.dx = dx;
+      if (!drag.stack) track.scrollLeft = drag.left - dx; else if (!reduce) paint(dx);
+    });
+    function drop(e){
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag; drag = null;
+      if (!d.on) return;
+      track.classList.remove("dragging");
+      unpaint();
+      var flick = Math.abs(d.dx) > 30 && Math.abs(d.dx) / Math.max(1, e.timeStamp - d.t) > 0.5;
+      var move = e.type === "pointerup" && (flick || Math.abs(d.dx) > d.w * 0.18) ? (d.dx < 0 ? 1 : -1) : 0;
+      slideTo(d.i + move);
+      if (!d.stack) snapTimer = setTimeout(function(){ track.style.scrollSnapType = ""; }, 700);
+    }
+    track.addEventListener("pointerup", drop);
+    track.addEventListener("pointercancel", drop);
+    // Sideways swipe on a trackpad: one poster per swipe, ignoring the glide that follows it
+    var swipeSum = 0, swipeDone = false, swipeTimer = 0;
+    sec.addEventListener("wheel", function(e){
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(swipeTimer); swipeTimer = setTimeout(function(){ swipeSum = 0; swipeDone = false; }, 140);
+      if (swipeDone) return;
+      swipeSum += e.deltaX * (e.deltaMode === 1 ? 30 : 1);
+      if (Math.abs(swipeSum) > 50) { swipeDone = true; slideTo(cur + (swipeSum > 0 ? 1 : -1)); }
+    }, { passive: false });
+    prev.addEventListener("click", function(){ slideTo(cur - 1); });
+    next.addEventListener("click", function(){ slideTo(cur + 1); });
     track.addEventListener("keydown", function(e){
       var k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: slides.length - 1 }[e.key];
-      if (k !== undefined) { e.preventDefault(); go(k); }
+      if (k !== undefined) { e.preventDefault(); if (Math.abs(k - cur) === 1) slideTo(k); else go(k); }
     });
     var tick = null;
     track.addEventListener("scroll", function(){ if (stack || tick) return; tick = requestAnimationFrame(function(){ tick = null; show(clamp(Math.round(track.scrollLeft / step()))); }); }, { passive: true });
