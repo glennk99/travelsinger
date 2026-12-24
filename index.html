@@ -330,7 +330,7 @@ section{scroll-margin-top:76px}
 /* Phones and tablets: the posters fold over each other as you scroll, like the "How it works" cards.
    --ft (where a card sticks) and --fh (one height for all) are set by the script */
 .feat.fold .feat-track{display:block;overflow:visible}
-.feat.fold .feat-slide{position:sticky;top:var(--ft,24px);min-height:var(--fh,0);align-content:start;background:var(--paper);border-radius:var(--r-lg);box-shadow:0 -8px 30px rgba(43,10,21,.2);transform-origin:50% 0;will-change:transform}
+.feat.fold .feat-slide{position:sticky;top:var(--ft,24px);min-height:var(--fh,0);align-content:start;background:var(--paper);border-radius:var(--r-lg);box-shadow:0 0 0 1px rgba(141,21,58,.22);transform-origin:50% 0;will-change:transform}
 .feat.fold .feat-slide:not(.is-first){margin-top:var(--fm,1.5rem)}
 .feat.fold .feat-slide::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--ink);opacity:var(--dim,0);pointer-events:none;z-index:4}
 .feat.fold .feat-copy{padding:.2rem 1rem 1.1rem}
@@ -343,8 +343,7 @@ section{scroll-margin-top:76px}
 .feat-tiles[hidden]{display:none}
 .feat-tile{position:relative;display:block;padding:0;border:0;aspect-ratio:1/1;border-radius:var(--r-md);overflow:hidden;background:var(--maroon-dk);color:var(--white);cursor:pointer;text-align:left}
 .feat-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.feat-tile::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,rgba(43,10,21,0),rgba(43,10,21,.85))}
-.feat-tile span{position:absolute;left:.8rem;right:.8rem;bottom:.7rem;z-index:1;font-family:var(--display);text-transform:uppercase;font-size:1.3rem;line-height:1.05}
+.feat-tile span{position:absolute;left:0;right:0;bottom:0;padding:.5rem .8rem .55rem;background:var(--maroon);font-family:var(--display);text-transform:uppercase;font-size:1.3rem;line-height:1.05}
 .feat-tile:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}
 @media (min-width:700px){.feat-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.feat-tile:last-child:nth-child(odd){aspect-ratio:4/1}}
 .feat.fold.tight .feat-btns{margin-right:62px}
@@ -1125,10 +1124,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       <div class="feat-carousel" role="region" aria-roledescription="carousel" aria-label="Places to see">
         <div class="feat-track" tabindex="0">
         <article class="feat-slide" id="see-jaffna" data-place="jaffna" aria-roledescription="slide" aria-label="1 of 19: Jaffna">
-          <div class="feat-stage" style="--fs:33.7;--cy:0.17">
-            <img class="feat-bg" src="images/feat/jaffna.webp" alt="The golden gopuram of Nallur Kandaswamy Kovil in Jaffna" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:33.7;--cy:0.135">
+            <img class="feat-bg" src="images/feat/jaffna.webp?v=2" alt="The golden gopuram of Nallur Kandaswamy Kovil in Jaffna" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Jaffna</h3>
-            <img class="feat-fg" src="images/feat/jaffna-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/jaffna-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-jaffna.webp" alt="" loading="lazy" decoding="async"><figcaption>Nallur Kovil</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1141,10 +1140,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-trinco" data-place="trinco" aria-roledescription="slide" aria-label="2 of 19: Trincomalee">
-          <div class="feat-stage" style="--fs:36.0;--cy:0.31">
-            <img class="feat-bg" src="images/feat/trinco.webp" alt="A palmyra palm under a big blue sky near Nilaveli" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:36.0;--cy:0.4">
+            <img class="feat-bg" src="images/feat/trinco.webp?v=2" alt="A palmyra palm under a big blue sky near Nilaveli" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Trinco</h3>
-            <img class="feat-fg" src="images/feat/trinco-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/trinco-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-trinco.webp" alt="" loading="lazy" decoding="async"><figcaption>Nilaveli</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1157,10 +1156,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-wilpattu" data-place="wilpattu" aria-roledescription="slide" aria-label="3 of 19: Wilpattu">
-          <div class="feat-stage" style="--fs:26.1;--cy:0.2">
-            <img class="feat-bg" src="images/feat/wilpattu.webp" alt="A spotted deer in green leaves" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:26.1;--cy:0.231;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/wilpattu.webp?v=2" alt="A spotted deer in green leaves" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Wilpattu</h3>
-            <img class="feat-fg" src="images/feat/wilpattu-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/wilpattu-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-wilpattu.webp" alt="" loading="lazy" decoding="async"><figcaption>Spotted deer</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1173,10 +1172,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-anuradhapura" data-place="anuradhapura" aria-roledescription="slide" aria-label="4 of 19: Anuradhapura">
-          <div class="feat-stage" style="--fs:15.9;--cy:0.095">
-            <img class="feat-bg" src="images/feat/anuradhapura.webp" alt="The white dome of Ruwanwelisaya stupa in Anuradhapura" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:15.9;--cy:0.085">
+            <img class="feat-bg" src="images/feat/anuradhapura.webp?v=2" alt="The white dome of Ruwanwelisaya stupa in Anuradhapura" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Anuradhapura</h3>
-            <img class="feat-fg" src="images/feat/anuradhapura-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/anuradhapura-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-anuradhapura.webp" alt="" loading="lazy" decoding="async"><figcaption>Ruwanwelisaya</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1190,9 +1189,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         </article>
         <article class="feat-slide" id="see-sigiriya" data-place="sigiriya" aria-roledescription="slide" aria-label="5 of 19: Sigiriya">
           <div class="feat-stage" style="--fs:30.6;--cy:0.165">
-            <img class="feat-bg" src="images/feat/sigiriya.webp" alt="Sigiriya rock rising above the jungle" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-bg" src="images/feat/sigiriya.webp?v=2" alt="Sigiriya rock rising above the jungle" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Sigiriya</h3>
-            <img class="feat-fg" src="images/feat/sigiriya-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/sigiriya-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-37.webp" alt="" loading="lazy" decoding="async"><figcaption>Sigiriya</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1205,10 +1204,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-polonnaruwa" data-place="polonnaruwa" aria-roledescription="slide" aria-label="6 of 19: Polonnaruwa">
-          <div class="feat-stage" style="--fs:16.9;--cy:0.17">
-            <img class="feat-bg" src="images/feat/polonnaruwa.webp" alt="The brick dome and spire of Rankoth Vehera in Polonnaruwa" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:16.9;--cy:0.197">
+            <img class="feat-bg" src="images/feat/polonnaruwa.webp?v=2" alt="The brick dome and spire of Rankoth Vehera in Polonnaruwa" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Polonnaruwa</h3>
-            <img class="feat-fg" src="images/feat/polonnaruwa-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/polonnaruwa-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-polonnaruwa.webp" alt="" loading="lazy" decoding="async"><figcaption>Rankoth Vehera</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1221,8 +1220,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-pasikudah" data-place="pasikudah" aria-roledescription="slide" aria-label="7 of 19: Pasikudah">
-          <div class="feat-stage" style="--fs:22.7;--cy:0.22">
-            <img class="feat-bg" src="images/feat/pasikudah.webp" alt="Sunset over still water on the east coast" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:22.7;--cy:0.256">
+            <img class="feat-bg" src="images/feat/pasikudah.webp?v=2" alt="Sunset over still water on the east coast" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Pasikudah</h3>
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-pasikudah.webp" alt="" loading="lazy" decoding="async"><figcaption>Batticaloa lagoon</figcaption></figure>
           </div>
@@ -1236,10 +1235,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-kandy" data-place="kandy" aria-roledescription="slide" aria-label="8 of 19: Kandy">
-          <div class="feat-stage" style="--fs:38.4;--cy:0.19">
-            <img class="feat-bg" src="images/feat/kandy.webp" alt="The Temple of the Sacred Tooth Relic in Kandy under a blue sky" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:38.4;--cy:0.37">
+            <img class="feat-bg" src="images/feat/kandy.webp?v=2" alt="The Temple of the Sacred Tooth Relic in Kandy under a blue sky" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Kandy</h3>
-            <img class="feat-fg" src="images/feat/kandy-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/kandy-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-kandy.webp" alt="" loading="lazy" decoding="async"><figcaption>Temple of the Tooth</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1252,10 +1251,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-nuwara" data-place="nuwara" aria-roledescription="slide" aria-label="9 of 19: Nuwara Eliya">
-          <div class="feat-stage" style="--fs:17.4;--cy:0.24">
-            <img class="feat-bg" src="images/feat/nuwara.webp" alt="The red brick post office in Nuwara Eliya" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:17.4;--cy:0.15;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/nuwara.webp?v=2" alt="The red brick post office in Nuwara Eliya" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Nuwara Eliya</h3>
-            <img class="feat-fg" src="images/feat/nuwara-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-nuwara.webp" alt="" loading="lazy" decoding="async"><figcaption>The old post office</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1268,10 +1266,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-colombo" data-place="colombo" aria-roledescription="slide" aria-label="10 of 19: Colombo">
-          <div class="feat-stage" style="--fs:25.9;--cy:0.37">
-            <img class="feat-bg" src="images/feat/colombo.webp" alt="The Lotus Tower in Colombo against a cloudy sky" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:25.9;--cy:0.448">
+            <img class="feat-bg" src="images/feat/colombo.webp?v=2" alt="The Lotus Tower in Colombo against a cloudy sky" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Colombo</h3>
-            <img class="feat-fg" src="images/feat/colombo-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/colombo-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-colombo.webp" alt="" loading="lazy" decoding="async"><figcaption>Lotus Tower</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1284,10 +1282,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-ella" data-place="ella" aria-roledescription="slide" aria-label="11 of 19: Ella">
-          <div class="feat-stage" style="--fs:54.4;--cy:0.37">
-            <img class="feat-bg" src="images/feat/ella.webp" alt="A blue train crossing the Nine Arch Bridge in the jungle" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:54.4;--cy:0.384">
+            <img class="feat-bg" src="images/feat/ella.webp?v=2" alt="A blue train crossing the Nine Arch Bridge in the jungle" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Ella</h3>
-            <img class="feat-fg" src="images/feat/ella-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/ella-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-ella.webp" alt="" loading="lazy" decoding="async"><figcaption>Nine Arch Bridge</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1301,7 +1299,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         </article>
         <article class="feat-slide" id="see-arugam" data-place="arugam" aria-roledescription="slide" aria-label="12 of 19: Arugam Bay">
           <div class="feat-stage" style="--fs:19.3;--cy:0.15;--tc:var(--gold);--ts:var(--maroon)">
-            <img class="feat-bg" src="images/feat/arugam.webp" alt="Fishing boats on the beach at Arugam Bay" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-bg" src="images/feat/arugam.webp?v=2" alt="Fishing boats on the beach at Arugam Bay" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Arugam Bay</h3>
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-arugam.webp" alt="" loading="lazy" decoding="async"><figcaption>Arugam Bay</figcaption></figure>
           </div>
@@ -1316,9 +1314,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         </article>
         <article class="feat-slide" id="see-adams" data-place="adams" aria-roledescription="slide" aria-label="13 of 19: Adam&#x27;s Peak">
           <div class="feat-stage" style="--fs:18.5;--cy:0.33;--tc:var(--gold);--ts:var(--maroon)">
-            <img class="feat-bg" src="images/feat/adams.webp" alt="The cone of Adam&#x27;s Peak against the evening sky" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-bg" src="images/feat/adams.webp?v=2" alt="The cone of Adam&#x27;s Peak against the evening sky" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Adam&#x27;s Peak</h3>
-            <img class="feat-fg" src="images/feat/adams-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/adams-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-adams.webp" alt="" loading="lazy" decoding="async"><figcaption>Sri Pada</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1331,10 +1329,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-udawalawe" data-place="udawalawe" aria-roledescription="slide" aria-label="14 of 19: Udawalawe">
-          <div class="feat-stage" style="--fs:19.9;--cy:0.35;--tc:var(--gold);--ts:var(--maroon)">
-            <img class="feat-bg" src="images/feat/udawalawe.webp" alt="A herd of wild elephants grazing" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:19.9;--cy:0.348;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/udawalawe.webp?v=2" alt="A herd of wild elephants grazing" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Udawalawe</h3>
-            <img class="feat-fg" src="images/feat/udawalawe-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/udawalawe-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-8.webp" alt="" loading="lazy" decoding="async"><figcaption>Wild elephants</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1348,9 +1346,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         </article>
         <article class="feat-slide" id="see-bentota" data-place="bentota" aria-roledescription="slide" aria-label="15 of 19: Bentota and Hikkaduwa">
           <div class="feat-stage" style="--fs:21.4;--cy:0.26;--tc:var(--gold);--ts:var(--maroon)">
-            <img class="feat-bg" src="images/feat/bentota.webp" alt="A sea turtle swimming" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-bg" src="images/feat/bentota.webp?v=2" alt="A sea turtle swimming" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Hikkaduwa</h3>
-            <img class="feat-fg" src="images/feat/bentota-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/bentota-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-bentota.webp" alt="" loading="lazy" decoding="async"><figcaption>Sea turtle</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1363,10 +1361,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-yala" data-place="yala" aria-roledescription="slide" aria-label="16 of 19: Yala">
-          <div class="feat-stage" style="--fs:51.4;--cy:0.21">
-            <img class="feat-bg" src="images/feat/yala.webp" alt="A Sri Lankan leopard resting on a rock" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:51.4;--cy:0.205">
+            <img class="feat-bg" src="images/feat/yala.webp?v=2" alt="A Sri Lankan leopard resting on a rock" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Yala</h3>
-            <img class="feat-fg" src="images/feat/yala-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/yala-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-yala.webp" alt="" loading="lazy" decoding="async"><figcaption>Leopard</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1379,10 +1377,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-galle" data-place="galle" aria-roledescription="slide" aria-label="17 of 19: Galle and Unawatuna">
-          <div class="feat-stage" style="--fs:42.3;--cy:0.36">
-            <img class="feat-bg" src="images/feat/galle.webp" alt="Galle Fort lighthouse between palm trees" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:42.3;--cy:0.17">
+            <img class="feat-bg" src="images/feat/galle.webp?v=2" alt="Galle Fort lighthouse between palm trees" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Galle</h3>
-            <img class="feat-fg" src="images/feat/galle-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/galle-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-33.webp" alt="" loading="lazy" decoding="async"><figcaption>Galle Fort</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1395,10 +1393,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-tangalle" data-place="tangalle" aria-roledescription="slide" aria-label="18 of 19: Tangalle">
-          <div class="feat-stage" style="--fs:26.0;--cy:0.42">
-            <img class="feat-bg" src="images/feat/tangalle.webp" alt="A coconut on the sand under palm trees" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:26.0;--cy:0.41">
+            <img class="feat-bg" src="images/feat/tangalle.webp?v=2" alt="A coconut on the sand under palm trees" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Tangalle</h3>
-            <img class="feat-fg" src="images/feat/tangalle-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/tangalle-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-tangalle.webp" alt="" loading="lazy" decoding="async"><figcaption>Tangalle beach</figcaption></figure>
           </div>
           <div class="feat-copy">
@@ -1411,10 +1409,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </article>
         <article class="feat-slide" id="see-mirissa" data-place="mirissa" aria-roledescription="slide" aria-label="19 of 19: Mirissa and Weligama">
-          <div class="feat-stage" style="--fs:29.8;--cy:0.44;--tc:var(--gold);--ts:var(--maroon)">
-            <img class="feat-bg" src="images/feat/mirissa.webp" alt="Palm trees silhouetted against the sunset at Coconut Tree Hill" width="1000" height="1250" loading="lazy" decoding="async">
+          <div class="feat-stage" style="--fs:29.8;--cy:0.5;--tc:var(--gold);--ts:var(--maroon)">
+            <img class="feat-bg" src="images/feat/mirissa.webp?v=2" alt="Palm trees silhouetted against the sunset at Coconut Tree Hill" width="1000" height="1250" loading="lazy" decoding="async">
             <h3 class="feat-title">Mirissa</h3>
-            <img class="feat-fg" src="images/feat/mirissa-fg.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+            <img class="feat-fg" src="images/feat/mirissa-fg.webp?v=2" alt="" width="1000" height="1250" loading="lazy" decoding="async">
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-mirissa.webp" alt="" loading="lazy" decoding="async"><figcaption>Coconut Tree Hill</figcaption></figure>
           </div>
           <div class="feat-copy">
