@@ -331,7 +331,7 @@ section{scroll-margin-top:76px}
    --ft (where a card sticks) and --fh (one height for all) are set by the script */
 .feat.fold .feat-track{display:block;overflow:visible}
 .feat.fold .feat-slide{position:sticky;top:var(--ft,24px);min-height:var(--fh,0);align-content:start;background:var(--paper);border-radius:var(--r-lg);box-shadow:0 -8px 30px rgba(43,10,21,.2);transform-origin:50% 0;will-change:transform}
-.feat.fold .feat-slide + .feat-slide{margin-top:var(--fm,1.5rem)}
+.feat.fold .feat-slide:not(.is-first){margin-top:var(--fm,1.5rem)}
 .feat.fold .feat-slide::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--ink);opacity:var(--dim,0);pointer-events:none;z-index:4}
 .feat.fold .feat-copy{padding:.2rem 1rem 1.1rem}
 .feat.fold .feat-nav{display:none}
@@ -1786,7 +1786,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     var favSlides = everySlide.filter(function(s){ return FAVOURITES.indexOf(s.getAttribute("data-place")) > -1; });
     function useSlides(list){
       slides = list;
-      everySlide.forEach(function(s){ s.classList.toggle("is-extra", list.indexOf(s) < 0); });
+      everySlide.forEach(function(s){ s.classList.toggle("is-extra", list.indexOf(s) < 0); s.classList.toggle("is-first", s === list[0]); });
       list.forEach(function(s, i){ s.setAttribute("aria-label", s.getAttribute("aria-label").replace(/^\d+ of \d+/, (i + 1) + " of " + list.length)); });
     }
     (function(){
