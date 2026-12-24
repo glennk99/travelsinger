@@ -128,7 +128,7 @@ section{scroll-margin-top:76px}
 .hb svg{display:block;width:100%;height:auto;fill:#2A0911;opacity:.85;animation:hbBob 3.4s ease-in-out infinite alternate}
 @keyframes hbFly{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
 @keyframes hbBob{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(8px) rotate(4deg)}}
-@media (max-width:899px){.hero-birds{--bz:.95;z-index:2}.hb{top:calc(13% + var(--t) * .45)}}
+@media (max-width:899px),(max-aspect-ratio:1/1){.hero-birds{--bz:.95;z-index:2}.hb{top:calc(13% + var(--t) * .45)}}
 @media (prefers-reduced-motion:reduce){.hero-birds{display:none}}
 /* The sun: a soft glowing disc that breathes slowly */
 .ha-sun{aspect-ratio:1}
@@ -139,7 +139,7 @@ section{scroll-margin-top:76px}
 .hero .hero-copy{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;height:100%;box-sizing:border-box;padding-top:0;padding-bottom:2.6rem}
 /* Modern finish: the photo runs right to a straight bottom edge, with rounded corners, no fade */
 .hero{border-radius:0 0 14px 14px}
-@media (max-width:899px){
+@media (max-width:899px),(max-aspect-ratio:1/1){
   .hero{height:calc(96px + 129vw);min-height:0;max-height:none}
   .hero-art{top:auto;bottom:0}
   .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(40,10,20,0),rgba(40,10,20,.55) 45%,rgba(40,10,20,.82))}
@@ -147,7 +147,7 @@ section{scroll-margin-top:76px}
 }
 .hero .hero-copy h1{font-size:clamp(3.6rem,16vw,8rem);text-shadow:0 .04em .3em rgba(30,4,12,.45)}
 .hero .hero-copy .sub{margin:.6rem 0 1.4rem;text-shadow:0 .1em .6em rgba(30,4,12,.6)}
-@media (min-width:900px){
+@media (min-width:900px) and (min-aspect-ratio:1001/1000){
   .hero{background:linear-gradient(180deg,#3B1220 0%,#5E2434 18%,#9A4A3A 34%,#D7843F 46%,#F2B460 56%,#743044 70%,#68283B 100%)}
   .hero{border-radius:0 0 20px 20px}
   .hero-art{width:max(110vw,calc(100svh * 1.55));left:auto;right:-14vw;top:calc(36svh - 5.4vw);bottom:auto}
@@ -263,7 +263,7 @@ section{scroll-margin-top:76px}
 .feat-track::-webkit-scrollbar{display:none}
 .feat-track:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .feat-slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
-@media (min-width:900px){.feat-slide{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:center;gap:4rem}}
+@media (min-width:900px){.feat.fold .feat-slide{align-items:center;align-content:center}.feat-slide{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:center;gap:4rem}}
 .feat-stage{position:relative;container-type:inline-size;aspect-ratio:4/5;overflow:hidden;background:var(--paper);border-radius:var(--r-lg)}
 .feat-bg,.feat-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .feat-title{position:absolute;left:0;right:0;top:calc(var(--cy) * 125cqw);transform:translateY(-50%);margin:0;text-align:center;font-family:var(--display);font-weight:400;font-size:calc(var(--fs) * 1cqw);line-height:.86;letter-spacing:0;text-transform:uppercase;white-space:nowrap;color:var(--tc,var(--maroon));-webkit-text-stroke:calc(var(--fs) * .035cqw) var(--ts,transparent);paint-order:stroke fill;z-index:1}
@@ -283,7 +283,7 @@ section{scroll-margin-top:76px}
 .feat-hint i:nth-of-type(3){animation-delay:.36s}
 @keyframes feat-chev{0%,60%,100%{opacity:.15}25%{opacity:1}}
 @media (hover:none){.feat-nav .rev-arrow{display:none}}
-@media (hover:hover) and (pointer:fine){.rev-nav .rev-hint{display:none}.feat:not(.stack) .feat-hint .h-swipe{display:none}.feat:not(.stack) .feat-hint .h-scroll{display:inline}}
+@media (hover:hover) and (pointer:fine){.rev-nav .rev-hint{display:none}}
 /* Desktop: the whole map fits on one screen, so the section stop shows all of it */
 @media (min-width:900px) and (min-height:600px){
   .places .places-head{margin-bottom:1.5rem}
@@ -321,16 +321,21 @@ section{scroll-margin-top:76px}
 @media (hover:hover) and (pointer:fine){.feat-stage{cursor:grab;-webkit-user-select:none;user-select:none}.feat-track.dragging,.feat-track.dragging .feat-stage{cursor:grabbing}}
 .feat.stack .feat-hint{display:inline-flex;margin-left:.6rem;transition:opacity .4s ease}
 .feat.stack.scrolled .feat-hint{opacity:0}
-.feat.stack .h-swipe{display:none}
 .feat.stack .h-scroll{display:inline}
 .feat.stack .feat-rail{display:flex;flex-direction:column;gap:5px;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3}
 .feat-rail button{width:6px;height:18px;padding:0;border:0;border-radius:3px;background:var(--maroon);opacity:.18;cursor:pointer;transition:height .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
 .feat-rail button:hover{opacity:.5}
 .feat-rail button[aria-current="true"]{height:38px;opacity:1}
 @media (prefers-reduced-motion:reduce){.feat.stack .feat-slide{transition:opacity .2s ease;transform:none !important}}
-/* First time the posters come into view they lean left, so the next one peeks in */
-.feat-track.nudge .feat-slide{animation:feat-nudge 1.5s cubic-bezier(.45,0,.2,1) .3s 2}
-@keyframes feat-nudge{0%,100%{transform:none}35%,50%{transform:translateX(-64px)}}
+/* Phones and tablets: the posters fold over each other as you scroll, like the "How it works" cards.
+   --ft (where a card sticks) and --fh (one height for all) are set by the script */
+.feat.fold .feat-track{display:block;overflow:visible}
+.feat.fold .feat-slide{position:sticky;top:var(--ft,24px);min-height:var(--fh,0);margin:0 0 1.5rem;align-content:start;background:var(--paper);border-radius:var(--r-lg);box-shadow:0 -8px 30px rgba(43,10,21,.2);transform-origin:50% 0;will-change:transform}
+.feat.fold .feat-slide:last-child{margin-bottom:0}
+.feat.fold .feat-slide::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--ink);opacity:var(--dim,0);pointer-events:none;z-index:4}
+.feat.fold .feat-copy{padding:.2rem 1rem 1.1rem}
+.feat.fold .feat-nav{display:none}
+.feat.fold.tight .feat-btns{margin-right:62px}
 .feat-nav{margin-top:1.4rem}
 @media (min-width:900px){.feat-label{font-size:1.35rem}.feat-text{font-size:1.5rem;max-width:26rem}.feat-btns .btn{min-height:50px;font-size:1.1rem}}
 .places h2{color:var(--maroon)}
@@ -644,7 +649,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none !important}
-  .feat-track.nudge .feat-slide,.feat-hint i{animation:none !important}
+  .feat-hint i{animation:none !important}
   .hero h1 .line > span,.hero .sub,.hero-ctas,.sun,.place-card.swap,.scroll-cue::after{animation:none !important}
   .glide,.band .row,.stack-card,.photo .scene-img,.hero-copy,.layer,.tilt-sun{transform:none !important;opacity:1 !important}
   .js .map-wrap:not(.in) .pin{transform:none}
@@ -777,6 +782,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 @media (prefers-reduced-motion:reduce){.exp-badge{animation:none}}
 
 /* Reviews: platform cards and a quote card */
+.review{overflow-x:clip} /* the carousel runs a few px past the edge; keep it from widening the page */
 @media (min-width:1101px){.review-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
 .rev-lead{font-size:1.15rem;color:var(--ink);opacity:.85;margin:1rem 0 1.8rem;max-width:34ch}
 .rev-plat{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.4rem 1rem;background:var(--white);border-radius:var(--r-lg);padding:1.1rem 1.2rem;box-shadow:0 10px 28px rgba(107,15,43,.09);margin-bottom:1rem}
@@ -1412,7 +1418,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         <div class="rev-nav feat-nav">
           <button class="rev-arrow feat-prev" type="button" aria-label="Previous place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <button class="rev-arrow feat-next" type="button" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="feat-hint" aria-hidden="true"><span class="h-swipe">Swipe</span><span class="h-scroll">Slide</span><i></i><i></i><i></i></span>
+          <span class="feat-hint" aria-hidden="true"><span class="h-scroll">Slide</span><i></i><i></i><i></i></span>
         </div>
         <div class="feat-rail" aria-label="Jump to a place"></div>
       </div>
@@ -1751,7 +1757,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       more.textContent = open ? "Show fewer" : "Show " + extra + " more ideas";
     });
   })();
-  /* Places to see. Phones: free-flick sideways. Desktop: the section pins and scrolling down deals the posters
+  /* Places to see. Phones: the posters stick and fold over each other as you scroll. Desktop: the section pins and scrolling down deals the posters
      like a stack of cards, settling on one place per stop; they also slide sideways by mouse drag, trackpad or arrows. Either way it stays in step with the map pins. */
   (function(){
     var track = document.querySelector(".feat-track");
@@ -1762,6 +1768,33 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     var rail = sec.querySelector(".feat-rail"), ticks = [];
     var deskMQ = window.matchMedia("(min-width:900px) and (min-height:600px) and (hover:hover) and (pointer:fine)");
     var stack = false, settled = 0, settleTimer = 0;
+    var foldH = 0, foldW = 0, foldTop = 24, GAP = 24;
+    // Phones: one height for every card, stuck where the buttons stay on screen and clear of the WhatsApp button
+    function measureFold(){
+      var probe = document.createElement("div");
+      probe.style.cssText = "position:absolute;visibility:hidden;height:100vh;height:100svh";
+      document.body.appendChild(probe); var vh = probe.offsetHeight; probe.remove();
+      sec.classList.remove("tight"); sec.style.setProperty("--fh", "0px");
+      foldH = Math.ceil(Math.max.apply(null, slides.map(function(s){ return s.offsetHeight; })));
+      foldW = track.clientWidth;
+      foldTop = Math.min(90, vh - foldH - 86);
+      if (foldTop < 24) { sec.classList.add("tight"); foldTop = Math.min(24, vh - foldH - 6); }
+      sec.style.setProperty("--fh", foldH + "px"); sec.style.setProperty("--ft", foldTop + "px");
+    }
+    function foldPos(){ return (foldTop - track.getBoundingClientRect().top) / (foldH + GAP); } // 2.5 = halfway from card 3 to card 4
+    function foldPaint(){
+      var pos = foldPos();
+      slides.forEach(function(s, i){
+        var d = reduce ? 0 : Math.max(0, Math.min(2, pos - i));
+        if (s._d !== d) {
+          s._d = d;
+          s.style.transform = d ? "translate3d(0," + (-9 * d).toFixed(2) + "px,0) scale(" + (1 - 0.05 * d).toFixed(4) + ")" : "";
+          s.style.setProperty("--dim", (0.18 * Math.min(1, d)).toFixed(3));
+        }
+        s.style.opacity = pos - i > 3 ? "0" : ""; // three cards down it is fully hidden, so stop drawing it
+      });
+      if (pos > -0.5 && pos < slides.length) show(clamp(Math.round(pos)));
+    }
     slides.forEach(function(s, i){
       var b = document.createElement("button");
       b.type = "button";
@@ -1771,7 +1804,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       rail.appendChild(b); ticks.push(b);
     });
     sec.style.setProperty("--n", slides.length);
-    function step(){ return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
     function stepY(){ return Math.round(window.innerHeight * 0.6); }
     function secTop(){ return sec.getBoundingClientRect().top + window.pageYOffset; }
     function show(i){
@@ -1791,11 +1823,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       i = clamp(i);
       var how = instant || reduce ? "auto" : "smooth";
       if (stack) { settled = i; window.scrollTo({ top: secTop() + i * stepY(), behavior: how }); }
-      else track.scrollTo({ left: i * step(), behavior: how });
+      else window.scrollTo({ top: track.getBoundingClientRect().top + window.pageYOffset - foldTop + i * (foldH + GAP), behavior: how });
     }
     // Desktop: which card is showing comes from how far into the section you have scrolled
     function onPageScroll(){
-      if (!stack) return;
+      if (!stack) { foldPaint(); return; }
       var pos = -sec.getBoundingClientRect().top, st = stepY();
       show(clamp(Math.round(pos / st)));
       if (cur > 0) sec.classList.add("scrolled");
@@ -1814,16 +1846,18 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     function setMode(){
       var want = deskMQ.matches;
       if (want === stack && want) { onPageScroll(); return; }
+      if (!want && sec.classList.contains("fold") && foldW === track.clientWidth) { foldPaint(); return; } // only the address bar moved
       stack = want;
       sec.classList.toggle("stack", stack);
+      sec.classList.toggle("fold", !stack);
       sec.style.setProperty("--step", stepY() + "px");
       if (stack) {
+        slides.forEach(function(s){ s.style.transform = s.style.opacity = ""; s._d = 0; s.style.removeProperty("--dim"); });
         cur = -1; settled = clamp(Math.round(-sec.getBoundingClientRect().top / stepY()));
         onPageScroll();
       } else {
         slides.forEach(function(s){ s.classList.remove("is-on", "is-past"); s.removeAttribute("inert"); });
-        var keep = Math.max(cur, 0); cur = -1; show(keep);
-        track.scrollLeft = keep * step();
+        measureFold(); foldPaint();
       }
     }
     // Desktop: slide sideways to a poster. The page jumps to that poster's stop unseen (the section is pinned), so scrolling carries on from there
@@ -1840,8 +1874,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       if (i !== cur) { settled = i; window.scrollTo({ top: secTop() + i * stepY(), behavior: "instant" }); show(i); if (i > 0) sec.classList.add("scrolled"); }
       clearTimeout(sideTimer); sideTimer = setTimeout(function(){ side(false); }, 800);
     }
-    // Drag a poster with the mouse (and by touch on a touch-screen laptop). Phones keep their own swipe.
-    var drag = null, snapTimer = 0;
+    // Drag a poster with the mouse (and by touch on a touch-screen laptop).
+    var drag = null;
     function unpaint(){
       slides.forEach(function(s){ var st = s.querySelector(".feat-stage").style; st.transform = st.clipPath = s.querySelector(".feat-copy").style.opacity = ""; });
     }
@@ -1862,8 +1896,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     }
     track.addEventListener("dragstart", function(e){ if (e.target.closest(".feat-stage")) e.preventDefault(); });
     track.addEventListener("pointerdown", function(e){
-      if (e.button !== 0 || !e.isPrimary || !e.target.closest(".feat-stage") || (!stack && e.pointerType !== "mouse")) return;
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, i: cur, w: e.target.closest(".feat-stage").offsetWidth, left: track.scrollLeft, stack: stack, on: false };
+      if (e.button !== 0 || !e.isPrimary || !e.target.closest(".feat-stage") || !stack) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, i: cur, w: e.target.closest(".feat-stage").offsetWidth, on: false };
     });
     track.addEventListener("pointermove", function(e){
       if (!drag || e.pointerId !== drag.id) return;
@@ -1871,10 +1905,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       if (!drag.on) {
         if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
         drag.on = true; drag.i = cur; track.setPointerCapture(e.pointerId); track.classList.add("dragging");
-        if (drag.stack) { clearTimeout(sideTimer); side(true); } else { clearTimeout(snapTimer); track.style.scrollSnapType = "none"; }
+        clearTimeout(sideTimer); side(true);
       }
       drag.dx = dx;
-      if (!drag.stack) track.scrollLeft = drag.left - dx; else if (!reduce) paint(dx);
+      if (!reduce) paint(dx);
     });
     function drop(e){
       if (!drag || e.pointerId !== drag.id) return;
@@ -1885,14 +1919,13 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       var flick = Math.abs(d.dx) > 30 && Math.abs(d.dx) / Math.max(1, e.timeStamp - d.t) > 0.5;
       var move = e.type === "pointerup" && (flick || Math.abs(d.dx) > d.w * 0.18) ? (d.dx < 0 ? 1 : -1) : 0;
       slideTo(d.i + move);
-      if (!d.stack) snapTimer = setTimeout(function(){ track.style.scrollSnapType = ""; }, 700);
     }
     track.addEventListener("pointerup", drop);
     track.addEventListener("pointercancel", drop);
     // Sideways swipe on a trackpad: one poster per swipe, ignoring the glide that follows it
     var swipeSum = 0, swipeDone = false, swipeTimer = 0;
     sec.addEventListener("wheel", function(e){
-      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      if (!stack || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
       clearTimeout(swipeTimer); swipeTimer = setTimeout(function(){ swipeSum = 0; swipeDone = false; }, 140);
       if (swipeDone) return;
@@ -1905,31 +1938,18 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       var k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: slides.length - 1 }[e.key];
       if (k !== undefined) { e.preventDefault(); if (Math.abs(k - cur) === 1) slideTo(k); else go(k); }
     });
-    var tick = null;
-    track.addEventListener("scroll", function(){ if (stack || tick) return; tick = requestAnimationFrame(function(){ tick = null; show(clamp(Math.round(track.scrollLeft / step()))); }); }, { passive: true });
+    // Tabbing to a button on a covered card brings that card back to the top
+    track.addEventListener("focusin", function(e){
+      if (stack || !e.target.matches(":focus-visible")) return;
+      var i = slides.indexOf(e.target.closest(".feat-slide"));
+      if (i >= 0 && Math.abs(foldPos() - i) > 0.3) go(i, true);
+    });
     window.addEventListener("scroll", onPageScroll, { passive: true });
     window.addEventListener("resize", function(){ sec.style.setProperty("--step", stepY() + "px"); setMode(); });
-    // A map pin was tapped (the map sits below): on phones move the strip; on desktop the cards follow the page, so leave the page where it is
-    document.addEventListener("featgo", function(e){
-      if (stack) return;
-      var i = slides.findIndex(function(s){ return s.getAttribute("data-place") === e.detail.id; });
-      if (i < 0) return;
-      var r = track.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight;
-      go(i, !seen || Math.abs(i - cur) > 3);
-    });
     show(0);
     setMode();
-    // Phones: a gentle nudge the first time the posters are on screen, so people know they can swipe
-    if (!reduce && "IntersectionObserver" in window) {
-      var stop = function(){ track.classList.remove("nudge"); };
-      var seen = new IntersectionObserver(function(es){
-        if (!es[0].isIntersecting) return;
-        seen.disconnect();
-        if (!stack && cur === 0) { track.classList.add("nudge"); setTimeout(stop, 3600); }
-      }, { threshold: 0.6 });
-      seen.observe(track);
-      ["pointerdown", "wheel", "keydown"].forEach(function(t){ track.addEventListener(t, stop, { passive: true }); });
-    }
+    // Text can change height once the web fonts arrive
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (!stack) { measureFold(); foldPaint(); } });
   })();
   /* Page feel: a slow, gentle scroll settles on the start of the next section like turning a page.
      A fast flick is left alone, so you can still fly down the page. */
@@ -1962,7 +1982,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     window.pageStops = stops;
     // Inside the pinned poster stack or the pinned activities strip, their own scrolling takes over
     function inPinned(y){
-      var on = { featured: (document.getElementById("featured") || {classList: {contains: function(){ return false; }}}).classList.contains("stack"),
+      var on = { featured: (document.getElementById("featured") || {matches: function(){ return false; }}).matches(".stack,.fold"),
                  activities: document.documentElement.classList.contains("pin-mode") };
       return Object.keys(on).some(function(id){
         var el = document.getElementById(id);
@@ -2411,7 +2431,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     b.style.transitionDelay = (i * 45) + "ms";
     b.setAttribute("aria-label", p.n);
     b.setAttribute("aria-pressed", p.id === "jaffna");
-    b.addEventListener("click", function(){ show(p, b); document.dispatchEvent(new CustomEvent("featgo", { detail: { id: p.id } })); });
+    b.addEventListener("click", function(){ show(p, b); });
     map.appendChild(b); pins.push(b);
   });
   if ("IntersectionObserver" in window) {
@@ -2444,8 +2464,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Added \u2713" : "Add to my trip";
     });
   }
-  // Swiping the posters moves the map to the same place
-  document.addEventListener("featchange", function(e){ var p = placeById(e.detail.id); if (p && p !== current) show(p, pinFor(p)); });
+  // Going through the posters moves the map to the same place
+  // "See on map" scrolls past the other posters: keep the tapped place until the person scrolls again
+  var held = false;
+  ["touchstart", "wheel", "keydown", "mousedown"].forEach(function(t){ window.addEventListener(t, function(){ held = false; }, { passive: true, capture: true }); });
+  document.addEventListener("featchange", function(e){ if (held) return; var p = placeById(e.detail.id); if (p && p !== current) show(p, pinFor(p)); });
   function syncAdd(){
     syncFeat();
     var on = boxesFor(current).every(function(b){ return b.checked; });
@@ -2477,7 +2500,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     a.addEventListener("click", function(e){
       var p = placeById(a.getAttribute("data-place"));
       if (!p) return;
-      e.preventDefault(); show(p, pinFor(p)); goTo("#places");
+      e.preventDefault(); held = true; show(p, pinFor(p)); goTo("#places");
     });
   });
   // Start the map on the poster that is showing
