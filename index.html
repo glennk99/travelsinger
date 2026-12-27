@@ -205,8 +205,19 @@ section{scroll-margin-top:76px}
     .sda .band .row:nth-child(2){animation-name:band-b}
     .sda .photo{view-timeline-name:--photo}
     .sda .photo .scene-img,.sda .photo .real-photo{animation:photo-drift linear both;animation-timeline:--photo;animation-range:cover 0% cover 100%}
+    /* How it works rises over the cream as a rounded sheet, then opens out to full width */
+    .sda .how{view-timeline-name:--how;animation:sheet-up linear both;animation-timeline:--how;animation-range:cover 8vh cover 62vh}
+    .sda .how > .wrap{transform-origin:50% 0;animation:sheet-grow linear both;animation-timeline:--how;animation-range:cover 8vh cover 62vh}
+    .sda .how .glide{animation:none}
+    /* Gallery photos grow into place as they come up the screen, each column a beat behind the last */
+    .sda .gallery-grid li{animation:photo-in linear both;animation-timing-function:cubic-bezier(.33,1,.68,1);animation-timeline:view();animation-range:cover 0vh cover 34vh}
+    .sda .gallery-grid li:nth-child(3n+2){animation-range:cover 0vh cover 40vh}
+    .sda .gallery-grid li:nth-child(3n){animation-range:cover 0vh cover 46vh}
   }
 }
+@keyframes sheet-up{from{clip-path:inset(0 7vw 0 7vw round 44px 44px 0 0)}to{clip-path:inset(0 0 0 0 round 0 0 0 0)}}
+@keyframes sheet-grow{from{transform:scale(.86)}to{transform:none}}
+@keyframes photo-in{from{transform:translate3d(0,70px,0) scale(.8)}to{transform:none}}
 @keyframes glide-in{from{transform:translate3d(-12vw,0,0)}to{transform:none}}
 @keyframes band-a{from{transform:translate3d(-5%,0,0)}to{transform:translate3d(-30%,0,0)}}
 @keyframes band-b{from{transform:translate3d(-30%,0,0)}to{transform:translate3d(-5%,0,0)}}
@@ -401,6 +412,14 @@ section{scroll-margin-top:76px}
 .act-card.c1 svg,.act-card.c1 h3,.act-card.c3 svg,.act-card.c3 h3{color:var(--gold)}
 .act-card.c2,.act-card.c4{background:var(--gold);color:var(--maroon)}
 .act-card.c2 svg,.act-card.c2 h3,.act-card.c4 svg,.act-card.c4 h3{color:var(--maroon)}
+/* Icons draw themselves the first time a card comes into view, and again on hover */
+@media (prefers-reduced-motion:no-preference){
+  .act-card.undrawn svg path{stroke-dasharray:1 1.2;stroke-dashoffset:1.1}
+  .act-card.drawing svg path{stroke-dasharray:1 1.2;animation:icon-draw 1.3s .1s cubic-bezier(.5,0,.2,1) both}
+}
+@keyframes icon-draw{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}
+/* Say hello: letters lift towards the cursor (mouse only) */
+.hop i{display:inline-block;font-style:normal;transition:transform .5s var(--spring),color .3s ease}
 /* Pinned horizontal mode (desktop, motion allowed) */
 .pin-mode .acts-pin{position:sticky;top:0;height:100vh;padding:0;display:flex;flex-direction:column;justify-content:center}
 .pin-mode .acts-viewport{overflow:visible;scroll-snap-type:none}
@@ -2434,6 +2453,39 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   setupPin();
   window.addEventListener("resize", update);
   update();
+
+  // Activity icons draw themselves in, once per card, then again when a mouse passes over
+  if (!reduce && "IntersectionObserver" in window) {
+    var draw = function(c){ c.classList.remove("undrawn"); c.classList.add("drawing"); };
+    var drawIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { drawIO.unobserve(e.target); draw(e.target); } });
+    }, { threshold: 0.15 });
+    actCards.forEach(function(c){
+      c.querySelectorAll("svg path").forEach(function(p){ p.setAttribute("pathLength", "1"); });
+      c.classList.add("undrawn");
+      c.addEventListener("animationend", function(){ c.classList.remove("drawing"); });
+      c.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse" && !c.classList.contains("undrawn")) draw(c); });
+      drawIO.observe(c);
+    });
+  }
+
+  // "Say hello" letters lift towards the cursor
+  if (!reduce && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    var hop = document.getElementById("contact-h"), words = hop.textContent;
+    hop.innerHTML = '<span class="sr">' + words + '</span><span class="hop" aria-hidden="true">' +
+      words.split("").map(function(ch){ return ch === " " ? " " : "<i>" + ch + "</i>"; }).join("") + "</span>";
+    var letters = [].slice.call(hop.querySelectorAll("i"));
+    hop.addEventListener("pointermove", function(e){
+      var box = hop.getBoundingClientRect();
+      var mids = letters.map(function(l){ return box.left + l.offsetLeft - hop.offsetLeft + l.offsetWidth / 2; });
+      letters.forEach(function(l, i){
+        var near = Math.max(0, 1 - Math.abs(e.clientX - mids[i]) / 130);
+        l.style.transform = "translateY(" + (-18 * near * near).toFixed(1) + "px) rotate(" + ((mids[i] - e.clientX) * near * 0.06).toFixed(1) + "deg)";
+        l.style.color = near > 0.72 ? "var(--paper)" : "";
+      });
+    });
+    hop.addEventListener("pointerleave", function(){ letters.forEach(function(l){ l.style.transform = l.style.color = ""; }); });
+  }
 
   // Mobile menu
   var btn = document.getElementById("menu-btn");
