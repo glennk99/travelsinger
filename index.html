@@ -373,8 +373,8 @@ section{scroll-margin-top:76px}
 .pin::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--gold);border:3.5px solid var(--maroon);transition:transform .25s var(--ease), background-color .25s ease}
 .pin:hover::before,.pin[aria-pressed="true"]::before{transform:scale(1.45);background:var(--white);border-color:var(--maroon)}
 .pin:hover,.pin[aria-pressed="true"]{z-index:2}
-.pc-pic{aspect-ratio:16/10;background:#F3E2BC;overflow:hidden}
-.pc-pic img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.pc-pic{aspect-ratio:16/10;background:#F3E2BC center/cover no-repeat;overflow:hidden}
+.pc-pic img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s ease}
 .pc-pic img.on{opacity:1}
 .pc-body{padding:1.7rem 2rem 2rem}
 .place-card{overflow:hidden;background:var(--white);border-radius:var(--r-lg);box-shadow:0 18px 44px rgba(141,21,58,.14)}
@@ -2719,25 +2719,42 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
   var card = document.getElementById("place-card");
   var add = document.getElementById("pc-add");
-  // The photo for the chosen place. It loads only once the map is close, so scrolling past costs nothing
-  var pcImg = document.getElementById("pc-img"), mapNear = !("IntersectionObserver" in window), picWant = "";
+  // The photo for the chosen place. All of them load as the map gets close, so a tap shows its photo straight away;
+  // on a slow connection a tiny built-in blur of the same photo shows first
+  var pcImg = document.getElementById("pc-img"), pcPic = pcImg.parentNode, mapNear = !("IntersectionObserver" in window), picWant = "", pics = {};
   var FOCUS = { adams:"70% 52%", anuradhapura:"50% 38%", arugam:"45% 78%", bentota:"50% 50%", colombo:"50% 48%", ella:"40% 60%", galle:"72% 28%", jaffna:"50% 32%", kandy:"42% 58%", mirissa:"35% 60%", nuwara:"40% 62%", pasikudah:"30% 60%", polonnaruwa:"50% 42%", sigiriya:"50% 38%", tangalle:"25% 72%", trinco:"50% 72%", udawalawe:"38% 68%", wilpattu:"70% 45%", yala:"45% 62%", airport:"50% 55%" };
+  var BLUR = {"adams":"UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoMAA8AAgA0JZgCdAYqXvorAmoAAP7y6fFAEEfjT6R4E03capt++b9jTbvHdX8TtbVq1pF4Pw3cd6Qf/muTrY1Dr+T2brlsfmXKo0AA","airport":"UklGRnwAAABXRUJQVlA4IHAAAAAQAgCdASoMAA8AAgA0JQBOgMX/tqy1LOggAP724v+tc3/NTKtHv/zA2B2C+UClT1RXr/Fo55VuFH9n3WrzznBaR9d2eYVBrPPdPmLe989tBcUizQ4hupuvzgd52T1DQbt3L4EMefMw0T+v5IHvgAAA","anuradhapura":"UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoMAA8AAgA0JZwCdADHYC+nYPgA/vcqsr/QWaK55KAYnjR4q1H81YafjK8PXSqfTrgEHymdZr4q3S3cz92ustRNq89ANc6Ad/KKPswA","arugam":"UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoMAA8AAgA0JZgCdAEf/5amCBrIYAD+6K+k5GmZyyD8gDzktCtcV+3umkNcYM9kP07FcGyN4pnuMpPY80b8Gas6/4l5SWB+zyMBEZvC291v92emju/Ra521XwMoThg3tlgAAA==","bentota":"UklGRnoAAABXRUJQVlA4IG4AAABQAgCdASoMAA8AAgA0JQBOgMYi7Wz0c71aZQAA/vSpUPK87pj+NA6LjYNI6ejrVoUZRYA22pNgOckYybnY56kMyDU3q/WtaMsNSRQ/yAMuRG8xb/9myfxqClnb25Kstlaiisg/p9JhfolttAAAAA==","colombo":"UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AAgA0JQBOgCHfTrA2AAD+9+uU0tfLICV+J/tHK3Ysk4UEiKcMVCfAxWhdNfP+hFtQ9kq2HVh5VjlUAA==","ella":"UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoMAA8AAgA0JZgCdAEPAci9LBLQAP7uKv9v2wgL6xhfXyiObXMKBE2qwxckG40y6mXGLfgQCu7I5aaRGOIGJPVYUwNE4FjA6ety2KkG2gbn/8BkZoUnv+Rp2kbsakceAAA=","galle":"UklGRngAAABXRUJQVlA4IGwAAADwAQCdASoMAA8AAgA0JQBOgCKSJVHQBAAA/lvtMthSjVvrgAgxsI5XyNJw0AYstS5wKdra9u7Bayo6PRxRYegIKNWF5Gb7sBy0v6yXltl6CbJhZc9TPvjDGhzGhlR2xjVcq3j2V954F3boAAA=","jaffna":"UklGRn4AAABXRUJQVlA4IHIAAAAQAgCdASoMAA8AAgA0JbACdDiAAQz6gIAQAP73QWoQ9IlWbIaRK9L4BEyBvuwAmCNYNUJMimelClYUAZYLFtiBK//qAf4JJjM1qdi822nByH82G9a/ZtMtrA3bl6fN7Rotvfz6kS97HVtIEPfShS3AAAA=","kandy":"UklGRoQAAABXRUJQVlA4IHgAAAAwAgCdASoMAA8AAgA0JQBOgMXr7ceUjSu/AAD+4Avm9W+eHkawnf+UoXn3twiw/gnv7g1a9wHDA2a/4OSBw78W7x/arXRYZsHh0bBnm52nyxLV1sxlbiK287xjhPfF88JB19tIRoJcTvsGAO3g7qCbu2WFxEXKPAA=","mirissa":"UklGRogAAABXRUJQVlA4IHwAAABwAgCdASoMAA8AAgA0JYwCdAYrJzWXljnB5PSgAP7rvQTyknFngdhmP/UGNmKtMR3eyPkjqlYhr7SYY/FUoV9WwZFgchC38Mpz0JyPNh8hMgvORdMxWkd9g+tAjLkewF5HS8iZ2FLZEE+kkspBDFkH7Nd5lVx9iOj0iAAA","nuwara":"UklGRqAAAABXRUJQVlA4IJQAAABwAgCdASoMAA8AAgA0JagCdAYv1zkUhSjrTngAAP75BisRy+qBAm3gfT332Jx7Tj/0s09i++kBVzB5d3qiJEPbvR67/y4QqA4l7T1mCQ2TEAWgQXvs581P6Frj3JCzjORTFd4757OAIj2lw9paGFsAv43d2RYWf6ZSqQoqEvcl4Co2xAzVLUMoDv+YNfJYnPKJesAA","pasikudah":"UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoMAA8AAgA0JYwCdAEQ0QKUfFmqgAD+888ZFlko59WDso2MJunPFRs4xgarVO9TeKI4ieZ3oQEpcX71ln5d/GKuC7GY4jSrWL4H50W9GPECjx4RbY+pigise1cZRoAA","polonnaruwa":"UklGRoQAAABXRUJQVlA4IHgAAAAwAgCdASoMAA8AAgA0JbACdAEU+ceyQCDqYAD+1r4b7XDqJF4AkcRE6AIWqi1K/E8DRGjBqDzm4dz/b0GhwdhnpxOfZ0Jrub2fdk0LZfzB0d72KBzawe0gkoVN0TBIzf8EfJj72dMQWP1vM98iSfmkk8O1XkvoAAA=","sigiriya":"UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoMAA8AAgA0JbACdAEO9azspYsYAP6PrOdn4tQkji0aV++k6weXbO3YOWdvUvvSDYRdi/GCikoNxvkX5XTUcFbxyTbf89rKn4DZJmAXYQxFzH5CjX+vbu30pVRsAA==","tangalle":"UklGRo4AAABXRUJQVlA4IIIAAAAQAgCdASoMAA8AAgA0JbACdAEXag+iD+8gAM49Rydw0zzUzTyw442zQhroO/E5y1Ux/uFcBbl19SHDI8umz/JUN/k7yJifc79icbX7LSXDm5jW4xrRZSXy0U0VZo/il1WZtu3fUl59z1RPin6F2MKvXk5J+HWpE1vNU72XMyz4AAAA","trinco":"UklGRpQAAABXRUJQVlA4IIgAAACwAgCdASoMAA8AAgA0JbACdGurD0Dwj9+RfSEpH1AA/vcuOGjEhxJ7U8eaF698D6/gAJ19Z7tbZAz03VUGl/4AMqKmtTGqKzGHe7UY1TINSKMlTN8Br/2MGu+r+WZN/dSyMoh7/qS/3HU5w6xD19c9G29t0C1ATlIO/g3/OWZ7vrWb24odgAAA","udawalawe":"UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoMAA8AAgA0JYwCdAEQ/eOUICOIAP7yPn+BdqgTiBojOcQMrbJ6rEVqtGPPtBLM1/HM52MvbKq8gD/L5uFYwolssb2Kj9li3zygrY2eWi2DU8YASWmUAAAA","wilpattu":"UklGRpQAAABXRUJQVlA4IIgAAABQAgCdASoMAA8AAgA0JbACdAYuHkj1ZHKlyAAA/v2gCX5ofwlTUEzljsk+ZNFU6anje1zO8gq0uJtBmeieB0vKyc0gunOAV2rGhHBC6JzO4ame8odXoyvu2ulQTE3BP35WXIu1COTIdXq4cRUtu7QRp0eHQPYimVuC0r1E/Hn8/wdj0M21AAAA","yala":"UklGRogAAABXRUJQVlA4IHwAAACwAgCdASoMAA8AAgA0JZACdIExjWYpR7avlHy9UAAA+X57v5x6u9ja9NGhL+DKHKi/eYHVzwFdDYciKTDnaOMXrb3hX9049d/rfU9fmn4w87VSuq7phszwxfPMoH8ZGZ2qSvBF7YVNrI7YNLMqsJATF2ISG6O2Z4ZHEwAA"};
+  function picLoad(id, soon){
+    if (pics[id]) return pics[id];
+    var im = pics[id] = new Image();
+    if ("fetchPriority" in im) im.fetchPriority = soon ? "high" : "low";
+    im.decoding = "async";
+    im.src = "images/map/" + (window.innerWidth < 760 ? "s/" : "") + id + ".webp";
+    return im;
+  }
   function picFor(p){
     if (!p || !mapNear || picWant === p.id) return;
     picWant = p.id;
-    var src = "images/map/" + p.id + ".webp", next = new Image();
-    pcImg.classList.remove("on");
+    var im = picLoad(p.id, true), at = FOCUS[p.id] || "50% 50%";
+    pcPic.style.backgroundImage = "url(data:image/webp;base64," + BLUR[p.id] + ")";
+    pcPic.style.backgroundPosition = at;
     function put(){
       if (picWant !== p.id) return; /* another place was tapped meanwhile */
       var alt = document.querySelector("#see-" + p.id + " img[alt]:not([alt=''])");
-      pcImg.src = src; pcImg.style.objectPosition = FOCUS[p.id] || "";
+      pcImg.src = im.src; pcImg.style.objectPosition = at;
       pcImg.alt = alt ? alt.alt : "Guests with Damith at the Welcome to Sri Lanka sign";
       pcImg.classList.add("on");
     }
-    next.src = src;
-    if (next.decode) next.decode().then(put, put); else next.onload = put;
+    if (im.complete && im.naturalWidth) { pcImg.style.transition = "none"; put(); return; } /* already here: no fade, no wait */
+    pcImg.style.transition = "none"; pcImg.classList.remove("on"); void pcImg.offsetWidth; pcImg.style.transition = "";
+    im.addEventListener("load", put, { once: true });
+    im.addEventListener("error", function(){ delete pics[p.id]; if (picWant === p.id) picWant = ""; }, { once: true });
   }
-  if (!mapNear) new IntersectionObserver(function(es, o){ if (es[es.length - 1].isIntersecting) { mapNear = true; o.disconnect(); picFor(current); } }, { rootMargin: "60% 0px" }).observe(card);
+  if (!mapNear) new IntersectionObserver(function(es, o){
+    if (!es[es.length - 1].isIntersecting) return;
+    mapNear = true; o.disconnect(); picFor(current);
+    if (!(navigator.connection && navigator.connection.saveData)) places.forEach(function(p){ picLoad(p.id); });
+  }, { rootMargin: "200% 0px" }).observe(card);
   function show(p, b){
     picFor(p);
     pins.forEach(function(o){ o.setAttribute("aria-pressed", o === b); });
