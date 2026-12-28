@@ -744,6 +744,22 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .acts-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .acts-dot:focus-visible,.acts-arrow:focus-visible{outline:3px solid #2A6FDB;outline-offset:2px}
 .pin-mode .acts-nav,.pin-mode .acts-swipe,.pin-mode .acts-fade{display:none}
+/* Phones and tablets: the tickets sit in a fanned deck, flick the top one away to see the next */
+.acts-deck .acts-swipe,.acts-deck .acts-fade,.acts-deck .acts-dots{display:none}
+.acts-deck .acts-head{margin-bottom:1.6rem}
+.acts-deck .acts-viewport{overflow:visible;scroll-snap-type:none;padding:1rem 0 2rem;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.acts-deck .acts-viewport:active{cursor:grabbing}
+.acts-deck .acts-track{display:grid;width:min(320px,74vw);margin:0 auto;padding:0;gap:0;left:-14px;position:relative;will-change:auto}
+.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:390px;box-shadow:none;transform-origin:50% 100%;
+  --hole:calc(100% - var(--stub));
+  -webkit-mask:radial-gradient(circle 15px at 0 var(--hole),transparent 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--hole),transparent 96%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 15px at 0 var(--hole),transparent 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--hole),transparent 96%,#000) right/51% 100% no-repeat}
+.acts-deck .act-card > *{opacity:var(--words,1)}
+.acts-deck .act-card::before{display:none} /* real punched holes here, so the ticket behind shows through */
+.acts-deck .acts-nav,.acts-deck .acts-nav.many{justify-content:center}
+.acts-deck .acts-arrows{gap:1rem}
+.acts-deck .acts-count{position:static;width:auto;min-width:4.2em;height:auto;clip:auto;overflow:visible;order:1;text-align:center;font-weight:600;color:var(--maroon);font-variant-numeric:tabular-nums}
+.acts-deck .acts-arrow.next{order:2}
 /* Cookie choice: both answers look the same, so neither is pushed */
 .consent{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;max-width:330px;margin-right:5.5rem;padding:1rem 1.1rem;border-radius:14px;background:var(--maroon-dk);color:var(--paper);box-shadow:0 12px 30px rgba(43,10,21,.3);font-size:.95rem;line-height:1.4}
 .consent[hidden]{display:none}
@@ -3012,7 +3028,88 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var count = nav.querySelector('.acts-count');
   var prev = nav.querySelector('.prev'), next = nav.querySelector('.next');
 
+  // Deck: pos is which ticket is on top; a fraction means it is part way off to the left
+  var root = document.documentElement, deck = false, pos = 0, target = 0, anim = 0, touched = false;
+  var label = vp.getAttribute('aria-label');
+  var FAN = [[0, 0, -2, 1], [24, 2, 4, .97], [44, 6, 9, .94], [44, 6, 9, .9]]; // x, y, tilt, size at each depth
+  function throwDist() { return (window.innerWidth + track.offsetWidth) / 2 + 60; }
+  function paint() {
+    var far = throwDist();
+    cards.forEach(function (c, i) {
+      var d = i - pos, st = c.style, v;
+      if (d <= -1 || d >= 3) { st.visibility = 'hidden'; }
+      else {
+        if (d < 0) v = [d * far, -d * 20, -2 + d * 16, 1];
+        else { var k = Math.floor(d), f = d - k, a = FAN[k], b = FAN[k + 1]; v = a.map(function (x, j) { return x + (b[j] - x) * f; }); }
+        st.visibility = '';
+        st.translate = v[0].toFixed(1) + 'px ' + v[1].toFixed(1) + 'px';
+        st.rotate = v[2].toFixed(2) + 'deg';
+        st.scale = v[3].toFixed(4);
+        st.setProperty('--words', Math.max(0, Math.min(1, (1 - d) * 7)).toFixed(2)); // tickets behind stay blank until they start to come up
+      }
+      st.zIndex = n - i;
+    });
+  }
+  function glide(to, ms, done) {
+    cancelAnimationFrame(anim);
+    var from = pos, t0 = performance.now();
+    if (reduce || !ms) { pos = to; paint(); if (done) done(); return; }
+    (function step(now) {
+      var t = Math.min(1, Math.max(0, (now - t0) / ms));
+      pos = from + (to - from) * (1 - Math.pow(1 - t, 3));
+      paint();
+      if (t < 1) anim = requestAnimationFrame(step); else if (done) done();
+    })(t0);
+  }
+  function deal(i) { target = Math.max(0, Math.min(n - 1, i)); touched = true; glide(target, 420); update(); }
+  function setDeck() {
+    var want = window.innerWidth < 900 && !root.classList.contains('pin-mode');
+    if (want !== deck) {
+      deck = want;
+      root.classList.toggle('acts-deck', deck);
+      vp.scrollLeft = 0;
+      vp.setAttribute('aria-label', deck ? 'Activities, swipe or use the arrow keys for more' : label);
+      if (!deck) { cancelAnimationFrame(anim); cards.forEach(function (c) { c.removeAttribute('aria-hidden'); ['visibility', 'translate', 'rotate', 'scale', 'zIndex'].forEach(function (k) { c.style[k] = ''; }); }); }
+    }
+    if (deck) paint();
+  }
+  var drag = null;
+  vp.addEventListener('pointerdown', function (e) {
+    if (!deck || drag || e.button) return;
+    cancelAnimationFrame(anim);
+    drag = { id: e.pointerId, x: e.clientX, from: pos, home: target, lx: e.clientX, lt: e.timeStamp, v: 0, moved: false, card: e.target.closest('.act-card') };
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x;
+    if (!drag.moved) { if (Math.abs(dx) < 6) return; drag.moved = touched = true; }
+    var dt = e.timeStamp - drag.lt;
+    if (dt > 0) { drag.v = .6 * (e.clientX - drag.lx) / dt + .4 * drag.v; drag.lx = e.clientX; drag.lt = e.timeStamp; }
+    var p = drag.from - dx / throwDist();
+    p = Math.max(drag.home - 1, Math.min(drag.home + 1, p));
+    if (p < 0) p *= .25;                          // first and last ticket pull back
+    if (p > n - 1) p = n - 1 + (p - n + 1) * .25;
+    pos = p; paint();
+  }, { passive: true });
+  function drop(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var g = drag, dx = e.clientX - g.x; drag = null;
+    if (e.type === 'pointercancel') { glide(target, 300); return; }
+    if (!g.moved) { if (g.card && cards.indexOf(g.card) > target) deal(target + 1); else glide(target, 300); return; }
+    var v = e.timeStamp - g.lt > 90 ? 0 : g.v, dir = 0;
+    if (v < -.35 || (dx < -60 && v < .2)) dir = 1;
+    else if (v > .35 || (dx > 60 && v > -.2)) dir = -1;
+    deal(g.home + dir);
+  }
+  window.addEventListener('pointerup', drop);
+  window.addEventListener('pointercancel', drop);
+  vp.addEventListener('keydown', function (e) {
+    if (!deck || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault(); deal(target + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+
   function current() {
+    if (deck) return target;
     var left = vp.getBoundingClientRect().left, pad = parseFloat(getComputedStyle(track).paddingLeft), best = 0, bestD = Infinity;
     cards.forEach(function (c, i) {
       var d = Math.abs(c.getBoundingClientRect().left - left - pad);
@@ -3026,11 +3123,13 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     dotEls.forEach(function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); });
     count.textContent = (c + 1) + ' / ' + n;
     prev.disabled = c === 0;
-    var atEnd = vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 4;
+    var atEnd = deck ? c === n - 1 : vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 4;
+    if (deck) cards.forEach(function (el, i) { el.setAttribute('aria-hidden', i === c ? 'false' : 'true'); });
     next.disabled = atEnd;
     fade.classList.toggle('is-end', atEnd);
   }
   function go(i) {
+    if (deck) { deal(i); return; }
     i = Math.max(0, Math.min(n - 1, i));
     var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
     vp.scrollTo({ left: cards[i].offsetLeft - pad, behavior: reduce ? 'auto' : 'smooth' });
@@ -3045,10 +3144,26 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   });
   var raf = 0;
   vp.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }, { passive: true });
-  window.addEventListener('resize', update);
+  window.addEventListener('resize', function () { setDeck(); update(); });
+  setDeck();
+
+  // Until the first swipe, the top ticket slides aside and back whenever the deck comes into view (three times at most)
+  if (!reduce && deck && 'IntersectionObserver' in window) {
+    var peeks = 0, seen = false;
+    var peek = function () {
+      if (!seen || touched || !deck || drag || peeks >= 3) return;
+      peeks++;
+      glide(.17, 480, function () { setTimeout(function () { if (!touched && !drag) glide(0, 600); }, 120); });
+      clearTimeout(vp._pk); vp._pk = setTimeout(peek, 4200);
+    };
+    new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting; clearTimeout(vp._pk);
+      if (seen) vp._pk = setTimeout(peek, 600);
+    }, { threshold: 0.6 }).observe(vp);
+  }
 
   // One-time nudge the first time the cards come into view on a phone
-  if (!reduce && 'IntersectionObserver' in window) {
+  if (!reduce && !deck && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
