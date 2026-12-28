@@ -1020,6 +1020,36 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 #trip-form .pick > span::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--maroon);opacity:0;transition:opacity .45s ease}
 #trip-form .pick > span.pressed::before{opacity:.2;transition:opacity .14s ease-out}
 #trip-form .pick > span::after{z-index:2}
+/* Small icons keep their look but get a finger-sized tap area */
+.nav-mob .soc-sm,.nav-mob .menu-btn{position:relative}
+.nav-mob .soc-sm::after{content:"";position:absolute;inset:-9px -4px}
+.nav-mob .menu-btn::after{content:"";position:absolute;inset:-6px -8px -6px -3px}
+.trip-toast a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+@media (max-width:760px){.rev-ta-card .rev-who .ta-more.ta-more{min-height:44px}}
+/* Steps you have filled in turn gold with a tick */
+.step-tabs.step-tabs button{position:relative}
+.step-tabs.step-tabs button.has:not([aria-current]){background:var(--gold)}
+.step-tabs.step-tabs button.has::after{content:"";position:absolute;top:-9px;right:-7px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid var(--white);background:var(--maroon) center/12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5.5 5.5L20 7' fill='none' stroke='%23FFBE29' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){.step-tabs.step-tabs button.has::after{animation:chip-in .45s var(--spring) both}}
+@media (max-width:380px){.contact-grid{grid-template-columns:minmax(0,1fr)}.step-tabs.step-tabs button{font-size:.86rem}}
+/* Send is WhatsApp green, so it never looks like just another Next */
+#trip-form #send-wa.btn,#trip-form .trip-done .btn{background:#25D366;border-color:#25D366;color:var(--ink);box-shadow:0 3px 0 #15803D}
+#trip-form #send-wa.btn:hover,#trip-form .trip-done .btn:hover{background:#1EBE5B;border-color:#1EBE5B}
+#trip-form #send-wa.btn.pressed{background-color:#1BAF53}
+.wa-float.wa-float.off{opacity:0;visibility:hidden;pointer-events:none}
+/* The ending */
+.trip-done[hidden],.finished .step-tabs,.finished .form-title{display:none !important}
+.trip-done{text-align:center;color:var(--ink)}
+.trip-done img{display:block;width:112px;height:112px;margin:.3rem auto 1.1rem;border-radius:50%;border:4px solid var(--gold);object-fit:cover}
+.trip-done h3{margin:0 0 .7rem;font-size:2.1rem;line-height:1.05;color:var(--maroon);overflow-wrap:anywhere}
+.trip-done h3:focus{outline:none;box-shadow:none}
+.trip-done p{max-width:30ch;margin:0 auto 1.4rem;font-size:1.1rem;line-height:1.5}
+.trip-done .btn{width:100%;box-sizing:border-box;min-height:56px;font-size:1.25rem;border-radius:var(--r-md)}
+.trip-done .trip-back{min-height:44px;margin-top:.7rem;padding:0 1rem;border:0;background:none;color:var(--maroon);font:700 1rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+  .trip-done:not([hidden]) img{animation:chip-in .6s var(--spring) both}
+  .trip-done:not([hidden]) > :not(img){animation:pick-in .5s .12s var(--quint) both}
+}
 </style>
 </head>
 <body>
@@ -1963,6 +1993,14 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </fieldset>
 
+        <div class="trip-done" id="trip-done" hidden>
+          <img src="images/damith-face.jpg" alt="Damith" width="300" height="300" loading="lazy" decoding="async">
+          <h3 tabindex="-1"></h3>
+          <p></p>
+          <a class="btn" id="done-wa" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Open WhatsApp again <span class="sr">(opens in a new tab)</span></a>
+          <button type="button" class="trip-back">Change my trip</button>
+        </div>
+
         <div class="step-nav" hidden>
           <button type="button" class="step-back">Back</button>
           <button type="button" class="btn btn-maroon step-next">Next</button>
@@ -2571,8 +2609,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   /* It stays on screen everywhere, but moves up when it would sit on top of the form's own buttons */
   (function(){
     var mine = [].slice.call(document.querySelectorAll(".step-next,.step-back,.own-add,#send-wa,#send-mail")), was = 0, wait = false;
+    // On the last step the form has its own WhatsApp button, with the whole trip in it
+    var ends = [].slice.call(document.querySelectorAll("#trip-form .step:last-of-type,#trip-done"));
     function place(){
       wait = false;
+      floatBtn.classList.toggle("off", root.classList.contains("trip-ready") && ends.some(function(e){ var b = e.getBoundingClientRect(); return b.height && b.top < window.innerHeight - 90 && b.bottom > 90; }));
       var gap = 8, h = floatBtn.offsetHeight, x = floatBtn.offsetLeft, lift = 0,
         moved = parseFloat((getComputedStyle(floatBtn).translate || "").split(" ")[1]) || 0, r = floatBtn.getBoundingClientRect(), foot = (r.top + r.bottom + h) / 2 - moved;
       mine.map(function(e){ return e.getBoundingClientRect(); }).filter(function(b){ return b.width && b.right > x - 4; })
@@ -3067,12 +3108,33 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       b.textContent = v.length ? "Change" : "Add";
       b.setAttribute("aria-label", b.textContent + " " + li.querySelector("b").textContent.toLowerCase());
     });
+    [form.arrive.value || form.days.value, w.places.length, w.acts.length].forEach(function(v, k){
+      var t = tabs4[k], sr = t.querySelector(".sr");
+      t.classList.toggle("has", !!v);
+      if (v && !sr) t.insertAdjacentHTML("beforeend", '<span class="sr"> (filled in)</span>'); else if (!v && sr) sr.remove();
+    });
     tripBox.hidden = false; stepLabels();
   }
   /* One question at a time. Without JavaScript the whole form simply shows */
   var steps = [].slice.call(form.querySelectorAll(".step")), tabs4 = [].slice.call(form.querySelectorAll(".step-tabs button"));
   var stepNav = form.querySelector(".step-nav"), back = form.querySelector(".step-back"), nextStep = form.querySelector(".step-next"), stepAt = 0;
   var fixing = false;   // came from a Change button: one tap on Done goes straight back to the last step
+  /* The ending: a thank you from Damith. The person still has to press send in WhatsApp or their email, so it says so */
+  var done = document.getElementById("trip-done"), doneWa = document.getElementById("done-wa");
+  function finish(how){
+    var tall = form.offsetHeight, first = nameEl.value.trim().split(/\s+/)[0], wa = how === "WhatsApp";
+    done.querySelector("h3").textContent = "Thank you, " + first + "!";
+    done.querySelector("p").textContent = "Just press send in " + how + ". I'll reply with your route and one clear price.";
+    doneWa.hidden = !wa; doneWa.style.display = wa ? "" : "none"; doneWa.href = send.href;
+    steps.forEach(function(st){ st.hidden = true; });
+    stepNav.classList.add("one"); back.hidden = nextStep.hidden = true;
+    done.hidden = false; form.classList.add("finished");
+    var top = form.getBoundingClientRect().top;
+    if (top < 70 || top > window.innerHeight * .5) window.scrollTo({ top: window.pageYOffset + top - 80, behavior: "instant" });
+    done.querySelector("h3").focus({ preventScroll: true });
+    grow(tall);
+  }
+  done.querySelector(".trip-back").addEventListener("click", function(){ toStep(steps.length - 1); });
   function stepLabels(){ nextStep.textContent = fixing ? "Done" : "Next"; }
   function stepOk(){ // the date and days are checked before moving on
     if (stepAt !== 0) return true;
@@ -3108,6 +3170,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     addOwn(ownPlace); addOwn(ownExtra);
     var was = stepAt, tall = form.offsetHeight;
     fixing = !!fix;
+    done.hidden = true; form.classList.remove("finished");
     stepAt = Math.max(0, Math.min(steps.length - 1, i));
     steps.forEach(function(st, k){
       st.hidden = k !== stepAt; st.classList.remove("in-next", "in-back");
@@ -3202,6 +3265,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   });
   toStep(0, true);
   updateSend();
+  root.classList.add("trip-ready");
   var sentTimer = null, sendHTML = send.innerHTML;
   send.addEventListener("click", function(e){
     updateSend();
@@ -3210,7 +3274,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       send.classList.add("sent");
       send.innerHTML = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Opening WhatsApp</span>';
       clearTimeout(sentTimer);
-      sentTimer = setTimeout(function(){ send.classList.remove("sent"); send.innerHTML = sendHTML; }, 3000);
+      sentTimer = setTimeout(function(){ send.classList.remove("sent"); send.innerHTML = sendHTML; if (stepAt === steps.length - 1) finish("WhatsApp"); }, 900);
     }, 0);
   });
 
@@ -3222,7 +3286,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua);
   var SUBJECT = "Trip enquiry from travelsinger.com";
-  var mailBody = "";
+  var mailBody = "", fromForm = false;
   function enc(v){ return encodeURIComponent(v); }
   function gmailWeb(){ return "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(EMAIL) + "&su=" + enc(SUBJECT) + "&body=" + enc(mailBody); }
   function mailtoUrl(){ return "mailto:" + EMAIL + "?subject=" + enc(SUBJECT) + "&body=" + enc(mailBody); }
@@ -3233,7 +3297,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     return gmailWeb();
   }
   function openSheet(body){
-    mailBody = body;
+    mailBody = body; fromForm = false;
     optGmail.href = gmailHref();
     if (!isIOS && !isAndroid) { optGmail.target = "_blank"; optGmail.rel = "noopener"; } else { optGmail.removeAttribute("target"); }
     optMail.href = mailtoUrl();
@@ -3269,7 +3333,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   document.querySelectorAll(".email-link").forEach(function(a){
     a.addEventListener("click", function(e){ if (!EMAIL) return; e.preventDefault(); openSheet(helloBody); });
   });
-  sendMail.addEventListener("click", function(e){ if (!EMAIL) return; e.preventDefault(); updateSend(); if (validate()) openSheet(message()); });
+  sendMail.addEventListener("click", function(e){ if (!EMAIL) return; e.preventDefault(); updateSend(); if (validate()) { openSheet(message()); fromForm = true; } });
+  [optGmail, optMail].forEach(function(o){ o.addEventListener("click", function(){ if (!fromForm) return; setTimeout(function(){ closeSheet(); finish("your email"); }, 600); }); });
   form.addEventListener("submit", function(e){ e.preventDefault(); updateSend(); if (stepAt < steps.length - 1) nextStep.click(); else send.click(); });
 })();
 </script>
@@ -3603,6 +3668,7 @@ glide(.17, 0, [90, 19]); setTimeout(function () { if (!touched && !drag) glide(0
   document.addEventListener("click", function(e){
     var a = e.target.closest("a, button"); if (!a) return;
     var href = a.getAttribute("href") || "", method = null;
+    if (a.id === "done-wa") return; /* already counted when they pressed Send */
     if (a.id === "send-wa") return formSent("trip_form_whatsapp", a);
     if (a.id === "send-mail") return formSent("trip_form_email", a);
     if (a.closest("#mail-sheet")) { /* the enquiry was counted when this chooser opened */
