@@ -407,7 +407,8 @@ section{scroll-margin-top:76px}
 .acts-track{list-style:none;margin:0;padding:0 max(1.25rem, calc((100vw - 1200px) / 2));display:flex;gap:1.4rem;width:max-content;will-change:transform}
 .act-card{--stub:172px;position:relative;scroll-snap-align:start;flex:none;width:300px;min-height:380px;border-radius:var(--r-md);padding:1.8rem 1.6rem 1.4rem;display:flex;flex-direction:column;box-shadow:0 14px 22px rgba(141,21,58,.2)}
 .pin-mode .act-card{will-change:transform}
-.act-card img{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--stub));object-fit:cover;border-radius:var(--r-md) var(--r-md) 0 0;-webkit-user-drag:none}
+.act-photo{position:absolute;left:0;top:0;right:0;height:calc(100% - var(--stub));overflow:hidden;border-radius:var(--r-md) var(--r-md) 0 0}
+.act-photo img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
 .act-card h3{font-size:1.8rem;line-height:1.05;margin:auto 0 0}
 .act-card p{margin:.6rem 0 0;font-size:.98rem;line-height:1.45;min-height:4.35em}
 .act-card.c1,.act-card.c3{background:var(--maroon);color:var(--paper)}
@@ -739,7 +740,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .acts-deck .acts-viewport{overflow:visible;scroll-snap-type:none;padding:1rem 0 2rem;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .acts-deck .acts-viewport:active{cursor:grabbing}
 .acts-deck .acts-track{display:grid;width:min(320px,74vw);margin:0 auto;padding:0;gap:0;left:-14px;position:relative;will-change:auto}
-.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:400px;box-shadow:none;transform-origin:50% 100%}
+.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:400px;overflow:hidden;box-shadow:0 10px 26px rgba(60,4,22,.24);transform-origin:50% 100%}
 .acts-deck .act-card > h3{opacity:var(--w1,1)}
 .acts-deck .act-card > p{opacity:var(--w2,1)}
 /* The section holds still while page scrolling deals the tickets */
@@ -747,6 +748,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .acts-roll .acts-pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center}
 .acts-roll .acts-nav{margin-left:0;margin-right:0;max-width:none}
 .acts-deck .act-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#2b0210;border-radius:inherit;opacity:var(--shade,0)} /* cards further back sit in shade */
+/* A band of light crosses the card as it tilts away, and its photo drifts inside the frame */
+.acts-deck .act-card::after{content:"";position:absolute;z-index:2;top:-20%;bottom:-20%;left:-30%;width:60%;pointer-events:none;opacity:var(--glow,0);transform:translateX(var(--glowx,0)) rotate(14deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,246,224,.55),rgba(255,255,255,0))}
+.acts-deck .act-photo img{transform:translateX(var(--drift,0)) scale(var(--zoom,1))}
 .acts-deck .acts-nav,.acts-deck .acts-nav.many{justify-content:center}
 .acts-deck .acts-arrows{gap:1rem}
 .acts-deck .acts-count{position:static;width:auto;min-width:4.2em;height:auto;clip:auto;overflow:visible;order:1;text-align:center;font-weight:600;color:var(--maroon);font-variant-numeric:tabular-nums}
@@ -1674,21 +1678,21 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       <div class="acts-viewport" tabindex="0" role="region" aria-label="Activities, scroll sideways for more">
         <!-- Activity photos, Unsplash License: whales Jeremy Mowery, ayurveda Charanjeet Dhiman, safari Tom Paisley, train Olga Bykova, cooking and food Zoshua Colah, surf Kevin Olson, tea Asantha Abeysooriya, gathering Shyaman Prasad, rafting Chandan Chaurasia, village Ishan Kahapola Arachchi, galle Rahul Singh Bhadoriya, dance Thilina Alagiyawanna, sanctuary Manun Thakur, turtles Josué Soto -->
         <ul class="acts-track" id="acts-track">
-          <li class="act-card c1"><img src="images/acts/whales.webp" alt="A whale tail above the blue sea" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Whale watching</h3><p>Early boats from Mirissa, November to April.</p></li>
-          <li class="act-card c2"><img src="images/acts/ayurveda.webp" alt="Warm oil poured over the forehead in an Ayurveda treatment" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Ayurveda massage</h3><p>Traditional treatments to unwind after a long day.</p></li>
-          <li class="act-card c3"><img src="images/acts/safari.webp" alt="A safari jeep beside a wild elephant" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Safari jeeps</h3><p>Yala, Udawalawe and Wilpattu national parks.</p></li>
-          <li class="act-card c4"><img src="images/acts/train.webp" alt="Looking along the blue hill country train" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Train tickets</h3><p>The famous hill country ride. I bring your bags and meet you at the other end.</p></li>
-          <li class="act-card c1"><img src="images/acts/cooking.webp" alt="Sri Lankan rice and curry on a banana leaf" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Cooking class</h3><p>Learn to make a proper rice and curry.</p></li>
-          <li class="act-card c2"><img src="images/acts/food.webp" alt="Hoppers and curries on leaf-lined plates" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Local food stops</h3><p>Hoppers, kottu and fresh king coconut.</p></li>
-          <li class="act-card c3"><img src="images/acts/surf.webp" alt="A surfer riding a wave at sunset" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Surf lessons</h3><p>Beginner waves at Weligama (November to April) and Arugam Bay (May to October).</p></li>
-          <li class="act-card c4"><img src="images/acts/tea.webp" alt="A tea picker at work" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Tea factory visit</h3><p>See how Ceylon tea is picked and made.</p></li>
-          <li class="act-card c1"><img src="images/acts/gathering.webp" alt="A herd of elephants on the grass" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Elephant gathering</h3><p>Hundreds of elephants at Minneriya, July to September.</p></li>
-          <li class="act-card c2"><img src="images/acts/rafting.webp" alt="A raft going through white water" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>White water rafting</h3><p>Rapids on the Kelani river at Kitulgala.</p></li>
-          <li class="act-card c3"><img src="images/acts/village.webp" alt="Canoes on a quiet village lake" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Village tour</h3><p>Bullock cart, lake canoe and a home-cooked lunch near Sigiriya.</p></li>
-          <li class="act-card c4"><img src="images/acts/galle.webp" alt="Galle Fort lighthouse and ramparts" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Galle Fort walk</h3><p>The ramparts, lighthouse and old Dutch streets at sunset.</p></li>
-          <li class="act-card c1"><img src="images/acts/dance.webp" alt="A dancer in traditional Sri Lankan costume" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Kandyan dance show</h3><p>Drummers, dancers and fire walkers in Kandy.</p></li>
-          <li class="act-card c2"><img src="images/acts/sanctuary.webp" alt="Young elephants together" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Elephant sanctuary</h3><p>Rescued baby elephants at feeding time, like at Udawalawe.</p></li>
-          <li class="act-card c3"><img src="images/acts/turtles.webp" alt="Baby turtles on the sand" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Turtle hatchery</h3><p>Help release baby turtles into the sea near Bentota and Kosgoda.</p></li>
+          <li class="act-card c1"><span class="act-photo"><img src="images/acts/whales.webp" alt="A whale tail above the blue sea" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Whale watching</h3><p>Early boats from Mirissa, November to April.</p></li>
+          <li class="act-card c2"><span class="act-photo"><img src="images/acts/ayurveda.webp" alt="Warm oil poured over the forehead in an Ayurveda treatment" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Ayurveda massage</h3><p>Traditional treatments to unwind after a long day.</p></li>
+          <li class="act-card c3"><span class="act-photo"><img src="images/acts/safari.webp" alt="A safari jeep beside a wild elephant" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Safari jeeps</h3><p>Yala, Udawalawe and Wilpattu national parks.</p></li>
+          <li class="act-card c4"><span class="act-photo"><img src="images/acts/train.webp" alt="Looking along the blue hill country train" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Train tickets</h3><p>The famous hill country ride. I bring your bags and meet you at the other end.</p></li>
+          <li class="act-card c1"><span class="act-photo"><img src="images/acts/cooking.webp" alt="Sri Lankan rice and curry on a banana leaf" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Cooking class</h3><p>Learn to make a proper rice and curry.</p></li>
+          <li class="act-card c2"><span class="act-photo"><img src="images/acts/food.webp" alt="Hoppers and curries on leaf-lined plates" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Local food stops</h3><p>Hoppers, kottu and fresh king coconut.</p></li>
+          <li class="act-card c3"><span class="act-photo"><img src="images/acts/surf.webp" alt="A surfer riding a wave at sunset" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Surf lessons</h3><p>Beginner waves at Weligama (November to April) and Arugam Bay (May to October).</p></li>
+          <li class="act-card c4"><span class="act-photo"><img src="images/acts/tea.webp" alt="A tea picker at work" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Tea factory visit</h3><p>See how Ceylon tea is picked and made.</p></li>
+          <li class="act-card c1"><span class="act-photo"><img src="images/acts/gathering.webp" alt="A herd of elephants on the grass" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Elephant gathering</h3><p>Hundreds of elephants at Minneriya, July to September.</p></li>
+          <li class="act-card c2"><span class="act-photo"><img src="images/acts/rafting.webp" alt="A raft going through white water" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>White water rafting</h3><p>Rapids on the Kelani river at Kitulgala.</p></li>
+          <li class="act-card c3"><span class="act-photo"><img src="images/acts/village.webp" alt="Canoes on a quiet village lake" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Village tour</h3><p>Bullock cart, lake canoe and a home-cooked lunch near Sigiriya.</p></li>
+          <li class="act-card c4"><span class="act-photo"><img src="images/acts/galle.webp" alt="Galle Fort lighthouse and ramparts" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Galle Fort walk</h3><p>The ramparts, lighthouse and old Dutch streets at sunset.</p></li>
+          <li class="act-card c1"><span class="act-photo"><img src="images/acts/dance.webp" alt="A dancer in traditional Sri Lankan costume" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Kandyan dance show</h3><p>Drummers, dancers and fire walkers in Kandy.</p></li>
+          <li class="act-card c2"><span class="act-photo"><img src="images/acts/sanctuary.webp" alt="Young elephants together" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Elephant sanctuary</h3><p>Rescued baby elephants at feeding time, like at Udawalawe.</p></li>
+          <li class="act-card c3"><span class="act-photo"><img src="images/acts/turtles.webp" alt="Baby turtles on the sand" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Turtle hatchery</h3><p>Help release baby turtles into the sea near Bentota and Kosgoda.</p></li>
         </ul>
       </div>
     </div>
@@ -2451,7 +2455,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   function update(){
     var y = window.scrollY, vh = window.innerHeight;
     nav.classList.toggle("scrolled", y > 20);
-    nav.classList.toggle("hide", y > lastY && y > vh && !document.body.classList.contains("menu-open"));
+    if (performance.now() - (window.actsSync || -1e4) > 200) nav.classList.toggle("hide", y > lastY && y > vh && !document.body.classList.contains("menu-open"));
     lastY = y;
     floatBtn.classList.toggle("show", y > heroH * 0.75);
     if (reduce || root.classList.contains("paused")) { ticking = false; return; }
@@ -3009,8 +3013,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var root = document.documentElement, deck = false, pos = 0, target = 0, anim = 0, touched = false;
   var label = vp.getAttribute('aria-label');
   var FAN = [[0, 0, -2, 1], [24, 2, 4, .97], [44, 6, 9, .94], [44, 6, 9, .9]]; // x, y, tilt, size at each depth
-  var STEP = 120;                                  // px of page scroll per ticket
-  var acts = document.getElementById('activities'), roll = false, slot = 0, speed = 0;
+  var STEP = 165;                                  // px of page scroll per ticket
+  var acts = document.getElementById('activities'), roll = false, speed = 0, goal = 0, off = 0, stiff = 130, damp = 19, clock = 0, idle = 0, held = false;
   function unit(v) { return Math.max(0, Math.min(1, v)); }
   function throwDist() { return (window.innerWidth + track.offsetWidth) / 2 + 60; }
   function paint() {
@@ -3019,14 +3023,21 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       var d = i - pos, st = c.style, v;
       if (d <= -1 || d >= 3) { st.visibility = 'hidden'; }
       else {
-        if (d < 0) v = [d * far, -d * 20, -2 + d * 16, 1];
+        if (d < 0) v = reduce ? [d * far, 0, -2, 1] : [d * far, d * d * 34, -2 + d * 15, 1 + d * .05];
         else { var k = Math.floor(d), f = d - k, a = FAN[k], b = FAN[k + 1]; v = a.map(function (x, j) { return x + (b[j] - x) * f; }); }
         st.visibility = '';
         st.translate = v[0].toFixed(1) + 'px ' + v[1].toFixed(1) + 'px';
         st.rotate = v[2].toFixed(2) + 'deg';
         st.scale = v[3].toFixed(4);
-        st.opacity = d < -.3 ? unit((d + 1) / .7).toFixed(3) : '';   // fades as it leaves
+        st.opacity = d < -.6 ? unit((d + 1) / .4).toFixed(3) : '';   // fades as it leaves
         st.setProperty('--shade', (Math.max(0, Math.min(2, d)) * .16).toFixed(3));
+        if (!reduce) {
+          var out = unit(-d * 1.6), up = unit(d);
+          st.setProperty('--glow', (Math.sin(out * Math.PI) * .9).toFixed(3));
+          st.setProperty('--glowx', (out * 260 - 40).toFixed(1) + '%');
+          st.setProperty('--drift', (d < 0 ? -d * 9 : 0).toFixed(2) + '%');
+          st.setProperty('--zoom', (1 + Math.min(1, -Math.min(0, d)) * .2 + up * .14).toFixed(4));
+        }
         // Tickets behind stay blank, then title and text come in one after the other
         st.setProperty('--w1', unit((1 - d) * 4).toFixed(2));
         st.setProperty('--w2', unit((.85 - d) * 3).toFixed(2));
@@ -3034,47 +3045,58 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       st.zIndex = n - i;
     });
   }
-  // A light spring: keeps its speed when a new target arrives mid-move, and settles with a small bounce
-  function glide(to, push, soft) {
-    cancelAnimationFrame(anim);
-    if (reduce) { crossfade(to); return; }
-    if (push !== undefined) speed = push;
-    var k = soft ? 90 : 210, c = soft ? 19 : 23, last = performance.now();
-    anim = requestAnimationFrame(function step(now) {
-      var dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
-      for (var h = 0; h < 4; h++) { speed += (-k * (pos - to) - c * speed) * dt / 4; pos += speed * dt / 4; }
-      if (Math.abs(pos - to) < .002 && Math.abs(speed) < .02) { pos = to; speed = 0; paint(); return; }
-      paint(); anim = requestAnimationFrame(step);
-    });
+  // One spring moves the deck. The goal can change at any moment (finger, page scroll, arrows) and the
+  // cards carry their speed into it. With reduced motion they slide flat and stop dead, with no bounce.
+  function run(now) {
+    var dt = Math.min(.05, Math.max(.001, (now - clock) / 1000)), c = reduce ? 2.1 * Math.sqrt(stiff) : damp; clock = now;
+    for (var h = 0; h < 4; h++) { speed += (-stiff * (pos - goal) - c * speed) * dt / 4; pos += speed * dt / 4; }
+    if (Math.abs(pos - goal) < .001 && Math.abs(speed) < .01) { pos = goal; speed = 0; anim = 0; paint(); return; }
+    paint(); anim = requestAnimationFrame(run);
   }
-  // Reduced motion: no flying, one ticket softly fades into the other
-  function crossfade(to) {
-    var was = Math.max(0, Math.min(n - 1, Math.round(pos))), old = cards[was], keep = {}, ks = ['translate', 'rotate', 'scale', 'opacity'];
-    if (to > was) ks.forEach(function (k) { keep[k] = old.style[k]; });
-    pos = to; speed = 0; paint();
-    if (to === was || !old.animate) return;
-    if (to > was) {
-      ks.forEach(function (k) { old.style[k] = keep[k]; });
-      old.animate([{ opacity: 1, visibility: 'visible' }, { opacity: 0, visibility: 'visible' }], { duration: 260, easing: 'ease' });
-    } else cards[to].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
+  function halt() { cancelAnimationFrame(anim); anim = 0; }
+  function glide(to, push, feel) {
+    goal = to; if (push !== undefined) speed = push;
+    stiff = (feel ? feel[0] : 130) * (reduce ? 1.6 : 1); damp = feel ? feel[1] : 19;
+    if (!anim) { clock = performance.now(); anim = requestAnimationFrame(run); }
+  }
+  // Quietly line the page scroll up with the card on top, so scrolling carries on from there
+  function sync() {
+    var y = -acts.getBoundingClientRect().top;
+    if (!roll || y < 0 || y > n * STEP) { off = target - Math.round(along()); return; }
+    off = 0; window.actsSync = performance.now();
+    window.scrollTo({ top: window.pageYOffset + (target + .2) * STEP - y, behavior: 'instant' });
   }
   function deal(i, push) {
-    target = Math.max(0, Math.min(n - 1, i)); touched = true; glide(target, push); update();
-    // Keep the page scroll in step with swipes and arrows, so scrolling carries on from this ticket
-    if (roll) {
-      var top = acts.getBoundingClientRect().top, y = -top;
-      if (y >= 0 && y <= n * STEP) { slot = target; window.scrollTo({ top: window.pageYOffset + (target + .5) * STEP - y, behavior: 'instant' }); }
-    }
+    target = Math.max(0, Math.min(n - 1, i)); touched = true; clearTimeout(idle);
+    glide(target, push); update(); if (roll) sync();
   }
-  function slotNow() { return Math.max(0, Math.min(n - 1, Math.floor(-acts.getBoundingClientRect().top / STEP))); }
+  // Where the page scroll puts the deck: each card rests for a moment, then moves with the finger
+  function along() {
+    var u = -acts.getBoundingClientRect().top / STEP;
+    if (u <= 0) return 0;
+    if (u >= n - 1) return n - 1;
+    var i = Math.floor(u), t = unit((u - i - .4) / .6);
+    return i + t * t * (3 - 2 * t);
+  }
   function onPage() {
-    if (!roll || drag) return;
-    var s = slotNow(); if (s === slot) return;
-    var to = Math.max(0, Math.min(n - 1, target + s - slot)); slot = s;
-    if (s === 0 || s === n - 1) to = s;
-    if (to === target) return;
-    target = to; touched = true; glide(target); update();
+    if (!roll || drag || performance.now() - (window.actsSync || -1e4) < 60) return;
+    var a = along(); if (a === 0 || a === n - 1) off = 0;
+    var to = Math.max(0, Math.min(n - 1, a + off));
+    if (to === goal && !idle) return;
+    touched = true; glide(to, undefined, [170, 24]);
+    if (Math.round(to) !== target) { target = Math.round(to); update(); }
+    rest();
   }
+  // Scrolling stopped with a card half way: let it finish on its own
+  function rest() {
+    clearTimeout(idle);
+    idle = setTimeout(function () {
+      idle = 0; if (held || drag || !roll || Math.abs(goal - target) < .01) return;
+      glide(target); sync();
+    }, 140);
+  }
+  window.addEventListener('touchstart', function () { held = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (t) { window.addEventListener(t, function (e) { held = e.touches.length > 0; if (roll) rest(); }, { passive: true }); });
   window.addEventListener('scroll', onPage, { passive: true });
   function setRoll() {
     // Only hold the section still when the whole deck fits on the screen
@@ -3085,7 +3107,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     if (!roll) return;
     root.classList.add('acts-roll');
     acts.style.setProperty('--roll-h', (pin.offsetHeight + n * STEP) + 'px');
-    slot = slotNow();
   }
   function setDeck() {
     var want = window.innerWidth < 900 && !root.classList.contains('pin-mode');
@@ -3094,7 +3115,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       root.classList.toggle('acts-deck', deck);
       vp.scrollLeft = 0;
       vp.setAttribute('aria-label', deck ? 'Activities, swipe or use the arrow keys for more' : label);
-      if (!deck) { cancelAnimationFrame(anim); cards.forEach(function (c) { c.removeAttribute('aria-hidden'); ['visibility', 'translate', 'rotate', 'scale', 'zIndex', 'opacity'].forEach(function (k) { c.style[k] = ''; }); }); }
+      if (!deck) { halt(); cards.forEach(function (c) { c.removeAttribute('aria-hidden'); ['visibility', 'translate', 'rotate', 'scale', 'zIndex', 'opacity'].forEach(function (k) { c.style[k] = ''; }); }); }
     }
     if (deck) paint();
     if (window.innerWidth !== wide) { wide = window.innerWidth; setRoll(); }   // not on every address bar show or hide
@@ -3103,7 +3124,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var drag = null;
   vp.addEventListener('pointerdown', function (e) {
     if (!deck || drag || e.button) return;
-    cancelAnimationFrame(anim);
+    halt(); speed = 0;
     drag = { id: e.pointerId, x: e.clientX, from: pos, home: target, lx: e.clientX, lt: e.timeStamp, v: 0, moved: false, card: e.target.closest('.act-card') };
   });
   window.addEventListener('pointermove', function (e) {
@@ -3181,7 +3202,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     var peek = function () {
       if (!seen || touched || roll || !deck || drag || peeks >= 3) return;
       peeks++;
-glide(.17, 0, true); setTimeout(function () { if (!touched && !drag) glide(0, 0, true); }, 650);
+glide(.17, 0, [90, 19]); setTimeout(function () { if (!touched && !drag) glide(0, 0, [90, 19]); }, 650);
       clearTimeout(vp._pk); vp._pk = setTimeout(peek, 4200);
     };
     new IntersectionObserver(function (es) {
