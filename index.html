@@ -3043,9 +3043,12 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     steps[stepAt].querySelector("legend").focus({ preventScroll: true });
     grow(tall);
   }
-  tabs4.forEach(function(t, k){ t.addEventListener("click", function(){ if (k <= stepAt || stepOk()) toStep(k); }); });
-  back.addEventListener("click", function(){ toStep(stepAt - 1); });
-  nextStep.addEventListener("click", function(){ if (stepOk()) { buzz(10); toStep(stepAt + 1); } });
+  // A real tap is felt first, then the step changes. A second tap in that moment is ignored
+  var moving = false;
+  function after(e, go){ if (!e.isTrusted || !e.detail) { go(); return; } if (moving) return; moving = true; setTimeout(function(){ moving = false; go(); }, 130); }
+  tabs4.forEach(function(t, k){ t.addEventListener("click", function(e){ if (k <= stepAt || stepOk()) after(e, function(){ toStep(k); }); }); });
+  back.addEventListener("click", function(e){ after(e, function(){ toStep(stepAt - 1); }); });
+  nextStep.addEventListener("click", function(e){ if (stepOk()) { buzz(10); after(e, function(){ toStep(stepAt + 1); }); } });
   [].forEach.call(form.querySelectorAll(".pick-more"), function(b){
     var box = document.getElementById(b.getAttribute("aria-controls")), all = "Show all " + b.getAttribute("data-all");
     b.hidden = false; b.textContent = all; box.classList.add("short");
