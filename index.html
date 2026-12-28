@@ -565,6 +565,36 @@ form.stepped{gap:1.1rem}
 .step-tabs button{width:100%;min-height:44px;padding:.5rem 0 0;border:0;border-top:5px solid #F0DDAE;border-radius:0;background:none;color:#6B4A52;font:600 .88rem/1.2 var(--body);text-align:left;cursor:pointer;transition:border-color .3s ease}
 .step-tabs button.done{border-color:var(--gold)}
 .step-tabs button[aria-current]{border-color:var(--maroon);color:var(--maroon);font-weight:700}
+@media (max-width:760px){.step-nav{padding-right:3.1rem}.step-nav .btn:not([hidden]){min-width:8rem}} /* keeps Next clear of the WhatsApp button */
+/* Small touches: presses squish and spring back, ticks pop, steps slide the way you are going */
+.pick > span,.pill > span,.pick-more,.step-back,.step-tabs button,.step-nav .btn{transform-origin:var(--px,50%) var(--py,50%)}
+.step-tabs button{position:relative}
+.step-tabs button::before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--quint),background-color .3s ease}
+.step-tabs button.done::before,.step-tabs button[aria-current]::before{transform:none}
+.step-tabs button[aria-current]::before{background:var(--maroon)}
+.step-tabs b{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;margin-left:.3rem;padding:0 .3rem;box-sizing:border-box;border-radius:99px;background:var(--gold);color:var(--maroon);font-size:.75rem;font-weight:700;line-height:1;vertical-align:1px}
+@media (prefers-reduced-motion:no-preference){
+  .pick img{transition:box-shadow .25s var(--quint),scale .8s var(--spring)}
+  .pill > span{transition:background-color .2s ease,border-color .2s ease,color .2s ease,scale var(--press-out) var(--spring)}
+  .pill:active > span{scale:.93;transition:scale var(--press-in) var(--quint)}
+  .pick:active img{scale:.93;transition:box-shadow .2s var(--quint),scale var(--press-in) var(--quint)}
+  .pick > span::after{transition:background-color .2s ease,border-color .2s ease}
+  .pick:has(input:checked) > span::after{animation:tick-pop .5s var(--spring) both}
+  .pick-more,.step-back,.step-tabs button,.step-nav .btn{transition:scale var(--press-out) var(--spring),background-color .2s ease,color .2s ease,box-shadow .2s ease}
+  .pick-more:active,.step-nav .btn:active{scale:.95;transition:scale var(--press-in) var(--quint)}
+  .step-back:active,.step-tabs button:active{scale:.92;transition:scale var(--press-in) var(--quint)}
+  .step.in-next{animation:step-next .42s var(--quint) both}
+  .step.in-back{animation:step-back .42s var(--quint) both}
+  .pick.fresh{animation:pick-in .45s var(--quint) both;animation-delay:calc(var(--i,0) * 28ms)}
+  .step.in-next .my-trip li{animation:chip-in .5s var(--spring) both;animation-delay:calc(.12s + var(--i,0) * 45ms)}
+  .step-tabs b.bump{animation:tick-pop .45s var(--spring)}
+}
+@media (hover:hover){.pick:hover img{box-shadow:0 0 0 3px var(--gold)}.pick:has(input:checked):hover img{box-shadow:0 0 0 4px var(--maroon)}.pick-more:hover{background:var(--maroon);color:var(--gold)}}
+@keyframes tick-pop{from{transform:scale(.3) rotate(-25deg)}to{transform:none}}
+@keyframes step-next{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes step-back{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes pick-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes chip-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .step-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .step-nav .btn:not([hidden]){min-width:9rem;min-height:52px}
 .step-back{min-height:48px;padding:0 .6rem 0 0;border:0;background:none;color:var(--maroon);font:700 1rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -616,7 +646,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .wa-float .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wa-float.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease, transform .35s var(--ease)}
 .wa-float:hover{background:var(--maroon-dk)}
-.wa-float.show.away{opacity:0;visibility:hidden;transform:translateY(24px) scale(.9);pointer-events:none}
 
 /* Responsive */
 @media (max-width:1100px){
@@ -2431,7 +2460,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var nav = document.getElementById("nav-bar");
   document.addEventListener("touchstart", function(){}, { passive: true }); /* lets iPhone show the press state */
   /* Presses start where you touch: record the finger position so the squish and glow grow from that point */
-  var PRESSABLE = ".chip, .btn, .gallery-tabs button, .wa-float, .acts-arrows button, .menu-btn";
+  var PRESSABLE = ".chip, .btn, .gallery-tabs button, .pick-more, .step-back, .step-tabs button, .wa-float, .acts-arrows button, .menu-btn";
   document.addEventListener("pointerdown", function(e){
     var el = e.target.closest && e.target.closest(PRESSABLE);
     if (!el) return;
@@ -2442,12 +2471,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     el.style.setProperty("--py", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
   }, { passive: true, capture: true });
   var floatBtn = document.querySelector(".wa-float");
-  /* Scroll-aware floating button: the trip form has its own send button, so get out of its way */
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function(es){
-      floatBtn.classList.toggle("away", es[0].isIntersecting);
-    }, { rootMargin: "0px 0px -10% 0px" }).observe(document.getElementById("trip-form"));
-  }
   var hero = document.querySelector(".hero");
   var heroH = hero.offsetHeight;
   window.addEventListener("resize", function(){ heroH = hero.offsetHeight; }, { passive: true });
@@ -2884,7 +2907,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     if (form.days.value) all.unshift(form.days.value + (form.days.value === "1" ? " day" : " days"));
     all.unshift(form.people.value.replace(/^(3 to 4|5 or more)$/, "$1 people"));
     tripList.textContent = "";
-    all.forEach(function(v){ var li = document.createElement("li"); li.textContent = v; tripList.appendChild(li); });
+    all.forEach(function(v, k){ var li = document.createElement("li"); li.textContent = v; li.style.setProperty("--i", k); tripList.appendChild(li); });
     tripBox.hidden = false; stepLabels();
   }
   /* One question at a time. Without JavaScript the whole form simply shows */
@@ -2893,6 +2916,12 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   function stepLabels(){
     var n = stepAt === 0 ? (form.arrive.value || form.days.value ? 1 : 0) : steps[stepAt].querySelectorAll("input:checked").length;
     nextStep.textContent = n ? "Next" : "Skip";
+    [1, 2].forEach(function(k){ // how many are picked, next to the step's name
+      var c = steps[k].querySelectorAll("input:checked").length, b = tabs4[k].querySelector("b");
+      if (!c) { if (b) b.remove(); return; }
+      if (!b) { b = document.createElement("b"); tabs4[k].appendChild(b); }
+      if (b.textContent !== String(c)) { b.textContent = c; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+    });
   }
   function stepOk(){ // the date and days are checked before moving on
     if (stepAt !== 0) return true;
@@ -2900,25 +2929,39 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     if (bad) { shake(bad.el); bad.el.focus(); }
     return !bad;
   }
+  function grow(from){ // the card changes height smoothly instead of jumping
+    var to = form.offsetHeight;
+    if (reduce || !form.animate || Math.abs(to - from) < 4) return;
+    form.animate([{ height: from + "px", overflow: "clip" }, { height: to + "px", overflow: "clip" }], { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
+  }
+  function buzz(ms){ if (typeof navigator.vibrate === "function") try { navigator.vibrate(ms); } catch (err) {} }
   function toStep(i, quiet){
+    var was = stepAt, tall = form.offsetHeight;
     stepAt = Math.max(0, Math.min(steps.length - 1, i));
-    steps.forEach(function(st, k){ st.hidden = k !== stepAt; });
+    steps.forEach(function(st, k){
+      st.hidden = k !== stepAt; st.classList.remove("in-next", "in-back");
+      if (k === stepAt && !quiet && was !== stepAt) st.classList.add(stepAt > was ? "in-next" : "in-back");
+    });
     tabs4.forEach(function(t, k){ t.classList.toggle("done", k < stepAt); if (k === stepAt) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current"); });
     back.style.visibility = stepAt ? "" : "hidden"; nextStep.hidden = stepAt === steps.length - 1;
     stepLabels();
     if (quiet) return;
     var top = form.getBoundingClientRect().top;
-    if (top < 70 || top > window.innerHeight * .5) window.scrollTo({ top: window.pageYOffset + top - 80, behavior: reduce ? "auto" : "smooth" });
+    if (top < 70 || top > window.innerHeight * .5) window.scrollTo({ top: window.pageYOffset + top - 80, behavior: "instant" });
     steps[stepAt].querySelector("legend").focus({ preventScroll: true });
+    grow(tall);
   }
   tabs4.forEach(function(t, k){ t.addEventListener("click", function(){ if (k <= stepAt || stepOk()) toStep(k); }); });
   back.addEventListener("click", function(){ toStep(stepAt - 1); });
-  nextStep.addEventListener("click", function(){ if (stepOk()) toStep(stepAt + 1); });
+  nextStep.addEventListener("click", function(){ if (stepOk()) { buzz(10); toStep(stepAt + 1); } });
   [].forEach.call(form.querySelectorAll(".pick-more"), function(b){
     var box = document.getElementById(b.getAttribute("aria-controls")), n = box.children.length, all = "Show all " + n + " " + b.getAttribute("data-all");
     b.hidden = false; b.textContent = all; box.classList.add("short");
     b.addEventListener("click", function(){
-      var open = !box.classList.toggle("short");
+      var tall = form.offsetHeight, seen = [].filter.call(box.children, function(c){ return c.offsetHeight; }), open = !box.classList.toggle("short"), k = 0;
+      [].forEach.call(box.children, function(c){ c.classList.remove("fresh"); if (open && seen.indexOf(c) < 0) { c.style.setProperty("--i", k++); c.classList.add("fresh"); } });
+      grow(tall);
+      if (!open && b.getBoundingClientRect().top < 80) window.scrollTo({ top: window.pageYOffset + form.getBoundingClientRect().top - 80, behavior: "instant" });
       b.setAttribute("aria-expanded", open); b.textContent = open ? "Show fewer" : all;
     });
   });
