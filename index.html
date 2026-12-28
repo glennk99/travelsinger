@@ -966,6 +966,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .step.step input:not([type="checkbox"]):focus,.step.step select:focus,.step.step textarea:focus{border-color:var(--maroon);background-color:var(--white);box-shadow:0 0 0 4px rgba(141,21,58,.13)}
 .step label:has(+ :focus){color:var(--maroon)}
 .step .req,.step .opt{color:#6B5A60;font-weight:500}
+@media (min-width:900px) and (max-height:860px){form.stepped{padding:1.6rem 2.2rem;gap:.9rem}.pick.pick img{aspect-ratio:1/.62}.picks.picks{gap:.6rem}} /* small laptops: a whole step fits on screen */
 /* Buttons as everywhere else on the site: 8px corners, a 2px maroon outline, gold on maroon when chosen */
 .step-tabs.step-tabs button{display:block;width:100%;box-sizing:border-box;margin:0;padding:0;min-height:46px;border:2px solid var(--maroon);border-radius:var(--r-sm);background:var(--white);box-shadow:none;color:var(--maroon);font:400 .98rem/1 var(--display);letter-spacing:.02em;text-transform:uppercase;text-align:center;cursor:pointer;transition:background-color .35s ease,color .35s ease,scale .6s var(--quint)}
 .step-tabs.step-tabs button[aria-current]{background:var(--maroon);color:var(--gold)}
