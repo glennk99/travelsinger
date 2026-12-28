@@ -996,15 +996,25 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .trip-edit:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .own{margin-top:1.1rem}
 .own[hidden]{display:none}
+.own-row{display:flex;gap:.6rem}
+.own-row input{flex:1;min-width:0;margin:0}
+.own-add,.own-list button{border:2px solid var(--maroon);border-radius:var(--r-sm);background:var(--maroon);color:var(--gold);font:400 1.1rem/1 var(--display);letter-spacing:.02em;text-transform:uppercase;cursor:pointer}
+.own-add{flex:none;width:5.6rem;min-height:54px;padding:0}
+.own-list{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.own-list:empty{display:none}
+.own-list li{min-width:0;max-width:100%}
+.own-list button{display:flex;align-items:center;gap:.7rem;max-width:100%;min-height:46px;padding:.5rem .9rem;font-size:1rem;line-height:1.2;text-align:left;overflow-wrap:anywhere}
+.own-list svg{flex:none;width:14px;height:14px}
+:is(.own-add,.own-list button):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .own + .pills{margin-top:1rem}
 @media (max-width:760px){.has-email .step p.send-note[data-email-link]{margin:.4rem 0 -.2rem}}
 .step.step textarea{resize:none;field-sizing:content}
 /* The press: every option in the form gives a little under the finger, tints, then eases back.
    The script holds it for a moment, so even a quick tap can be felt. Small enough to keep with reduced motion */
-#trip-form :is(.step-tabs button,.pick > span,.pill > span,.pick-more,.step-back,.step-next,.trip-edit,#send-wa){transform:none;scale:1;transition:scale .55s cubic-bezier(.22,1,.36,1),background-color .45s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
-#trip-form :is(.step-tabs button,.pick > span,.pill > span,.pick-more,.step-back,.step-next,.trip-edit,#send-wa).pressed{scale:.94;transition:scale .16s ease-out,background-color .16s ease-out,color .35s ease}
+#trip-form :is(.step-tabs button,.pick > span,.pill > span,.pick-more,.step-back,.step-next,.trip-edit,.own-add,.own-list button,#send-wa){transform:none;scale:1;transition:scale .55s cubic-bezier(.22,1,.36,1),background-color .45s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
+#trip-form :is(.step-tabs button,.pick > span,.pill > span,.pick-more,.step-back,.step-next,.trip-edit,.own-add,.own-list button,#send-wa).pressed{scale:.94;transition:scale .16s ease-out,background-color .16s ease-out,color .35s ease}
 #trip-form :is(.step-tabs button:not([aria-current]),.pill:not(:has(:checked)) > span,.step-back,.trip-edit).pressed{background-color:#F3DDE3}
-#trip-form :is(.step-tabs button[aria-current],.pill:has(:checked) > span,.step-next,.trip-edit,#send-wa).pressed{background-color:#A9305A}
+#trip-form :is(.step-tabs button[aria-current],.pill:has(:checked) > span,.step-next,.own-add,.own-list button,#send-wa).pressed{background-color:#A9305A}
 #trip-form .pick-more.pressed{background-color:#F8EBEE}
 #trip-form .pick img{scale:1}
 #trip-form .pick > span::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--maroon);opacity:0;transition:opacity .45s ease}
@@ -1891,7 +1901,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           <button type="button" class="pick-more" aria-controls="pick-places" aria-expanded="false" data-all="places" hidden></button>
           <div class="own" id="own-place">
             <label for="place-other">Somewhere else</label>
-            <input id="place-other" name="place-other" maxlength="200" autocomplete="off" placeholder="Type any place">
+            <div class="own-row">
+              <input id="place-other" name="place-other" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="Type any place">
+              <button type="button" class="own-add" aria-label="Add this place">Add</button>
+            </div>
+            <ul class="own-list" aria-live="polite"></ul>
           </div>
           <div class="pills">
             <label class="chip pill"><input type="checkbox" switch role="checkbox" name="place" value="Airport transfer only"><span><em>Just an airport transfer</em></span></label>
@@ -1921,7 +1935,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           <button type="button" class="pick-more" aria-controls="pick-acts" aria-expanded="false" data-all="activities" hidden></button>
           <div class="own">
             <label for="extra-other">Something else</label>
-            <input id="extra-other" name="extra-other" maxlength="200" autocomplete="off" placeholder="Type anything you like">
+            <div class="own-row">
+              <input id="extra-other" name="extra-other" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="Type anything you like">
+              <button type="button" class="own-add" aria-label="Add this activity">Add</button>
+            </div>
+            <ul class="own-list" aria-live="polite"></ul>
           </div>
         </fieldset>
 
@@ -2552,7 +2570,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var floatBtn = document.querySelector(".wa-float");
   /* It stays on screen everywhere, but moves up when it would sit on top of the form's own buttons */
   (function(){
-    var mine = [].slice.call(document.querySelectorAll(".step-next,.step-back,#send-wa,#send-mail")), was = 0, wait = false;
+    var mine = [].slice.call(document.querySelectorAll(".step-next,.step-back,.own-add,#send-wa,#send-mail")), was = 0, wait = false;
     function place(){
       wait = false;
       var gap = 8, h = floatBtn.offsetHeight, x = floatBtn.offsetLeft, lift = 0,
@@ -2986,7 +3004,38 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var nameEl = document.getElementById("name");
   function picked(n){ return [].slice.call(form.querySelectorAll('input[name="' + n + '"]:checked')).map(function(i){ return i.value; }); }
   var ownPlace = form.elements["place-other"], ownExtra = form.elements["extra-other"], ownBox = document.getElementById("own-place");
-  function own(el){ var v = el.value.trim().replace(/\s+/g, " ").replace(/[\s,]+$/, ""); return v ? [v] : []; }
+  /* Your own places and activities: type, tap Add (or Enter), and each becomes an item you can tap to remove.
+     Words still in the box count too, so nothing is lost if Add was missed */
+  var mineOwn = { "place-other": [], "extra-other": [] };
+  function typed(el){ return el.value.split(",").map(function(v){ return v.trim().replace(/\s+/g, " "); }).filter(Boolean); }
+  function own(el){
+    var seen = {};
+    return mineOwn[el.name].concat(typed(el)).filter(function(v){ var k = "_" + v.toLowerCase(); return seen[k] ? false : (seen[k] = true); });
+  }
+  function addOwn(el){
+    if (!typed(el).length) return false;
+    var tiles = [].slice.call(form.querySelectorAll('input[name="' + el.name.split("-")[0] + '"]'));
+    mineOwn[el.name] = own(el).filter(function(v){   // already one of the photos: tick that instead
+      var t = tiles.filter(function(i){ return i.value.toLowerCase() === v.toLowerCase(); })[0];
+      if (t) t.checked = true;
+      return !t;
+    });
+    el.value = ""; drawOwn(el); updateSend(); return true;
+  }
+  function drawOwn(el){
+    var list = el.closest(".own").querySelector(".own-list"); list.textContent = "";
+    mineOwn[el.name].forEach(function(v){
+      var li = document.createElement("li"), b = document.createElement("button"), t = document.createElement("span");
+      b.type = "button"; t.textContent = v; b.setAttribute("aria-label", "Remove " + v); b.appendChild(t);
+      b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>');
+      b.addEventListener("click", function(e){ after(e, function(){ mineOwn[el.name] = mineOwn[el.name].filter(function(o){ return o !== v; }); drawOwn(el); updateSend(); }); });
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+  [ownPlace, ownExtra].forEach(function(el){
+    el.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); if (addOwn(el)) buzz(10); else el.blur(); } });
+    el.closest(".own").querySelector(".own-add").addEventListener("click", function(){ if (addOwn(el)) buzz(10); el.focus({ preventScroll: true }); });
+  });
   function justAirport(){ return picked("place").some(function(v){ return /^Airport/.test(v); }); }
   function wanted(){ return { places: picked("place").concat(justAirport() ? [] : own(ownPlace)), acts: picked("extra").concat(own(ownExtra)) }; }
   function arrival(){
@@ -3046,7 +3095,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     }
     form.addEventListener("pointerdown", function(e){
       if (e.button) return;
-      var chip = e.target.closest(".chip"), el = chip ? chip.querySelector("span") : e.target.closest(".step-tabs button,.pick-more,.step-back,.step-next,.trip-edit,#send-wa");
+      var chip = e.target.closest(".chip"), el = chip ? chip.querySelector("span") : e.target.closest(".step-tabs button,.pick-more,.step-back,.step-next,.trip-edit,.own-add,.own-list button,#send-wa");
       if (!el) return;
       let_go(true); held = el; since = performance.now(); el.classList.add("pressed");
     });
@@ -3056,6 +3105,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   })();
   function buzz(ms){ if (typeof navigator.vibrate === "function") try { navigator.vibrate(ms); } catch (err) {} }
   function toStep(i, quiet, fix){
+    addOwn(ownPlace); addOwn(ownExtra);
     var was = stepAt, tall = form.offsetHeight;
     fixing = !!fix;
     stepAt = Math.max(0, Math.min(steps.length - 1, i));
