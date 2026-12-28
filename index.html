@@ -990,6 +990,17 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .step .my-trip ul{display:block;line-height:1.55}
 .step .my-trip li{display:inline;padding:0;background:none;font-size:1rem;font-weight:500}
 .step .my-trip li:not(:last-child)::after{content:", "}
+/* The press: every option in the form gives a little under the finger, tints, then eases back.
+   The script holds it for a moment, so even a quick tap can be felt. Small enough to keep with reduced motion */
+#trip-form :is(.step-tabs button,.pick > span,.pill > span,.pick-more,.step-back,.step-next,#send-wa){transform:none;scale:1;transition:scale .55s cubic-bezier(.22,1,.36,1),background-color .45s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
+#trip-form :is(.step-tabs button,.pick > span,.pill > span,.pick-more,.step-back,.step-next,#send-wa).pressed{scale:.94;transition:scale .16s ease-out,background-color .16s ease-out,color .35s ease}
+#trip-form :is(.step-tabs button:not([aria-current]),.pill:not(:has(:checked)) > span,.step-back).pressed{background-color:#F3DDE3}
+#trip-form :is(.step-tabs button[aria-current],.pill:has(:checked) > span,.step-next,#send-wa).pressed{background-color:#A9305A}
+#trip-form .pick-more.pressed{background-color:#F8EBEE}
+#trip-form .pick img{scale:1}
+#trip-form .pick > span::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--maroon);opacity:0;transition:opacity .45s ease}
+#trip-form .pick > span.pressed::before{opacity:.2;transition:opacity .14s ease-out}
+#trip-form .pick > span::after{z-index:2}
 </style>
 </head>
 <body>
@@ -2995,6 +3006,24 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     if (reduce || !form.animate || Math.abs(to - from) < 4) return;
     form.animate([{ height: from + "px", overflow: "clip" }, { height: to + "px", overflow: "clip" }], { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
   }
+  // Soft press: starts the moment the finger lands and stays long enough to be seen, even on a quick tap
+  (function(){
+    var held = null, since = 0;
+    function let_go(now){
+      if (!held) return;
+      var el = held; held = null;
+      setTimeout(function(){ el.classList.remove("pressed"); }, now ? 0 : Math.max(0, 170 - (performance.now() - since)));
+    }
+    form.addEventListener("pointerdown", function(e){
+      if (e.button) return;
+      var chip = e.target.closest(".chip"), el = chip ? chip.querySelector("span") : e.target.closest(".step-tabs button,.pick-more,.step-back,.step-next,#send-wa");
+      if (!el) return;
+      let_go(true); held = el; since = performance.now(); el.classList.add("pressed");
+    });
+    window.addEventListener("pointerup", function(){ let_go(); });
+    window.addEventListener("pointercancel", function(){ let_go(true); });   // it was a scroll, not a press
+    form.addEventListener("click", function(e){ if (e.isTrusted && e.target.closest(".step-tabs button,.step-back,.pick-more")) buzz(8); });
+  })();
   function buzz(ms){ if (typeof navigator.vibrate === "function") try { navigator.vibrate(ms); } catch (err) {} }
   function toStep(i, quiet){
     var was = stepAt, tall = form.offsetHeight;
