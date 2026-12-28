@@ -493,7 +493,7 @@ section{scroll-margin-top:76px}
 /* Reviews */
 .review{padding:7rem 0;background:var(--paper)}
 @media (max-width:760px){
-  .pick-tiles:not(.open) .chip:nth-of-type(n+7):not(:has(input:checked)){display:none}
+  .pick-tiles.is-long:not(.open) .chip:nth-of-type(n+7):not(:has(input:checked)){display:none}
   .pick-more:not([hidden]){display:inline-flex}
 }
 .pick-more{display:none;align-items:center;justify-content:center;gap:.4rem;margin-top:.8rem;min-height:44px;padding:0 1.1rem;border-radius:var(--r-sm);border:2px solid var(--maroon);background:transparent;color:var(--maroon);font:inherit;font-weight:700;cursor:pointer}
@@ -1749,27 +1749,40 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </select>
         </div>
         <fieldset>
-          <legend>What would you love to see?</legend>
+          <legend>Where would you love to go?</legend>
           <p class="pick-hint">Tap everything that excites you.</p>
-          <div class="pick-tiles" id="pick-tiles">
+          <div class="pick-tiles" id="pick-places">
             <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Cultural Triangle"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41h34M12 41a12 12 0 0 1 24 0M20 29v-6h8v6M24 23V9M21.5 18h5M22 14h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Cultural Triangle</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Kandy and tea country"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 24h24v6a10 10 0 0 1-10 10h-4A10 10 0 0 1 9 30zM33 26h2.5a4 4 0 0 1 0 8H32M7 43h28M18 18c0-6 4-10 10-11 0 6-3 10-10 11zM18 18l6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Kandy and tea country</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Ella"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4zM16 12h16v9H16zM17 35l-4 7M31 35l4 7M9 42h30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="28" r="2" fill="currentColor"/><circle cx="30.5" cy="28" r="2" fill="currentColor"/></svg><em>Ella</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="South and west coast"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 21a15 15 0 0 1 30 0c-2.5-2-5-2-7.5 0-2.5-2-5-2-7.5 0-2.5-2-5-2-7.5 0-2.5-2-5-2-7.5 0zM24 21l6 20M7 41h34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>South and west coast</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="East coast"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 26a10 10 0 0 1 20 0M24 8v4M10.5 13.5l2.8 2.8M37.5 13.5l-2.8 2.8M6 26h4M38 26h4M6 33c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2M10 40c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>East coast</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Safaris"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38V27c0-6.5 5-11 11.5-11H28c6.5 0 11 4.5 11 11v8.5c0 2 1.5 3 3 2M14 38v-5M21 38v-5M28 38v-5M34 38V31M27 17c-3.5 2.5-3.5 9 1 12M9 28l-3 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="23" r="1.6" fill="currentColor"/></svg><em>Safaris</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Jaffna and the north"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V19M24 19l-12-3M24 19l-10-9M24 19l-3-12M24 19l4-12M24 19l11-8M24 19l12-1M14 43h20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Jaffna and the north</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Airport transfer only"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c1.6 0 2.6 2 2.6 4v9l13 8v4l-13-4v8l4 3v3L24 39l-6.6 2v-3l4-3v-8l-13 4v-4l13-8v-9c0-2 1-4 2.6-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Airport transfer only</em></span></label>
+            <label class="chip unsure"><input type="checkbox" switch role="checkbox" name="place" value="Not sure yet, please suggest a route"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.5 17.5l-4.2 8.8-8.8 4.2 4.2-8.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Not sure yet? <small>Damith will suggest a route</small></em></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What would you love to do?</legend>
+          <!-- Keep these the same as the Activities cards: same names, same order -->
+          <div class="pick-tiles is-long" id="pick-acts">
             <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Whale watching"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 28c0-6 6-10 14-10 9 0 15 5 17 10l6-6v12l-6-3c-3 6-9 9-17 9C10 40 5 35 5 28zM17 14v-5M17 9c-1.5-2-3.5-2-5-1M17 9c1.5-2 3.5-2 5-1M5 45c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="27" r="1.6" fill="currentColor"/></svg><em>Whale watching</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Ayurveda massage"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 38c-5-4-7-10-5-18 4 3 6 9 5 18zM24 38c5-4 7-10 5-18-4 3-6 9-5 18zM24 38c-8 0-14-4-16-10 6 0 12 3 16 10zM24 38c8 0 14-4 16-10-6 0-12 3-16 10zM12 43h24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Ayurveda massage</em></span></label>
+            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Safari jeeps"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 44 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M32 44 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M17 37 L21 18 H28 L30 36 M47 37 L43 18 H36 L34 36" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Safari jeeps</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Train tickets"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 15h34v6a3 3 0 0 0 0 6v6H7v-6a3 3 0 0 0 0-6zM13 21h11M13 27h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16v16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3.5"/></svg><em>Train tickets</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Cooking class"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 23h28v11a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6zM6 23h36M18 9c-2 2.5 2 4 0 7M24 9c-2 2.5 2 4 0 7M30 9c-2 2.5 2 4 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Cooking class</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Local food stops"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25h34a17 15 0 0 1-34 0zM13 25c1-6 6-9 11-9s10 3 11 9M18 41h12M30 10l-6 8M36 12l-9 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Local food stops</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Surf lessons"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39c-5-5 1-17 11-25 7-5 13-6 13-6s1 6-4 13c-8 10-15 23-20 18zM15 37l20-25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 44c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Surf lessons</em></span></label>
             <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Tea factory visit"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 41V25l10 6v-6l10 6v-6l8 5V9h6v32zM4 41h40M12 35h4M20 35h4M28 35h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Tea factory visit</em></span></label>
-            <label class="chip unsure"><input type="checkbox" switch role="checkbox" name="place" value="Not sure yet, please suggest a route"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.5 17.5l-4.2 8.8-8.8 4.2 4.2-8.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Not sure yet? <small>Damith will suggest a route</small></em></span></label>
+            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Elephant gathering"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14 C24 14 20 20 20 28 C20 34 24 38 28 40 V50 C28 55 34 56 36 52 M32 14 C40 14 44 20 44 28 C44 34 40 38 36 40 V50 M20 24 C10 18 4 26 8 36 C11 42 18 40 21 34 M44 24 C54 18 60 26 56 36 C53 42 46 40 43 34 M27 28 h.5 M37 28 h.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Elephant gathering</em></span></label>
+            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="White water rafting"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40 H56 C54 46 48 48 32 48 C16 48 10 46 8 40 Z M22 40 L32 16 M29 20 L36 24 M4 56 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>White water rafting</em></span></label>
+            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Village tour"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 L26 14 L44 30 M12 28 V50 H40 V28 M22 50 V38 H30 V50 M50 50 V24 M50 24 C44 20 40 22 38 26 M50 24 C56 20 60 22 62 26 M50 24 C48 16 44 14 40 14 M50 24 C52 16 56 14 60 14 M4 54 H62" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Village tour</em></span></label>
+            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Galle Fort walk"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 56 L29 20 H39 L41 56 Z M25 20 H43 M30 20 V12 H38 V20 M34 12 V8 M29 32 H39 M28 44 H40 M12 56 H56 M44 14 L54 10 M44 20 H56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Galle Fort walk</em></span></label>
+            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Kandyan dance show"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 22 H46 V46 H18 Z M18 22 C18 18 46 18 46 22 M18 46 C18 50 46 50 46 46 M18 30 L46 38 M18 38 L46 30 M10 12 L22 24 M54 12 L42 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Kandyan dance show</em></span></label>
+            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Elephant sanctuary"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46 V30 C8 22 14 18 22 18 H34 C42 18 48 23 48 31 V36 C48 40 51 42 55 42 M16 46 V38 M40 46 V38 M34 22 C29 25 29 32 34 35 M42 27 h.5 M6 52 H60 M26 10 c-1.5 -2.5 -5 -1 -3.5 1.5 l3.5 3.5 3.5 -3.5 c1.5 -2.5 -2 -4 -3.5 -1.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Elephant sanctuary</em></span></label>
+            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Turtle hatchery"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 40 C14 28 22 22 32 22 C42 22 50 28 50 40 Z M50 35 C54 33 58 34 58 37 C58 40 54 41 50 40 M18 40 L13 46 M44 40 L49 46 M22 31 L32 27 L42 31 M27 40 V32 M37 40 V32 M4 54 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Turtle hatchery</em></span></label>
           </div>
-          <button type="button" class="pick-more" aria-controls="pick-tiles" aria-expanded="false" hidden>Show more ideas</button>
+          <button type="button" class="pick-more" aria-controls="pick-acts" aria-expanded="false" hidden>Show more activities</button>
         </fieldset>
         <div class="my-trip" id="my-trip" aria-live="polite">
           <h4>Your trip so far</h4>
@@ -1867,18 +1880,18 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     document.querySelectorAll("a.ta-link").forEach(function(a){ a.href = TRIPADVISOR_URL; });
     document.querySelectorAll("a.ta-write").forEach(function(a){ a.href = TRIPADVISOR_WRITE_URL || TRIPADVISOR_URL; });
   } else { root.classList.add("ta-hidden"); }
-  /* Trip form: on phones show the first 6 ideas, the rest behind "Show more ideas" */
+  /* Trip form: on phones show the first 6 activities, the rest behind a button */
   (function(){
-    var tiles = document.getElementById("pick-tiles"), more = document.querySelector(".pick-more");
+    var tiles = document.getElementById("pick-acts"), more = document.querySelector(".pick-more");
     if (!tiles || !more) return;
     var extra = tiles.querySelectorAll(".chip").length - 6;
     if (extra <= 0) return;
     more.hidden = false;
-    more.textContent = "Show " + extra + " more ideas";
+    more.textContent = "Show " + extra + " more activities";
     more.addEventListener("click", function(){
       var open = tiles.classList.toggle("open");
       more.setAttribute("aria-expanded", open ? "true" : "false");
-      more.textContent = open ? "Show fewer" : "Show " + extra + " more ideas";
+      more.textContent = open ? "Show fewer" : "Show " + extra + " more activities";
     });
   })();
   /* Places to see. Phones: the posters stick and fold over each other as you scroll. Desktop: the section pins and scrolling down deals the posters
@@ -2758,7 +2771,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   }
   var current = places.filter(function(p){ return p.id === "jaffna"; })[0];
   var toast = document.getElementById("trip-toast"), toastText = document.getElementById("trip-toast-text"), toastTimer = 0;
-  function boxesFor(p){ return [p.r, p.also].filter(Boolean).map(function(v){ return document.querySelector('.chip input[value="' + v + '"]'); }).filter(Boolean); }
+  function boxesFor(p){ return [p.r, p.also].filter(Boolean).map(function(v){ if (v === "Safaris") v = "Safari jeeps"; return document.querySelector('.chip input[value="' + v + '"]'); }).filter(Boolean); }
   function placeById(id){ return places.filter(function(p){ return p.id === id; })[0]; }
   function pinFor(p){ return pins[places.indexOf(p)]; }
   function syncFeat(){
