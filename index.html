@@ -484,12 +484,6 @@ section{scroll-margin-top:76px}
 
 /* Reviews */
 .review{padding:7rem 0;background:var(--paper)}
-@media (max-width:760px){
-  .pick-tiles.is-long:not(.open) .chip:nth-of-type(n+7):not(:has(input:checked)){display:none}
-  .pick-more:not([hidden]){display:inline-flex}
-}
-.pick-more{display:none;align-items:center;justify-content:center;gap:.4rem;margin-top:.8rem;min-height:44px;padding:0 1.1rem;border-radius:var(--r-sm);border:2px solid var(--maroon);background:transparent;color:var(--maroon);font:inherit;font-weight:700;cursor:pointer}
-.pick-more:hover{background:var(--maroon);color:var(--gold)}
 
 .review h2{color:var(--maroon)}
 .review-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}
@@ -538,7 +532,7 @@ input::placeholder,textarea::placeholder{color:#7A5A60}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--maroon);box-shadow:0 0 0 4px rgba(141,21,58,.18)}
 input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 4px rgba(179,38,30,.15)}
 .err{color:#B3261E;font-weight:700;font-size:.95rem;margin:.4rem 0 0}
-textarea{min-height:160px;resize:vertical}
+textarea{min-height:84px;resize:vertical}
 .row > div{min-width:0}
 /* Date field: iPhone Safari centres the text, collapses the box when empty and lets it spill past its column */
 input[type="date"]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:3.375rem;text-align:left}
@@ -557,31 +551,71 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
    Only transform animates (GPU); the icon squishes a little deeper than the tile for a layered, soft feel */
 .chip > span{transition:background-color .2s var(--quint),border-color .2s var(--quint),color .2s var(--quint),transform var(--press-out) var(--spring)}
 .chip:active > span{transform:scale(.93);transition:background-color .2s var(--quint),border-color .1s var(--quint),color .2s var(--quint),transform var(--press-in) var(--quint)}
-.pick-tiles .chip > span svg{transition:color .2s var(--quint),transform .9s var(--spring)}
-.pick-tiles .chip:active > span svg{transform:scale(.86);transition:color .2s var(--quint),transform var(--press-in) var(--quint)}
-.pick-tiles .chip:active > span{border-color:var(--maroon)}
 .chip > span{transform-origin:var(--px,50%) var(--py,50%)}
-.pick-tiles .chip > span{isolation:isolate;overflow:hidden}
-.pick-tiles .chip > span::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(255,190,41,.45),rgba(255,190,41,0) 65%);
-  opacity:0;transform:scale(.6);transform-origin:var(--px,50%) var(--py,50%);transition:opacity .7s var(--quint),transform .7s var(--quint)}
-.pick-tiles .chip:active > span::before{opacity:1;transform:none;transition:opacity .2s var(--quint),transform .45s var(--quint)}
 .chip i{font-style:normal}
-.pick-hint{margin:-.2rem 0 .9rem;font-size:.95rem;color:#6B4A52}
-.pick-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
-.pick-tiles .chip > span{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.6rem;height:100%;min-height:112px;padding:.85rem .9rem;border-radius:var(--r-md);border:2px solid #E9CF92;background:var(--bg);color:var(--ink);font-weight:600;font-size:.98rem;line-height:1.2}
-.pick-tiles svg{width:40px;height:40px;color:var(--maroon)}
-.pick-tiles em{font-style:normal}
-.pick-tiles small{display:block;font-weight:500;font-size:.85rem;color:#6B4A52;margin-top:.15rem}
-.pick-tiles .chip > span::after{content:"";position:absolute;top:.6rem;right:.6rem;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:2px solid #E9CF92;background:var(--white) center/14px no-repeat}
-.pick-tiles .chip:has(input:checked) > span{background:var(--maroon);border-color:var(--maroon);color:var(--white)}
-.pick-tiles .chip:has(input:checked) > span svg{color:var(--gold)}
-.pick-tiles .chip:has(input:checked) > span small{color:rgba(255,255,255,.8)}
-.pick-tiles .chip:has(input:checked) > span::after{animation:tick-pop .5s cubic-bezier(.34,1.56,.64,1) both;animation-timing-function:linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);border-color:var(--gold);background-color:var(--maroon);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23FFBE29' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pick-hint{margin:0 0 1rem;font-size:1rem;line-height:1.4;color:#6B4A52}
+form.stepped{gap:1.1rem}
+.step-nav .step-next[hidden],.step[hidden],.step-tabs[hidden],.step-nav[hidden],.my-trip[hidden]{display:none}
+.step legend{font-size:1.55rem;line-height:1.1;margin-bottom:.35rem;outline:none}
+.step > input,.step > textarea,.step .row{margin-bottom:1rem}
+.row.is-pair{grid-template-columns:1fr 1fr}
+.step .my-trip{margin:.5rem 0 1.1rem}
+/* The four steps, tappable */
+.step-tabs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.step-tabs button{width:100%;min-height:44px;padding:.5rem 0 0;border:0;border-top:5px solid #F0DDAE;border-radius:0;background:none;color:#6B4A52;font:600 .88rem/1.2 var(--body);text-align:left;cursor:pointer;transition:border-color .3s ease}
+.step-tabs button.done{border-color:var(--gold)}
+.step-tabs button[aria-current]{border-color:var(--maroon);color:var(--maroon);font-weight:700}
+@media (max-width:760px){.step-nav{padding-right:3.1rem}.step-nav .btn:not([hidden]){min-width:8rem}} /* keeps Next clear of the WhatsApp button */
+/* Small touches: presses squish and spring back, ticks pop, steps slide the way you are going */
+.pick > span,.pill > span,.pick-more,.step-back,.step-tabs button,.step-nav .btn{transform-origin:var(--px,50%) var(--py,50%)}
+.step-tabs button{position:relative}
+.step-tabs button::before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--quint),background-color .3s ease}
+.step-tabs button.done::before,.step-tabs button[aria-current]::before{transform:none}
+.step-tabs button[aria-current]::before{background:var(--maroon)}
+.step-tabs b{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;margin-left:.3rem;padding:0 .3rem;box-sizing:border-box;border-radius:99px;background:var(--gold);color:var(--maroon);font-size:.75rem;font-weight:700;line-height:1;vertical-align:1px}
+@media (prefers-reduced-motion:no-preference){
+  .pick img{transition:box-shadow .25s var(--quint),scale .8s var(--spring)}
+  .pill > span{transition:background-color .2s ease,border-color .2s ease,color .2s ease,scale var(--press-out) var(--spring)}
+  .pill:active > span{scale:.93;transition:scale var(--press-in) var(--quint)}
+  .pick:active img{scale:.93;transition:box-shadow .2s var(--quint),scale var(--press-in) var(--quint)}
+  .pick > span::after{transition:background-color .2s ease,border-color .2s ease}
+  .pick:has(input:checked) > span::after{animation:tick-pop .5s var(--spring) both}
+  .pick-more,.step-back,.step-tabs button,.step-nav .btn{transition:scale var(--press-out) var(--spring),background-color .2s ease,color .2s ease,box-shadow .2s ease}
+  .pick-more:active,.step-nav .btn:active{scale:.95;transition:scale var(--press-in) var(--quint)}
+  .step-back:active,.step-tabs button:active{scale:.92;transition:scale var(--press-in) var(--quint)}
+  .step.in-next{animation:step-next .42s var(--quint) both}
+  .step.in-back{animation:step-back .42s var(--quint) both}
+  .pick.fresh{animation:pick-in .45s var(--quint) both;animation-delay:calc(var(--i,0) * 28ms)}
+  .step.in-next .my-trip li{animation:chip-in .5s var(--spring) both;animation-delay:calc(.12s + var(--i,0) * 45ms)}
+  .step-tabs b.bump{animation:tick-pop .45s var(--spring)}
+}
+@media (hover:hover){.pick:hover img{box-shadow:0 0 0 3px var(--gold)}.pick:has(input:checked):hover img{box-shadow:0 0 0 4px var(--maroon)}.pick-more:hover{background:var(--maroon);color:var(--gold)}}
 @keyframes tick-pop{from{transform:scale(.3) rotate(-25deg)}to{transform:none}}
-@media (hover:hover){.pick-tiles .chip:hover > span{border-color:var(--maroon)}}
-@media (prefers-reduced-motion:reduce){.chip > span{transition:background-color .2s ease,border-color .2s ease,color .2s ease}.chip:active > span,.pick-tiles .chip:active > span svg{transform:none}.pick-tiles .chip:has(input:checked) > span::after{animation:none}}
-@media (max-width:760px){.pick-tiles{grid-template-columns:1fr 1fr}.pick-tiles .chip > span{min-height:104px}}
+@keyframes step-next{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes step-back{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes pick-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes chip-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.step-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.step-nav .btn:not([hidden]){min-width:9rem;min-height:52px}
+.step-back{min-height:48px;padding:0 .6rem 0 0;border:0;background:none;color:var(--maroon);font:700 1rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* Photos to tap */
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem .7rem}
+.picks.short .pick:nth-child(n+9):not(:has(input:checked)){display:none}
+.pick > span{display:block}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r-md);background:#F3E2BC;transition:box-shadow .2s ease}
+.pick em{display:block;margin-top:.35rem;font-style:normal;font-weight:600;font-size:.88rem;line-height:1.2;color:var(--ink)}
+.pick > span::after{content:"";position:absolute;top:.45rem;right:.45rem;width:26px;height:26px;box-sizing:border-box;border-radius:50%;border:2px solid var(--white);background:rgba(43,10,21,.28) center/15px no-repeat}
+.pick:has(input:checked) img{box-shadow:0 0 0 4px var(--maroon)}
+.pick:has(input:checked) em{color:var(--maroon)}
+.pick:has(input:checked) > span::after{border-color:var(--gold);background-color:var(--maroon);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23FFBE29' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pick-more{display:block;width:100%;margin-top:1rem;min-height:46px;border-radius:var(--r-sm);border:2px solid var(--maroon);background:transparent;color:var(--maroon);font:700 1rem var(--body);cursor:pointer}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.pill > span{display:flex;align-items:center;min-height:44px;padding:.3rem .95rem;border-radius:999px;border:2px solid #E9CF92;background:var(--bg);font-weight:600;font-size:.92rem}
+.pill em{font-style:normal}
+.pill:has(input:checked) > span{background:var(--maroon);border-color:var(--maroon);color:var(--white)}
+.pill:has(input:checked) em::before{content:"\2713";margin-right:.4rem;color:var(--gold)}
+@media (max-width:760px){.picks{grid-template-columns:repeat(3,1fr);gap:.8rem .6rem}.picks.short .pick:nth-child(n+7):not(:has(input:checked)){display:none}.pick em{font-size:.84rem}.row.is-pair{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.chip > span{transition:none}.chip:active > span{transform:none}}
 .my-trip{padding:1rem 1.1rem;border-radius:var(--r-md);background:var(--maroon);color:var(--white)}
 .my-trip h4{margin:0 0 .55rem;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em;color:var(--gold)}
 .my-trip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
@@ -612,7 +646,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .wa-float .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wa-float.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease, transform .35s var(--ease)}
 .wa-float:hover{background:var(--maroon-dk)}
-.wa-float.show.away{opacity:0;visibility:hidden;transform:translateY(24px) scale(.9);pointer-events:none}
 
 /* Responsive */
 @media (max-width:1100px){
@@ -1237,7 +1270,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-anuradhapura.webp" alt="" loading="lazy" decoding="async"><figcaption>Ruwanwelisaya</figcaption></figure>
           </div>
           <div class="feat-copy">
-            <p class="feat-label">Cultural Triangle</p>
+            <p class="feat-label">North central</p>
             <p class="feat-text">Giant white stupas and the sacred Bodhi tree.</p>
             <div class="feat-btns">
               <button type="button" class="btn btn-maroon feat-add" data-place="anuradhapura" aria-pressed="false">Add to my trip</button>
@@ -1253,7 +1286,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/trip-37.webp" alt="" loading="lazy" decoding="async"><figcaption>Sigiriya</figcaption></figure>
           </div>
           <div class="feat-copy">
-            <p class="feat-label">Cultural Triangle</p>
+            <p class="feat-label">Central Sri Lanka</p>
             <p class="feat-text">Climb Lion Rock, then watch sunrise from Pidurangala.</p>
             <div class="feat-btns">
               <button type="button" class="btn btn-maroon feat-add" data-place="sigiriya" aria-pressed="false">Add to my trip</button>
@@ -1269,7 +1302,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <figure class="feat-print" aria-hidden="true"><img src="images/thumbs/feat-polonnaruwa.webp" alt="" loading="lazy" decoding="async"><figcaption>Rankoth Vehera</figcaption></figure>
           </div>
           <div class="feat-copy">
-            <p class="feat-label">Cultural Triangle</p>
+            <p class="feat-label">North central</p>
             <p class="feat-text">Ancient ruins by bike, and Minneriya elephants nearby.</p>
             <div class="feat-btns">
               <button type="button" class="btn btn-maroon feat-add" data-place="polonnaruwa" aria-pressed="false">Add to my trip</button>
@@ -1729,80 +1762,113 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
       <form id="trip-form" novalidate>
         <h3 class="form-title">Plan your trip</h3>
-        <div>
+        <ol class="step-tabs" hidden>
+          <li><button type="button" data-step="0">When</button></li>
+          <li><button type="button" data-step="1">Places</button></li>
+          <li><button type="button" data-step="2">Activities</button></li>
+          <li><button type="button" data-step="3">Send</button></li>
+        </ol>
+
+        <fieldset class="step">
+          <legend tabindex="-1">When are you coming?</legend>
+          <p class="pick-hint">Not sure yet? Just skip this one.</p>
+          <label for="arrive">Arrival date</label>
+          <input id="arrive" name="arrive" type="date" aria-describedby="arrive-err">
+          <p class="err" id="arrive-err" hidden>That date has already passed.</p>
+          <div class="row is-pair">
+            <div>
+              <label for="days">Days</label>
+              <input id="days" name="days" type="number" min="1" max="60" inputmode="numeric" placeholder="e.g. 7" aria-describedby="days-err">
+              <p class="err" id="days-err" hidden>Please enter a number from 1 to 60.</p>
+            </div>
+            <div>
+              <label for="people">Travellers</label>
+              <select id="people" name="people">
+            <option>1 person</option>
+            <option selected>2 people</option>
+            <option>3 to 4</option>
+            <option>5 or more</option>
+          </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend tabindex="-1">Where would you love to go?</legend>
+          <p class="pick-hint">Tap any you like, or skip and I'll suggest a route.</p>
+          <!-- Same places as the map and the Places to see cards -->
+          <div class="picks" id="pick-places">
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Sigiriya"><span><img src="images/pick/sigiriya.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Sigiriya</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Kandy"><span><img src="images/pick/kandy.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Kandy</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Ella"><span><img src="images/pick/ella.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Ella</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Yala"><span><img src="images/pick/yala.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Yala</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Galle and Unawatuna"><span><img src="images/pick/galle.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Galle and Unawatuna</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Mirissa and Weligama"><span><img src="images/pick/mirissa.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Mirissa and Weligama</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Nuwara Eliya"><span><img src="images/pick/nuwara.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Nuwara Eliya</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Adam's Peak"><span><img src="images/pick/adams.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Adam's Peak</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Udawalawe"><span><img src="images/pick/udawalawe.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Udawalawe</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Trincomalee"><span><img src="images/pick/trinco.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Trincomalee</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Arugam Bay"><span><img src="images/pick/arugam.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Arugam Bay</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Bentota and Hikkaduwa"><span><img src="images/pick/bentota.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Bentota and Hikkaduwa</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Colombo"><span><img src="images/pick/colombo.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Colombo</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Anuradhapura"><span><img src="images/pick/anuradhapura.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Anuradhapura</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Polonnaruwa"><span><img src="images/pick/polonnaruwa.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Polonnaruwa</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Wilpattu"><span><img src="images/pick/wilpattu.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Wilpattu</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Pasikudah"><span><img src="images/pick/pasikudah.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Pasikudah</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Tangalle"><span><img src="images/pick/tangalle.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Tangalle</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Jaffna"><span><img src="images/pick/jaffna.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Jaffna</em></span></label>
+          </div>
+          <button type="button" class="pick-more" aria-controls="pick-places" aria-expanded="false" data-all="places" hidden></button>
+          <div class="pills">
+            <label class="chip pill"><input type="checkbox" switch role="checkbox" name="place" value="Airport transfer only"><span><em>Just an airport transfer</em></span></label>
+            <label class="chip pill"><input type="checkbox" switch role="checkbox" name="place" value="Not sure yet, please suggest a route"><span><em>Not sure, suggest a route</em></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend tabindex="-1">What would you love to do?</legend>
+          <p class="pick-hint">Tap any you like, or skip.</p>
+          <!-- Same activities as the Activities cards -->
+          <div class="picks" id="pick-acts">
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Whale watching"><span><img src="images/pick/act-whales.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Whale watching</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Ayurveda massage"><span><img src="images/pick/act-ayurveda.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Ayurveda massage</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Safari jeeps"><span><img src="images/pick/act-safari.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Safari jeeps</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Train tickets"><span><img src="images/pick/act-train.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Train tickets</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Cooking class"><span><img src="images/pick/act-cooking.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Cooking class</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Local food stops"><span><img src="images/pick/act-food.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Local food stops</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Surf lessons"><span><img src="images/pick/act-surf.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Surf lessons</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Tea factory visit"><span><img src="images/pick/act-tea.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Tea factory visit</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Elephant gathering"><span><img src="images/pick/act-gathering.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Elephant gathering</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="White water rafting"><span><img src="images/pick/act-rafting.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>White water rafting</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Village tour"><span><img src="images/pick/act-village.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Village tour</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Galle Fort walk"><span><img src="images/pick/act-galle.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Galle Fort walk</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Kandyan dance show"><span><img src="images/pick/act-dance.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Kandyan dance show</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Elephant sanctuary"><span><img src="images/pick/act-sanctuary.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Elephant sanctuary</em></span></label>
+            <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Turtle hatchery"><span><img src="images/pick/act-turtles.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Turtle hatchery</em></span></label>
+          </div>
+          <button type="button" class="pick-more" aria-controls="pick-acts" aria-expanded="false" data-all="activities" hidden></button>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend tabindex="-1">Send it to Damith</legend>
+          <div class="my-trip" id="my-trip" aria-live="polite" hidden>
+            <h4>Your trip so far</h4>
+            <ul id="my-trip-list"></ul>
+          </div>
           <label for="name">Your name <span class="req">(required)</span></label>
           <input id="name" name="name" autocomplete="name" required aria-describedby="name-err">
           <p class="err" id="name-err" hidden>Please add your name so Damith knows who's asking.</p>
-        </div>
-        <div class="row">
-          <div>
-            <label for="arrive">Arrival date</label>
-            <input id="arrive" name="arrive" type="date" aria-describedby="arrive-err">
-            <p class="err" id="arrive-err" hidden>That date has already passed.</p>
-          </div>
-          <div>
-            <label for="days">Number of days</label>
-            <input id="days" name="days" type="number" min="1" max="60" inputmode="numeric" placeholder="For example, 7" aria-describedby="days-err">
-            <p class="err" id="days-err" hidden>Please enter a number from 1 to 60.</p>
-          </div>
-        </div>
-        <div>
-          <label for="people">Travellers</label>
-          <select id="people" name="people">
-            <option>1 person</option>
-            <option selected>2 people</option>
-            <option>3 to 4 people</option>
-            <option>5 or more people</option>
-          </select>
-        </div>
-        <fieldset>
-          <legend>Where would you love to go?</legend>
-          <p class="pick-hint">Tap everything that excites you.</p>
-          <div class="pick-tiles" id="pick-places">
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Cultural Triangle"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41h34M12 41a12 12 0 0 1 24 0M20 29v-6h8v6M24 23V9M21.5 18h5M22 14h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Cultural Triangle</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Kandy and tea country"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 24h24v6a10 10 0 0 1-10 10h-4A10 10 0 0 1 9 30zM33 26h2.5a4 4 0 0 1 0 8H32M7 43h28M18 18c0-6 4-10 10-11 0 6-3 10-10 11zM18 18l6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Kandy and tea country</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Ella"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4zM16 12h16v9H16zM17 35l-4 7M31 35l4 7M9 42h30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="28" r="2" fill="currentColor"/><circle cx="30.5" cy="28" r="2" fill="currentColor"/></svg><em>Ella</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="South and west coast"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 21a15 15 0 0 1 30 0c-2.5-2-5-2-7.5 0-2.5-2-5-2-7.5 0-2.5-2-5-2-7.5 0-2.5-2-5-2-7.5 0zM24 21l6 20M7 41h34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>South and west coast</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="East coast"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 26a10 10 0 0 1 20 0M24 8v4M10.5 13.5l2.8 2.8M37.5 13.5l-2.8 2.8M6 26h4M38 26h4M6 33c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2M10 40c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>East coast</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Jaffna and the north"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V19M24 19l-12-3M24 19l-10-9M24 19l-3-12M24 19l4-12M24 19l11-8M24 19l12-1M14 43h20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Jaffna and the north</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="place" value="Airport transfer only"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c1.6 0 2.6 2 2.6 4v9l13 8v4l-13-4v8l4 3v3L24 39l-6.6 2v-3l4-3v-8l-13 4v-4l13-8v-9c0-2 1-4 2.6-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Airport transfer only</em></span></label>
-            <label class="chip unsure"><input type="checkbox" switch role="checkbox" name="place" value="Not sure yet, please suggest a route"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.5 17.5l-4.2 8.8-8.8 4.2 4.2-8.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Not sure yet? <small>Damith will suggest a route</small></em></span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>What would you love to do?</legend>
-          <!-- Keep these the same as the Activities cards: same names, same order -->
-          <div class="pick-tiles is-long" id="pick-acts">
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Whale watching"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 28c0-6 6-10 14-10 9 0 15 5 17 10l6-6v12l-6-3c-3 6-9 9-17 9C10 40 5 35 5 28zM17 14v-5M17 9c-1.5-2-3.5-2-5-1M17 9c1.5-2 3.5-2 5-1M5 45c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="27" r="1.6" fill="currentColor"/></svg><em>Whale watching</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Ayurveda massage"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 38c-5-4-7-10-5-18 4 3 6 9 5 18zM24 38c5-4 7-10 5-18-4 3-6 9-5 18zM24 38c-8 0-14-4-16-10 6 0 12 3 16 10zM24 38c8 0 14-4 16-10-6 0-12 3-16 10zM12 43h24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Ayurveda massage</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Safari jeeps"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 44 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M32 44 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M17 37 L21 18 H28 L30 36 M47 37 L43 18 H36 L34 36" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Safari jeeps</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Train tickets"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 15h34v6a3 3 0 0 0 0 6v6H7v-6a3 3 0 0 0 0-6zM13 21h11M13 27h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16v16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3.5"/></svg><em>Train tickets</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Cooking class"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 23h28v11a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6zM6 23h36M18 9c-2 2.5 2 4 0 7M24 9c-2 2.5 2 4 0 7M30 9c-2 2.5 2 4 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Cooking class</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Local food stops"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25h34a17 15 0 0 1-34 0zM13 25c1-6 6-9 11-9s10 3 11 9M18 41h12M30 10l-6 8M36 12l-9 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Local food stops</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Surf lessons"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39c-5-5 1-17 11-25 7-5 13-6 13-6s1 6-4 13c-8 10-15 23-20 18zM15 37l20-25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 44c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Surf lessons</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Tea factory visit"><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 41V25l10 6v-6l10 6v-6l8 5V9h6v32zM4 41h40M12 35h4M20 35h4M28 35h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Tea factory visit</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Elephant gathering"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14 C24 14 20 20 20 28 C20 34 24 38 28 40 V50 C28 55 34 56 36 52 M32 14 C40 14 44 20 44 28 C44 34 40 38 36 40 V50 M20 24 C10 18 4 26 8 36 C11 42 18 40 21 34 M44 24 C54 18 60 26 56 36 C53 42 46 40 43 34 M27 28 h.5 M37 28 h.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Elephant gathering</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="White water rafting"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40 H56 C54 46 48 48 32 48 C16 48 10 46 8 40 Z M22 40 L32 16 M29 20 L36 24 M4 56 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>White water rafting</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Village tour"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 L26 14 L44 30 M12 28 V50 H40 V28 M22 50 V38 H30 V50 M50 50 V24 M50 24 C44 20 40 22 38 26 M50 24 C56 20 60 22 62 26 M50 24 C48 16 44 14 40 14 M50 24 C52 16 56 14 60 14 M4 54 H62" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Village tour</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Galle Fort walk"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 56 L29 20 H39 L41 56 Z M25 20 H43 M30 20 V12 H38 V20 M34 12 V8 M29 32 H39 M28 44 H40 M12 56 H56 M44 14 L54 10 M44 20 H56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Galle Fort walk</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Kandyan dance show"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 22 H46 V46 H18 Z M18 22 C18 18 46 18 46 22 M18 46 C18 50 46 50 46 46 M18 30 L46 38 M18 38 L46 30 M10 12 L22 24 M54 12 L42 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Kandyan dance show</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Elephant sanctuary"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46 V30 C8 22 14 18 22 18 H34 C42 18 48 23 48 31 V36 C48 40 51 42 55 42 M16 46 V38 M40 46 V38 M34 22 C29 25 29 32 34 35 M42 27 h.5 M6 52 H60 M26 10 c-1.5 -2.5 -5 -1 -3.5 1.5 l3.5 3.5 3.5 -3.5 c1.5 -2.5 -2 -4 -3.5 -1.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Elephant sanctuary</em></span></label>
-            <label class="chip"><input type="checkbox" switch role="checkbox" name="extra" value="Turtle hatchery"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 40 C14 28 22 22 32 22 C42 22 50 28 50 40 Z M50 35 C54 33 58 34 58 37 C58 40 54 41 50 40 M18 40 L13 46 M44 40 L49 46 M22 31 L32 27 L42 31 M27 40 V32 M37 40 V32 M4 54 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Turtle hatchery</em></span></label>
-          </div>
-          <button type="button" class="pick-more" aria-controls="pick-acts" aria-expanded="false" hidden>Show more activities</button>
-        </fieldset>
-        <div class="my-trip" id="my-trip" aria-live="polite">
-          <h4>Your trip so far</h4>
-          <ul id="my-trip-list"></ul>
-          <p id="my-trip-empty">Nothing picked yet. That's fine, Damith can suggest a route.</p>
-        </div>
-        <div>
           <label for="notes">Anything else <span class="opt">(optional)</span></label>
-          <textarea id="notes" name="notes" placeholder="Flight times, hotels, special occasions, anything you want Damith to know"></textarea>
-        </div>
-        <div class="send-row">
-          <a class="btn btn-maroon" id="send-wa" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Send my trip to Damith <span class="sr">on WhatsApp (opens in a new tab)</span></a>
-          <a class="btn btn-line" id="send-mail" data-email-link href="#contact">Send by email</a>
+          <textarea id="notes" name="notes" rows="2" placeholder="Flight times, hotels, special occasions"></textarea>
+          <div class="send-row">
+            <a class="btn btn-maroon" id="send-wa" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Send my trip to Damith <span class="sr">on WhatsApp (opens in a new tab)</span></a>
+            <a class="btn btn-line" id="send-mail" data-email-link href="#contact">Send by email</a>
+          </div>
+        </fieldset>
+
+        <div class="step-nav" hidden>
+          <button type="button" class="step-back">Back</button>
+          <button type="button" class="btn btn-maroon step-next">Next</button>
         </div>
       </form>
     </div>
@@ -1887,20 +1953,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     document.querySelectorAll("a.ta-link").forEach(function(a){ a.href = TRIPADVISOR_URL; });
     document.querySelectorAll("a.ta-write").forEach(function(a){ a.href = TRIPADVISOR_WRITE_URL || TRIPADVISOR_URL; });
   } else { root.classList.add("ta-hidden"); }
-  /* Trip form: on phones show the first 6 activities, the rest behind a button */
-  (function(){
-    var tiles = document.getElementById("pick-acts"), more = document.querySelector(".pick-more");
-    if (!tiles || !more) return;
-    var extra = tiles.querySelectorAll(".chip").length - 6;
-    if (extra <= 0) return;
-    more.hidden = false;
-    more.textContent = "Show " + extra + " more activities";
-    more.addEventListener("click", function(){
-      var open = tiles.classList.toggle("open");
-      more.setAttribute("aria-expanded", open ? "true" : "false");
-      more.textContent = open ? "Show fewer" : "Show " + extra + " more activities";
-    });
-  })();
   /* Places to see. Phones: the posters stick and fold over each other as you scroll. Desktop: the section pins and scrolling down deals the posters
      like a stack of cards, settling on one place per stop; they also slide sideways by mouse drag, trackpad or arrows. Either way it stays in step with the map pins. */
   (function(){
@@ -2408,7 +2460,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var nav = document.getElementById("nav-bar");
   document.addEventListener("touchstart", function(){}, { passive: true }); /* lets iPhone show the press state */
   /* Presses start where you touch: record the finger position so the squish and glow grow from that point */
-  var PRESSABLE = ".chip, .btn, .gallery-tabs button, .wa-float, .acts-arrows button, .menu-btn";
+  var PRESSABLE = ".chip, .btn, .gallery-tabs button, .pick-more, .step-back, .step-tabs button, .wa-float, .acts-arrows button, .menu-btn";
   document.addEventListener("pointerdown", function(e){
     var el = e.target.closest && e.target.closest(PRESSABLE);
     if (!el) return;
@@ -2419,12 +2471,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     el.style.setProperty("--py", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
   }, { passive: true, capture: true });
   var floatBtn = document.querySelector(".wa-float");
-  /* Scroll-aware floating button: the trip form has its own send button, so get out of its way */
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function(es){
-      floatBtn.classList.toggle("away", es[0].isIntersecting);
-    }, { rootMargin: "0px 0px -10% 0px" }).observe(document.getElementById("trip-form"));
-  }
   var hero = document.querySelector(".hero");
   var heroH = hero.offsetHeight;
   window.addEventListener("resize", function(){ heroH = hero.offsetHeight; }, { passive: true });
@@ -2689,9 +2735,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     {id:"jaffna", n:"Jaffna", r:"Jaffna and the north", x:20.9, y:8.2, d:"Temples, island hopping and famous crab curry."},
     {id:"trinco", n:"Trincomalee", r:"East coast", x:67.2, y:33.7, d:"Nilaveli beach and snorkelling at Pigeon Island."},
     {id:"wilpattu", n:"Wilpattu", r:"Safaris", x:20.5, y:36.5, d:"Leopards and sloth bears, with fewer jeeps."},
-    {id:"anuradhapura", n:"Anuradhapura", r:"Cultural Triangle", x:35.7, y:39.8, d:"Giant stupas and the sacred Bodhi tree."},
-    {id:"sigiriya", n:"Sigiriya", r:"Cultural Triangle", x:49.3, y:48, loop:true, d:"Lion Rock, Dambulla caves and sunrise at Pidurangala."},
-    {id:"polonnaruwa", n:"Polonnaruwa", r:"Cultural Triangle", x:58.4, y:48.5, d:"Ancient ruins by bike and Minneriya elephants."},
+    {id:"anuradhapura", n:"Anuradhapura", r:"North central", x:35.7, y:39.8, d:"Giant stupas and the sacred Bodhi tree."},
+    {id:"sigiriya", n:"Sigiriya", r:"Central Sri Lanka", x:49.3, y:48, loop:true, d:"Lion Rock, Dambulla caves and sunrise at Pidurangala."},
+    {id:"polonnaruwa", n:"Polonnaruwa", r:"North central", x:58.4, y:48.5, d:"Ancient ruins by bike and Minneriya elephants."},
     {id:"pasikudah", n:"Pasikudah", r:"East coast", x:79.7, y:48.7, d:"Calm, shallow bay. Great for families."},
     {id:"kandy", n:"Kandy", r:"Kandy and tea country", x:44.8, y:63.7, loop:true, d:"Temple of the Tooth, the lake and botanical gardens."},
     {id:"airport", n:"Colombo airport (Katunayake)", r:"Airport transfer only", x:16, y:66.5, loop:true, d:"Pickups at any hour. The airport is near Negombo, north of Colombo."},
@@ -2705,7 +2751,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     {id:"yala", n:"Yala", r:"Safaris", x:73.6, y:85.2, d:"Leopards, elephants and early morning safaris."},
     {id:"galle", n:"Galle and Unawatuna", r:"South and west coast", x:28.9, y:93.2, d:"The old Dutch fort and Unawatuna beach."},
     {id:"tangalle", n:"Tangalle", r:"South and west coast", x:50.9, y:93.4, d:"Quiet beaches and turtle watching."},
-    {id:"mirissa", n:"Mirissa and Weligama", r:"South and west coast", also:"Whale watching", x:37.6, y:94.6, loop:true, d:"Surfing and whale watching, November to April."}
+    {id:"mirissa", n:"Mirissa and Weligama", r:"South and west coast", x:37.6, y:94.6, loop:true, d:"Surfing and whale watching, November to April."}
   ];
 
   var map = document.getElementById("map");
@@ -2778,7 +2824,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   }
   var current = places.filter(function(p){ return p.id === "jaffna"; })[0];
   var toast = document.getElementById("trip-toast"), toastText = document.getElementById("trip-toast-text"), toastTimer = 0;
-  function boxesFor(p){ return [p.r, p.also].filter(Boolean).map(function(v){ if (v === "Safaris") v = "Safari jeeps"; return document.querySelector('.chip input[value="' + v + '"]'); }).filter(Boolean); }
+  function boxesFor(p){ var b = document.querySelector('.chip input[value="' + (p.id === "airport" ? "Airport transfer only" : p.n) + '"]'); return b ? [b] : []; }
   function placeById(id){ return places.filter(function(p){ return p.id === id; })[0]; }
   function pinFor(p){ return pins[places.indexOf(p)]; }
   function syncFeat(){
@@ -2830,8 +2876,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   // Start the map on the poster that is showing
   (function(){ var t = document.querySelector(".feat-track"), p = t && placeById(t.getAttribute("data-current")); if (p) show(p, pinFor(p)); })();
   document.getElementById("trip-toast-link").addEventListener("click", function(e){
-    e.preventDefault(); toast.classList.remove("show"); goTo("#contact");
-    setTimeout(function(){ document.getElementById("name").focus({preventScroll:true}); }, reduce ? 0 : 700);
+    e.preventDefault(); toast.classList.remove("show"); toStep(steps.length - 1, true); goTo("#trip-form");
   });
 
   // Trip form: a real link that updates as you type
@@ -2847,7 +2892,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       if (!isNaN(dt)) lines.push("Arrival: " + dt.toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"}));
     }
     if (form.days.value) lines.push("Days: " + form.days.value);
-    lines.push("Travellers: " + form.people.value);
+    lines.push("Travellers: " + form.people.value.replace(/^(3 to 4|5 or more)$/, "$1 people"));
     var pl = picked("place"), ex = picked("extra");
     if (pl.length) lines.push("Places: " + pl.join(", "));
     if (ex.length) lines.push("Activities: " + ex.join(", "));
@@ -2855,14 +2900,72 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     return lines.join("\n");
   }
   var sendMail = document.getElementById("send-mail");
-  var tripList = document.getElementById("my-trip-list"), tripEmpty = document.getElementById("my-trip-empty");
+  var tripList = document.getElementById("my-trip-list"), tripBox = document.getElementById("my-trip");
   function showTrip(){
     var all = picked("place").map(function(v){ return /^Not sure/.test(v) ? "Damith suggests a route" : v; })
       .concat(picked("extra"));
+    if (form.days.value) all.unshift(form.days.value + (form.days.value === "1" ? " day" : " days"));
+    all.unshift(form.people.value.replace(/^(3 to 4|5 or more)$/, "$1 people"));
     tripList.textContent = "";
-    all.forEach(function(v){ var li = document.createElement("li"); li.textContent = v; tripList.appendChild(li); });
-    tripEmpty.hidden = all.length > 0;
+    all.forEach(function(v, k){ var li = document.createElement("li"); li.textContent = v; li.style.setProperty("--i", k); tripList.appendChild(li); });
+    tripBox.hidden = false; stepLabels();
   }
+  /* One question at a time. Without JavaScript the whole form simply shows */
+  var steps = [].slice.call(form.querySelectorAll(".step")), tabs4 = [].slice.call(form.querySelectorAll(".step-tabs button"));
+  var stepNav = form.querySelector(".step-nav"), back = form.querySelector(".step-back"), nextStep = form.querySelector(".step-next"), stepAt = 0;
+  function stepLabels(){
+    var n = stepAt === 0 ? (form.arrive.value || form.days.value ? 1 : 0) : steps[stepAt].querySelectorAll("input:checked").length;
+    nextStep.textContent = n ? "Next" : "Skip";
+    [1, 2].forEach(function(k){ // how many are picked, next to the step's name
+      var c = steps[k].querySelectorAll("input:checked").length, b = tabs4[k].querySelector("b");
+      if (!c) { if (b) b.remove(); return; }
+      if (!b) { b = document.createElement("b"); tabs4[k].appendChild(b); }
+      if (b.textContent !== String(c)) { b.textContent = c; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+    });
+  }
+  function stepOk(){ // the date and days are checked before moving on
+    if (stepAt !== 0) return true;
+    var bad = checks.filter(function(c){ var b = steps[0].contains(c.el) && c.bad(); if (steps[0].contains(c.el)) mark(c, b); return b; })[0];
+    if (bad) { shake(bad.el); bad.el.focus(); }
+    return !bad;
+  }
+  function grow(from){ // the card changes height smoothly instead of jumping
+    var to = form.offsetHeight;
+    if (reduce || !form.animate || Math.abs(to - from) < 4) return;
+    form.animate([{ height: from + "px", overflow: "clip" }, { height: to + "px", overflow: "clip" }], { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
+  }
+  function buzz(ms){ if (typeof navigator.vibrate === "function") try { navigator.vibrate(ms); } catch (err) {} }
+  function toStep(i, quiet){
+    var was = stepAt, tall = form.offsetHeight;
+    stepAt = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach(function(st, k){
+      st.hidden = k !== stepAt; st.classList.remove("in-next", "in-back");
+      if (k === stepAt && !quiet && was !== stepAt) st.classList.add(stepAt > was ? "in-next" : "in-back");
+    });
+    tabs4.forEach(function(t, k){ t.classList.toggle("done", k < stepAt); if (k === stepAt) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current"); });
+    back.style.visibility = stepAt ? "" : "hidden"; nextStep.hidden = stepAt === steps.length - 1;
+    stepLabels();
+    if (quiet) return;
+    var top = form.getBoundingClientRect().top;
+    if (top < 70 || top > window.innerHeight * .5) window.scrollTo({ top: window.pageYOffset + top - 80, behavior: "instant" });
+    steps[stepAt].querySelector("legend").focus({ preventScroll: true });
+    grow(tall);
+  }
+  tabs4.forEach(function(t, k){ t.addEventListener("click", function(){ if (k <= stepAt || stepOk()) toStep(k); }); });
+  back.addEventListener("click", function(){ toStep(stepAt - 1); });
+  nextStep.addEventListener("click", function(){ if (stepOk()) { buzz(10); toStep(stepAt + 1); } });
+  [].forEach.call(form.querySelectorAll(".pick-more"), function(b){
+    var box = document.getElementById(b.getAttribute("aria-controls")), n = box.children.length, all = "Show all " + n + " " + b.getAttribute("data-all");
+    b.hidden = false; b.textContent = all; box.classList.add("short");
+    b.addEventListener("click", function(){
+      var tall = form.offsetHeight, seen = [].filter.call(box.children, function(c){ return c.offsetHeight; }), open = !box.classList.toggle("short"), k = 0;
+      [].forEach.call(box.children, function(c){ c.classList.remove("fresh"); if (open && seen.indexOf(c) < 0) { c.style.setProperty("--i", k++); c.classList.add("fresh"); } });
+      grow(tall);
+      if (!open && b.getBoundingClientRect().top < 80) window.scrollTo({ top: window.pageYOffset + form.getBoundingClientRect().top - 80, behavior: "instant" });
+      b.setAttribute("aria-expanded", open); b.textContent = open ? "Show fewer" : all;
+    });
+  });
+  form.querySelector(".step-tabs").hidden = stepNav.hidden = false; form.classList.add("stepped");
   function updateSend(){
     showTrip();
     if (typeof syncAdd === "function") syncAdd();
@@ -2888,7 +2991,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   function validate(){
     var first = null;
     checks.forEach(function(c){ var bad = c.bad(); mark(c, bad); if (bad) shake(c.el); if (bad && !first) first = c.el; });
-    if (first) first.focus();
+    if (first) { steps.forEach(function(st, k){ if (st.contains(first) && k !== stepAt) toStep(k); }); first.focus(); }
     return !first;
   }
   function recheck(e){ checks.forEach(function(c){ if (c.el === e.target && c.el.hasAttribute("aria-invalid")) mark(c, c.bad()); }); }
@@ -2902,6 +3005,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     if (!canBuzz || !e.isTrusted || !t.closest || !t.closest(".chip")) return;
     try { navigator.vibrate(t.checked ? 18 : 11); } catch (err) {}  /* one smooth buzz; pulsed patterns felt like a double tap on Samsung */
   });
+  toStep(0, true);
   updateSend();
   var sentTimer = null, sendHTML = send.innerHTML;
   send.addEventListener("click", function(e){
@@ -2971,7 +3075,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     a.addEventListener("click", function(e){ if (!EMAIL) return; e.preventDefault(); openSheet(helloBody); });
   });
   sendMail.addEventListener("click", function(e){ if (!EMAIL) return; e.preventDefault(); updateSend(); if (validate()) openSheet(message()); });
-  form.addEventListener("submit", function(e){ e.preventDefault(); updateSend(); send.click(); });
+  form.addEventListener("submit", function(e){ e.preventDefault(); updateSend(); if (stepAt < steps.length - 1) nextStep.click(); else send.click(); });
 })();
 </script>
 <script>
