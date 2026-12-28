@@ -559,7 +559,7 @@ form.stepped{gap:1.3rem}
 .step input:not([type="checkbox"]):hover,.step select:hover,.step textarea:hover{border-color:var(--maroon)}
 .step select{-webkit-appearance:none;appearance:none;padding-right:2.6rem;cursor:pointer;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238D153A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center/20px}
 .pick-more.pick-more[hidden],.step-nav .step-next[hidden],.step[hidden],.step-tabs[hidden],.step-nav[hidden],.my-trip[hidden]{display:none}
-.step legend{font-size:1.55rem;line-height:1.1;margin-bottom:.35rem;outline:none}
+.step legend{text-wrap:balance;font-size:1.55rem;line-height:1.1;margin-bottom:.35rem;outline:none}
 .step > input,.step > textarea,.step .row{margin-bottom:1rem}
 .row.is-pair{grid-template-columns:1fr 1fr}
 .step .my-trip{margin:.5rem 0 1.1rem}
@@ -568,10 +568,9 @@ form.stepped{gap:1.3rem}
 .step-tabs button{position:relative;width:100%;min-height:62px;padding:.4rem .1rem .45rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;border:2px solid var(--maroon);border-radius:var(--r-md);background:var(--white);box-shadow:0 3px 0 rgba(141,21,58,.28);color:var(--maroon);font:700 .84rem/1.1 var(--body);cursor:pointer}
 .step-tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .step-tabs button.done{background:var(--gold)}
-.step-tabs button[aria-current]{background:var(--maroon);color:var(--gold);box-shadow:none;transform:translateY(3px)}
+.step-tabs button[aria-current]{background:var(--maroon);color:var(--gold);box-shadow:0 3px 0 #5E0C26}
 .step-tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .step-tabs b{position:absolute;top:-9px;right:-5px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:99px;border:2px solid var(--white);background:#1F8A4C;color:var(--white);font-size:.75rem;font-weight:700;line-height:1}
-@media (max-width:760px){.step-nav{padding-right:3.1rem}.step-nav .btn:not([hidden]){min-width:8rem}} /* keeps Next clear of the WhatsApp button */
 /* Soft: boxes glow gently when you tap in, photos fade in once they have arrived */
 .step label{transition:color .3s ease}
 .step input:not([type="checkbox"]),.step select,.step textarea{transition:border-color .35s ease,box-shadow .45s var(--quint),background-color .35s ease}
@@ -608,8 +607,22 @@ form.stepped{gap:1.3rem}
 @keyframes step-back{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes pick-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes chip-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.step-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.step-nav .btn:not([hidden]){min-width:9rem;min-height:52px}
+/* Every button in the form shares the same edges, height and corners */
+.step-nav{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.step-nav.one{grid-template-columns:1fr}
+.step-nav > *{width:100%;box-sizing:border-box;margin:0}
+.step-nav > button,.step-nav > .btn,.step .send-row .btn{min-height:56px;padding:.4rem .5rem;border-radius:var(--r-md);font-size:1.25rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.step-nav .btn.btn,.step .send-row .btn.btn{border:2px solid var(--maroon);box-shadow:0 3px 0 #5E0C26}
+.step-nav .btn.btn:hover,.step .send-row .btn.btn:hover{transform:none}
+.step-back{box-shadow:0 3px 0 rgba(141,21,58,.28)}
+.step .send-row{display:grid;gap:.7rem}
+.send-note{margin:0;text-align:center;font-size:.92rem;line-height:1.4;color:#6B4A52}
+.has-email p.send-note[data-email-link]{display:flex !important;align-items:center;justify-content:center;gap:.4rem;margin:-.5rem 0 -.6rem}
+.send-note a{display:inline-flex;align-items:center;min-height:44px;color:var(--maroon);font-weight:700;text-underline-offset:4px}
+.step-tabs{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+@media (max-width:380px){.step-tabs button{font-size:.76rem}.step legend{font-size:1.35rem}}
+.step .send-row .btn{width:100%;box-sizing:border-box}
+.step-back[hidden]{display:none !important}
 .step-back{min-height:52px;padding:0 1.2rem;border:2px solid var(--maroon);border-radius:var(--r-sm);background:var(--white);color:var(--maroon);font:400 1.25rem var(--display);text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
 /* Photos to tap */
 .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem .7rem}
@@ -621,12 +634,12 @@ form.stepped{gap:1.3rem}
 .pick:has(input:checked) > span{background:var(--maroon);border-color:var(--maroon);box-shadow:0 0 0 2px var(--maroon)}
 .pick:has(input:checked) em{color:var(--gold)}
 .pick:has(input:checked) > span::after{border-color:var(--gold);background-color:var(--maroon);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23FFBE29' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.pick-more{width:100%;margin-top:1rem;min-height:46px;border-radius:var(--r-sm);border:2px solid var(--maroon);background:transparent;color:var(--maroon);font:700 1rem var(--body);cursor:pointer}
+.pick-more{width:100%;margin-top:1rem;min-height:46px;border-radius:var(--r-md);border:2px solid var(--maroon);background:transparent;color:var(--maroon);font:700 1rem var(--body);cursor:pointer}
 .pick-more{display:flex;align-items:center;justify-content:center;gap:.5rem;box-shadow:0 3px 0 rgba(141,21,58,.28)}
 .pick-more::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .pick-more[aria-expanded="true"]::after{margin-top:5px;transform:rotate(225deg)}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.pill > span{display:flex;align-items:center;min-height:46px;padding:.3rem 1rem;border-radius:var(--r-md);border:2px solid #A97F2C;background:var(--white);box-shadow:0 3px 0 rgba(169,127,44,.35);color:var(--maroon);font-weight:700;font-size:.92rem}
+.pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.6rem;margin-top:.7rem}
+.pill > span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:.3rem 1rem;border-radius:var(--r-md);border:2px solid #A97F2C;background:var(--white);box-shadow:0 3px 0 rgba(169,127,44,.35);color:var(--maroon);font-weight:700;font-size:.92rem}
 .pill em::before{content:"+";margin-right:.45rem;font-weight:700}
 .pill em{font-style:normal}
 .pill:has(input:checked) > span{background:var(--maroon);border-color:var(--maroon);color:var(--white)}
@@ -1788,7 +1801,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
         <fieldset class="step">
           <legend tabindex="-1">When are you coming?</legend>
-          <p class="pick-hint">Not sure yet? Just skip this one.</p>
+          <p class="pick-hint">Not sure yet? Just tap Next.</p>
           <label for="arrive">Arrival date</label>
           <input id="arrive" name="arrive" type="date" aria-describedby="arrive-err">
           <p class="err" id="arrive-err" hidden>That date has already passed.</p>
@@ -1812,7 +1825,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
         <fieldset class="step">
           <legend tabindex="-1">Where would you love to go?</legend>
-          <p class="pick-hint">Tap any you like, or skip and I'll suggest a route.</p>
+          <p class="pick-hint">Tap any you like. Not sure? Just tap Next.</p>
           <!-- Same places as the map and the Places to see cards -->
           <div class="picks" id="pick-places">
             <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Sigiriya"><span><img src="images/pick/sigiriya.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Sigiriya</em></span></label>
@@ -1838,13 +1851,12 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           <button type="button" class="pick-more" aria-controls="pick-places" aria-expanded="false" data-all="places" hidden></button>
           <div class="pills">
             <label class="chip pill"><input type="checkbox" switch role="checkbox" name="place" value="Airport transfer only"><span><em>Just an airport transfer</em></span></label>
-            <label class="chip pill"><input type="checkbox" switch role="checkbox" name="place" value="Not sure yet, please suggest a route"><span><em>Not sure, suggest a route</em></span></label>
           </div>
         </fieldset>
 
         <fieldset class="step">
           <legend tabindex="-1">What would you love to do?</legend>
-          <p class="pick-hint">Tap any you like, or skip.</p>
+          <p class="pick-hint">Tap any you like, or just tap Next.</p>
           <!-- Same activities as the Activities cards -->
           <div class="picks" id="pick-acts">
             <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Whale watching"><span><img src="images/pick/act-whales.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Whale watching</em></span></label>
@@ -1878,8 +1890,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           <label for="notes">Anything else <span class="opt">(optional)</span></label>
           <textarea id="notes" name="notes" rows="2" placeholder="Flight times, hotels, special occasions"></textarea>
           <div class="send-row">
-            <a class="btn btn-maroon" id="send-wa" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Send my trip to Damith <span class="sr">on WhatsApp (opens in a new tab)</span></a>
-            <a class="btn btn-line" id="send-mail" data-email-link href="#contact">Send by email</a>
+            <a class="btn btn-maroon" id="send-wa" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Send on WhatsApp <span class="sr">(opens in a new tab)</span></a>
+            <p class="send-note">Opens WhatsApp with your trip written out. You check it, then press send.</p>
+            <p class="send-note" data-email-link>No WhatsApp? <a id="send-mail" href="#contact">Send by email</a></p>
           </div>
         </fieldset>
 
@@ -2931,8 +2944,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var steps = [].slice.call(form.querySelectorAll(".step")), tabs4 = [].slice.call(form.querySelectorAll(".step-tabs button"));
   var stepNav = form.querySelector(".step-nav"), back = form.querySelector(".step-back"), nextStep = form.querySelector(".step-next"), stepAt = 0;
   function stepLabels(){
-    var n = stepAt === 0 ? (form.arrive.value || form.days.value ? 1 : 0) : steps[stepAt].querySelectorAll("input:checked").length;
-    nextStep.textContent = n ? "Next" : "Skip";
+    // a step turns gold once something is filled in, not just because it was passed
+    tabs4.forEach(function(t, k){ t.classList.toggle("done", k !== stepAt && k < 3 && (k ? !!steps[k].querySelector("input:checked") : !!(form.arrive.value || form.days.value))); });
     [1, 2].forEach(function(k){ // how many are picked, next to the step's name
       var c = steps[k].querySelectorAll("input:checked").length, b = tabs4[k].querySelector("b");
       if (!c) { if (b) b.remove(); return; }
@@ -2960,8 +2973,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       if (k === stepAt && !quiet) loadPics(st, true);
       if (k === stepAt && !quiet && was !== stepAt) st.classList.add(stepAt > was ? "in-next" : "in-back");
     });
-    tabs4.forEach(function(t, k){ t.classList.toggle("done", k < stepAt); if (k === stepAt) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current"); });
-    back.style.visibility = stepAt ? "" : "hidden"; nextStep.hidden = stepAt === steps.length - 1;
+    tabs4.forEach(function(t, k){ if (k === stepAt) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current"); });
+    back.hidden = !stepAt; nextStep.hidden = stepAt === steps.length - 1;
+    stepNav.classList.toggle("one", !stepAt || stepAt === steps.length - 1);
     stepLabels();
     if (quiet) return;
     var top = form.getBoundingClientRect().top;
