@@ -887,21 +887,23 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 @media (max-width:760px){.rev-slide{flex-basis:86%}.rev-track{gap:.9rem}.rev-ta-card .rev-who{flex-wrap:wrap}.rev-ta-card .rev-who>span:nth-child(2){flex:1 1 0;min-width:0}.rev-ta-card .rev-who .ta-more{margin-left:0;flex-basis:100%;min-height:36px}}
 @media (prefers-reduced-motion:reduce){.rev-track{scroll-behavior:auto}.rev-dots i{transition:none}}
 @media (max-width:760px){.rev-card{padding:2.1rem 1.4rem 1.8rem}.rev-q{width:48px;height:40px;right:1.3rem;top:1.3rem}}
-/* How it works: three short lines, no cards */
-.how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem 2.5rem}
-.how-steps li{display:flex;gap:.9rem;align-items:flex-start}
-.how-steps li > span{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--maroon);font-family:var(--display);font-size:1.35rem;line-height:1}
-.how-steps h3{font-size:1.45rem;line-height:1.1;margin:0 0 .2rem;color:var(--white)}
-.how-steps p{margin:0;font-size:1rem;line-height:1.4;color:var(--cream)}
-.how .wrap > h2{margin-bottom:1.5rem}
-.how.how{padding:4rem 0 1.4rem}
+/* How it works: three small cards that stay still */
+.how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.how-steps li{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center;padding:1.3rem 1.4rem;border-radius:var(--r-lg);background:var(--paper);color:var(--maroon)}
+.how-steps li:nth-child(2){background:var(--gold)}
+.how-steps li:nth-child(3){background:var(--white)}
+.how-steps li > span{min-width:2.2rem;font-family:var(--display);font-size:3.6rem;line-height:1;color:transparent;-webkit-text-stroke:2.5px var(--maroon)}
+.how-steps h3{font-size:1.6rem;line-height:1.1;margin:0 0 .2rem;color:var(--maroon)}
+.how-steps p{margin:0;font-size:1rem;line-height:1.4;color:inherit}
+.how .wrap > h2{margin-bottom:1.6rem}
+.how.how{padding:4.5rem 0 1.4rem}
 .how + .contact{margin-top:-1px}
-@media (max-width:760px){
-  .how-steps{grid-template-columns:1fr;gap:1rem}
-  .how-steps h3{font-size:1.3rem}
-  .how-steps p{font-size:.95rem}
-  .how .wrap > h2{margin-bottom:1.1rem}
-  .how.how{padding:3rem 0 1.4rem}
+@media (max-width:899px){
+  .how-steps{grid-template-columns:1fr;gap:.8rem}
+  .how-steps li{padding:1.05rem 1.2rem}
+  .how-steps h3{font-size:1.45rem}
+  .how .wrap > h2{margin-bottom:1.2rem}
+  .how.how{padding:3.4rem 0 1.2rem}
 }
 </style>
 </head>
