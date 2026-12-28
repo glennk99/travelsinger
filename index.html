@@ -559,7 +559,7 @@ form.stepped{gap:1.3rem}
 .step input:not([type="checkbox"]):hover,.step select:hover,.step textarea:hover{border-color:var(--maroon)}
 .step select{-webkit-appearance:none;appearance:none;padding-right:2.6rem;cursor:pointer;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238D153A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center/20px}
 .pick-more.pick-more[hidden],.step-nav .step-next[hidden],.step[hidden],.step-tabs[hidden],.step-nav[hidden],.my-trip[hidden]{display:none}
-.step legend{text-wrap:balance;font-size:1.55rem;line-height:1.1;margin-bottom:.35rem;outline:none}
+.step legend{text-wrap:balance;font-size:1.55rem;line-height:1.1;margin-bottom:.9rem;outline:none}
 .step > input,.step > textarea,.step .row{margin-bottom:1rem}
 .row.is-pair{grid-template-columns:1fr 1fr}
 .step .my-trip{margin:.5rem 0 1.1rem}
@@ -609,7 +609,7 @@ form.stepped{gap:1.3rem}
 .step-back{box-shadow:0 3px 0 rgba(141,21,58,.28)}
 .step .send-row{display:grid;gap:.7rem}
 .send-note{margin:0;text-align:center;font-size:.92rem;line-height:1.4;color:#6B4A52}
-.has-email p.send-note[data-email-link]{display:flex !important;align-items:center;justify-content:center;gap:.4rem;margin:-.5rem 0 -.6rem}
+.has-email p.send-note[data-email-link]{display:flex !important;align-items:center;justify-content:center;gap:.4rem;margin:-.2rem 0 -.7rem}
 .send-note a{display:inline-flex;align-items:center;min-height:44px;color:var(--maroon);font-weight:700;text-underline-offset:4px}
 .step-tabs{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 @media (max-width:380px){.step-tabs button{font-size:.76rem}.step legend{font-size:1.35rem}}
@@ -1822,7 +1822,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
         <fieldset class="step">
           <legend tabindex="-1">When are you coming?</legend>
-          <p class="pick-hint">Not sure yet? Leave it blank.</p>
           <label for="arrive">Arrival date</label>
           <input id="arrive" name="arrive" type="date" aria-describedby="arrive-err">
           <p class="err" id="arrive-err" hidden>That date has already passed.</p>
@@ -1846,7 +1845,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
         <fieldset class="step">
           <legend tabindex="-1">Where would you love to go?</legend>
-          <p class="pick-hint">Choose any you like.</p>
           <!-- Same places as the map and the Places to see cards -->
           <div class="picks" id="pick-places">
             <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Sigiriya"><span><img src="images/pick/sigiriya.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Sigiriya</em></span></label>
@@ -1877,7 +1875,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
         <fieldset class="step">
           <legend tabindex="-1">What would you love to do?</legend>
-          <p class="pick-hint">Choose any you like.</p>
           <!-- Same activities as the Activities cards -->
           <div class="picks" id="pick-acts">
             <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Whale watching"><span><img src="images/pick/act-whales.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Whale watching</em></span></label>
@@ -1905,15 +1902,14 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <h4>Your trip so far</h4>
             <ul id="my-trip-list"></ul>
           </div>
-          <label for="name">Your name <span class="req">(required)</span></label>
+          <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" required aria-describedby="name-err">
           <p class="err" id="name-err" hidden>Please add your name so Damith knows who's asking.</p>
-          <label for="notes">Anything else <span class="opt">(optional)</span></label>
+          <label for="notes">Anything else</label>
           <textarea id="notes" name="notes" rows="2" placeholder="Flight times, hotels, special occasions"></textarea>
           <div class="send-row">
             <a class="btn btn-maroon" id="send-wa" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Send on WhatsApp <span class="sr">(opens in a new tab)</span></a>
-            <p class="send-note">Opens WhatsApp with your trip written out. You check it, then press send.</p>
-            <p class="send-note" data-email-link>No WhatsApp? <a id="send-mail" href="#contact">Send by email</a></p>
+            <p class="send-note" data-email-link><a id="send-mail" href="#contact">Send by email</a></p>
           </div>
         </fieldset>
 
