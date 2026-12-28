@@ -425,17 +425,9 @@ section{scroll-margin-top:76px}
 .how{position:relative;isolation:isolate;overflow:clip visible;padding:7rem 0 5rem}
 .how::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--maroon)}
 .how h2{margin-bottom:3rem;color:var(--gold)}
-.stack{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem}
-.stack-card{position:sticky;top:110px;min-height:30vh;border-radius:var(--r-lg);padding:clamp(1.5rem,3vw,2.5rem);display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;transform-origin:50% 0;will-change:transform;box-shadow:0 -10px 40px rgba(0,0,0,.22)}
 .dim{position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;pointer-events:none;will-change:opacity;z-index:4}
 .feat .dim{background:var(--ink)}
 .feat.stack .dim{display:none}
-.stack-card:nth-child(1){background:var(--paper);color:var(--maroon)}
-.stack-card:nth-child(2){background:var(--gold);color:var(--maroon);top:130px}
-.stack-card:nth-child(3){background:var(--white);color:var(--maroon);top:150px}
-.stack-card .n{font-family:var(--display);font-size:clamp(5rem,10vw,9rem);line-height:.8;color:transparent;-webkit-text-stroke:3px var(--maroon)}
-.stack-card h3{font-size:clamp(2rem,3.8vw,3.2rem);margin-bottom:.6rem}
-.stack-card p{font-size:clamp(1.05rem,1.6vw,1.25rem);margin:0;max-width:40ch}
 
 /* Gallery: filter tabs, a short preview, and a full-screen photo viewer */
 .gallery{padding:6.5rem 0;background:var(--white)}
@@ -670,9 +662,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .place-card .tag{font-size:.88rem;margin:.1rem 0 .3rem}
   .place-card p{font-size:.93rem;line-height:1.4;margin-bottom:.55rem}
   .place-card .btn{min-height:44px;padding:.35rem 1rem;font-size:1rem;margin-top:0}
-  .stack-card{grid-template-columns:1fr;gap:.5rem;min-height:0;top:90px}
-  .stack-card:nth-child(2){top:104px}
-  .stack-card:nth-child(3){top:118px}
   .row{grid-template-columns:1fr}
   form{padding:1.5rem}
   footer{padding:2.5rem 0 5.5rem}
@@ -685,7 +674,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   *,*::before,*::after{transition:none !important}
   .feat-hint i{animation:none !important}
   .hero h1 .line > span,.hero .sub,.hero-ctas,.sun,.place-card.swap,.scroll-cue::after{animation:none !important}
-  .glide,.band .row,.stack-card,.photo .scene-img,.hero-copy,.layer,.tilt-sun{transform:none !important;opacity:1 !important}
+  .glide,.band .row,.photo .scene-img,.hero-copy,.layer,.tilt-sun{transform:none !important;opacity:1 !important}
   .js .map-wrap:not(.in) .pin{transform:none}
   .scroll-cue{display:none}
 }
@@ -898,6 +887,22 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 @media (max-width:760px){.rev-slide{flex-basis:86%}.rev-track{gap:.9rem}.rev-ta-card .rev-who{flex-wrap:wrap}.rev-ta-card .rev-who>span:nth-child(2){flex:1 1 0;min-width:0}.rev-ta-card .rev-who .ta-more{margin-left:0;flex-basis:100%;min-height:36px}}
 @media (prefers-reduced-motion:reduce){.rev-track{scroll-behavior:auto}.rev-dots i{transition:none}}
 @media (max-width:760px){.rev-card{padding:2.1rem 1.4rem 1.8rem}.rev-q{width:48px;height:40px;right:1.3rem;top:1.3rem}}
+/* How it works: three short lines, no cards */
+.how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem 2.5rem}
+.how-steps li{display:flex;gap:.9rem;align-items:flex-start}
+.how-steps li > span{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--maroon);font-family:var(--display);font-size:1.35rem;line-height:1}
+.how-steps h3{font-size:1.45rem;line-height:1.1;margin:0 0 .2rem;color:var(--white)}
+.how-steps p{margin:0;font-size:1rem;line-height:1.4;color:var(--cream)}
+.how .wrap > h2{margin-bottom:1.5rem}
+.how.how{padding:4rem 0 1.4rem}
+.how + .contact{margin-top:-1px}
+@media (max-width:760px){
+  .how-steps{grid-template-columns:1fr;gap:1rem}
+  .how-steps h3{font-size:1.3rem}
+  .how-steps p{font-size:.95rem}
+  .how .wrap > h2{margin-bottom:1.1rem}
+  .how.how{padding:3rem 0 1.4rem}
+}
 </style>
 </head>
 <body>
@@ -1696,10 +1701,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   <section class="how" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <h2 class="glide" id="how-h">How it works</h2>
-      <ol class="stack" id="stack">
-        <li class="stack-card"><span class="n" aria-hidden="true">1</span><div><h3>Send a message</h3><p>Your dates, how many of you, and what you'd like to see.</p></div></li>
-        <li class="stack-card"><span class="n" aria-hidden="true">2</span><div><h3>Get your plan</h3><p>I'll send a day-by-day route and one clear price.</p></div></li>
-        <li class="stack-card"><span class="n" aria-hidden="true">3</span><div><h3>Enjoy the ride</h3><p>I'll meet you at the airport and take care of the driving.</p></div></li>
+      <ol class="how-steps">
+        <li><span aria-hidden="true">1</span><div><h3>Send a message</h3><p>Your dates, how many of you, and what you'd like to see.</p></div></li>
+        <li><span aria-hidden="true">2</span><div><h3>Get your plan</h3><p>I'll send a day-by-day route and one clear price.</p></div></li>
+        <li><span aria-hidden="true">3</span><div><h3>Enjoy the ride</h3><p>I'll meet you at the airport and take care of the driving.</p></div></li>
       </ol>
     </div>
   </section>
