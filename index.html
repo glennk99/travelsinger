@@ -3015,12 +3015,14 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var FAN = [[0, 0, 0, 1], [22, 2, 3, .97], [40, 6, 6.5, .94], [40, 6, 6.5, .9]]; // x, y, tilt, size at each depth
   var STEP = 165;                                  // px of page scroll per ticket
   var acts = document.getElementById('activities'), roll = false, speed = 0, goal = 0, off = 0, stiff = 130, damp = 22, clock = 0, idle = 0, held = false, way = 1;
+  // The deck is a loop: pos and target count on past the last card, lap() says which card that is
+  function lap(i) { return ((i % n) + n) % n; }
   function unit(v) { return Math.max(0, Math.min(1, v)); }
   function throwDist() { return (window.innerWidth + track.offsetWidth) / 2 + 60; }
   function paint() {
     var far = throwDist();
     cards.forEach(function (c, i) {
-      var d = i - pos, st = c.style, v;
+      var d = lap(i - pos + 1) - 1, st = c.style, v;
       if (d <= -1 || d >= 3) { st.visibility = 'hidden'; }
       else {
         if (d < 0) v = reduce ? [d * far, 0, 0, 1] : [d * far, d * d * 26, d * 12, 1 + d * .05];
@@ -3040,7 +3042,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         st.setProperty('--w1', unit((1 - d) * 4).toFixed(2));
         st.setProperty('--w2', unit((.85 - d) * 3).toFixed(2));
       }
-      st.zIndex = n - i;
+      st.zIndex = Math.round((n - d) * 10);
     });
   }
   // One spring moves the deck. The goal can change at any moment (finger, page scroll, arrows) and the
@@ -3061,11 +3063,12 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   function sync() {
     var y = -acts.getBoundingClientRect().top;
     if (!roll || y < 0 || y > n * STEP) { off = target - Math.round(along()); return; }
-    off = 0; window.actsSync = performance.now();
-    window.scrollTo({ top: window.pageYOffset + (target + .2) * STEP - y, behavior: 'instant' });
+    var at = Math.max(0, Math.min(n - 1, target - off)); off = target - at;   // looping round never sends the page back to the start
+    window.actsSync = performance.now();
+    window.scrollTo({ top: window.pageYOffset + (at + .2) * STEP - y, behavior: 'instant' });
   }
   function deal(i, push) {
-    target = Math.max(0, Math.min(n - 1, i)); touched = true; clearTimeout(idle);
+    target = i; touched = true; clearTimeout(idle);
     glide(target, push); update(); if (roll) sync();
   }
   // Where the page scroll puts the deck: each card rests for a moment, then moves with the finger
@@ -3078,8 +3081,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   }
   function onPage() {
     if (!roll || drag || performance.now() - (window.actsSync || -1e4) < 60) return;
-    var a = along(); if (a === 0 || a === n - 1) off = 0;
-    var to = Math.max(0, Math.min(n - 1, a + off));
+    var to = along() + off;
     if (to === goal && !idle) return;
     touched = true; if (Math.abs(to - goal) > .01) way = to > goal ? 1 : -1;
     glide(to, undefined, [170, 26]);
@@ -3091,7 +3093,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     clearTimeout(idle);
     idle = setTimeout(function () {
       idle = 0; if (held || drag || !roll || Math.abs(goal - Math.round(goal)) < .01) return;
-      target = Math.max(0, Math.min(n - 1, way > 0 ? Math.ceil(goal - .12) : Math.floor(goal + .12)));
+      target = way > 0 ? Math.ceil(goal - .12) : Math.floor(goal + .12);
       glide(target); update(); sync();
     }, 130);
   }
@@ -3135,15 +3137,13 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     if (dt > 0) { drag.v = .6 * (e.clientX - drag.lx) / dt + .4 * drag.v; drag.lx = e.clientX; drag.lt = e.timeStamp; }
     var p = drag.from - dx / throwDist();
     p = Math.max(drag.home - 1, Math.min(drag.home + 1, p));
-    if (p < 0) p *= .25;                          // first and last ticket pull back
-    if (p > n - 1) p = n - 1 + (p - n + 1) * .25;
     pos = p; paint();
   }, { passive: true });
   function drop(e) {
     if (!drag || e.pointerId !== drag.id) return;
     var g = drag, dx = e.clientX - g.x; drag = null;
     if (e.type === 'pointercancel') { glide(target); return; }
-    if (!g.moved) { if (g.card && cards.indexOf(g.card) > target) deal(target + 1); else glide(target); return; }
+    if (!g.moved) { if (g.card && cards.indexOf(g.card) !== lap(target)) deal(target + 1); else glide(target); return; }
     var v = e.timeStamp - g.lt > 90 ? 0 : g.v, dir = 0;
     if (v < -.35 || (dx < -60 && v < .2)) dir = 1;
     else if (v > .35 || (dx > 60 && v > -.2)) dir = -1;
@@ -3167,11 +3167,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     return atEnd ? n - 1 : best;
   }
   function update() {
-    var c = current();
+    var c = deck ? lap(target) : current();
     dotEls.forEach(function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); });
     count.textContent = (c + 1) + ' / ' + n;
-    prev.disabled = c === 0;
-    var atEnd = deck ? c === n - 1 : vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 4;
+    prev.disabled = !deck && c === 0;
+    var atEnd = !deck && vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 4;
     if (deck) cards.forEach(function (el, i) { el.setAttribute('aria-hidden', i === c ? 'false' : 'true'); });
     next.disabled = atEnd;
     fade.classList.toggle('is-end', atEnd);
