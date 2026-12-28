@@ -405,24 +405,14 @@ section{scroll-margin-top:76px}
 .acts-viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1rem 0 1.5rem}
 .acts-viewport::-webkit-scrollbar{display:none}
 .acts-track{list-style:none;margin:0;padding:0 max(1.25rem, calc((100vw - 1200px) / 2));display:flex;gap:1.4rem;width:max-content;will-change:transform}
-.act-card{--stub:136px;position:relative;scroll-snap-align:start;flex:none;width:300px;min-height:380px;border-radius:var(--r-md);padding:1.8rem 1.6rem 1.4rem;display:flex;flex-direction:column;box-shadow:0 14px 22px rgba(141,21,58,.2)}
-.act-card::before{content:"";position:absolute;left:-15px;right:-15px;bottom:calc(var(--stub) - 15px);height:30px;pointer-events:none;background:radial-gradient(circle 15px at 15px 50%,var(--paper) 96%,transparent) left/30px 30px no-repeat,radial-gradient(circle 15px at 15px 50%,var(--paper) 96%,transparent) right/30px 30px no-repeat}
+.act-card{--stub:172px;position:relative;scroll-snap-align:start;flex:none;width:300px;min-height:380px;border-radius:var(--r-md);padding:1.8rem 1.6rem 1.4rem;display:flex;flex-direction:column;box-shadow:0 14px 22px rgba(141,21,58,.2)}
 .pin-mode .act-card{will-change:transform}
-.act-card.drawing svg{will-change:transform}
-.act-card::after{content:"";position:absolute;left:22px;right:22px;bottom:var(--stub);border-top:2px dashed currentColor;opacity:.35}
-.act-card svg{width:84px;height:84px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
-.act-card h3{font-size:2.3rem;margin:1.6rem 0 0}
-.act-card p{margin:auto 0 0;padding-top:1.4rem;height:var(--stub);display:flex;align-items:center;font-size:.98rem;line-height:1.45}
+.act-card img{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--stub));object-fit:cover;border-radius:var(--r-md) var(--r-md) 0 0;-webkit-user-drag:none}
+.act-card h3{font-size:1.8rem;line-height:1.05;margin:auto 0 0}
+.act-card p{margin:.6rem 0 0;font-size:.98rem;line-height:1.45;min-height:4.35em}
 .act-card.c1,.act-card.c3{background:var(--maroon);color:var(--paper)}
-.act-card.c1 svg,.act-card.c1 h3,.act-card.c3 svg,.act-card.c3 h3{color:var(--gold)}
+.act-card.c1 h3,.act-card.c3 h3{color:var(--gold)}
 .act-card.c2,.act-card.c4{background:var(--gold);color:var(--maroon)}
-.act-card.c2 svg,.act-card.c2 h3,.act-card.c4 svg,.act-card.c4 h3{color:var(--maroon)}
-/* Icons draw themselves the first time a card comes into view, and again on hover */
-@media (prefers-reduced-motion:no-preference){
-  .act-card.undrawn svg path{stroke-dasharray:1 1.2;stroke-dashoffset:1.1}
-  .act-card.drawing svg path{stroke-dasharray:1 1.2;animation:icon-draw 1.3s .1s cubic-bezier(.5,0,.2,1) both}
-}
-@keyframes icon-draw{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}
 /* Say hello: letters lift towards the cursor (mouse only) */
 .hop i{display:inline-block;font-style:normal;transition:transform .5s var(--spring),color .3s ease}
 /* Pinned horizontal mode (desktop, motion allowed) */
@@ -666,8 +656,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .scroll-cue{display:none}
   .meet,.places,.how,.review,.contact{padding:4.5rem 0}
   .acts-pin{padding:4.5rem 0}
-  .act-card{--stub:158px;width:min(300px,72vw);min-height:330px}
-  .act-card h3{font-size:2rem}
+  .act-card{--stub:172px;width:min(300px,72vw);min-height:330px}
   .act-card p{font-size:.95rem}
   .places-head{grid-template-columns:1fr;gap:1rem;margin-bottom:2rem}
   .where-grid{gap:1rem}
@@ -750,12 +739,14 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .acts-deck .acts-viewport{overflow:visible;scroll-snap-type:none;padding:1rem 0 2rem;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .acts-deck .acts-viewport:active{cursor:grabbing}
 .acts-deck .acts-track{display:grid;width:min(320px,74vw);margin:0 auto;padding:0;gap:0;left:-14px;position:relative;will-change:auto}
-.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:390px;box-shadow:none;transform-origin:50% 100%;
-  --hole:calc(100% - var(--stub));
-  -webkit-mask:radial-gradient(circle 15px at 0 var(--hole),transparent 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--hole),transparent 96%,#000) right/51% 100% no-repeat;
-  mask:radial-gradient(circle 15px at 0 var(--hole),transparent 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--hole),transparent 96%,#000) right/51% 100% no-repeat}
-.acts-deck .act-card > *{opacity:var(--words,1)}
-.acts-deck .act-card::before{display:none} /* real punched holes here, so the ticket behind shows through */
+.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:400px;box-shadow:none;transform-origin:50% 100%}
+.acts-deck .act-card > h3{opacity:var(--w1,1)}
+.acts-deck .act-card > p{opacity:var(--w2,1)}
+/* The section holds still while page scrolling deals the tickets */
+.acts-roll .acts{height:var(--roll-h)}
+.acts-roll .acts-pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center}
+.acts-roll .acts-nav{margin-left:0;margin-right:0;max-width:none}
+.acts-deck .act-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#2b0210;border-radius:inherit;opacity:var(--shade,0)} /* cards further back sit in shade */
 .acts-deck .acts-nav,.acts-deck .acts-nav.many{justify-content:center}
 .acts-deck .acts-arrows{gap:1rem}
 .acts-deck .acts-count{position:static;width:auto;min-width:4.2em;height:auto;clip:auto;overflow:visible;order:1;text-align:center;font-weight:600;color:var(--maroon);font-variant-numeric:tabular-nums}
@@ -1681,22 +1672,23 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         <p>Just a few of the things you can do.</p>
       </div>
       <div class="acts-viewport" tabindex="0" role="region" aria-label="Activities, scroll sideways for more">
+        <!-- Activity photos, Unsplash License: whales Jeremy Mowery, ayurveda Charanjeet Dhiman, safari Tom Paisley, train Olga Bykova, cooking and food Zoshua Colah, surf Kevin Olson, tea Asantha Abeysooriya, gathering Shyaman Prasad, rafting Chandan Chaurasia, village Ishan Kahapola Arachchi, galle Rahul Singh Bhadoriya, dance Thilina Alagiyawanna, sanctuary Manun Thakur, turtles Josué Soto -->
         <ul class="acts-track" id="acts-track">
-          <li class="act-card c1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 52 C32 42 30 36 24 30 C19 25 11 25 8 28 C16 30 22 34 27 39 M32 52 C32 42 34 36 40 30 C45 25 53 25 56 28 C48 30 42 34 37 39 M6 58 q6 -5 13 0 t13 0 t13 0 t13 0"/></svg><h3>Whale watching</h3><p>Early boats from Mirissa, November to April.</p></li>
-          <li class="act-card c2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 50 C22 46 16 38 16 28 C24 30 30 36 32 44 C34 36 40 30 48 28 C48 38 42 46 32 50 Z M32 44 C28 36 28 26 32 16 C36 26 36 36 32 44 M10 56 H54"/></svg><h3>Ayurveda massage</h3><p>Traditional treatments to unwind after a long day.</p></li>
-          <li class="act-card c3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 44 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M32 44 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M17 37 L21 18 H28 L30 36 M47 37 L43 18 H36 L34 36"/></svg><h3>Safari jeeps</h3><p>Yala, Udawalawe and Wilpattu national parks.</p></li>
-          <li class="act-card c4"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10 H46 a6 6 0 0 1 6 6 V42 a6 6 0 0 1 -6 6 H18 a6 6 0 0 1 -6 -6 V16 a6 6 0 0 1 6 -6 Z M12 30 H52 M21 40 h3 M40 40 h3 M20 48 L14 57 M44 48 L50 57"/></svg><h3>Train tickets</h3><p>Ride the famous hill country train through the tea while I bring your bags and meet you at the other end.</p></li>
-          <li class="act-card c1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 30 H52 V44 a8 8 0 0 1 -8 8 H20 a8 8 0 0 1 -8 -8 Z M8 30 H56 M24 22 c-3 -4 3 -6 0 -10 M32 22 c-3 -4 3 -6 0 -10 M40 22 c-3 -4 3 -6 0 -10"/></svg><h3>Cooking class</h3><p>Learn to make a proper rice and curry.</p></li>
-          <li class="act-card c2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 32 H54 C54 44 44 52 32 52 C20 52 10 44 10 32 Z M20 32 C20 24 28 20 34 24 C38 20 46 25 44 32"/></svg><h3>Local food stops</h3><p>Hoppers, kottu and fresh king coconut.</p></li>
-          <li class="act-card c3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 52 C14 38 22 16 40 6 C46 20 40 42 28 54 Z M24 48 L36 12 M4 58 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0"/></svg><h3>Surf lessons</h3><p>Beginner waves at Weligama (November to April) and Arugam Bay (May to October).</p></li>
-          <li class="act-card c4"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 26 H44 V40 a12 12 0 0 1 -12 12 H26 a12 12 0 0 1 -12 -12 Z M44 30 h4 a6 6 0 0 1 0 12 h-5 M22 20 c-2 -3 2 -5 0 -8 M30 20 c-2 -3 2 -5 0 -8 M10 58 H48"/></svg><h3>Tea factory visit</h3><p>See how Ceylon tea is picked and made.</p></li>
-          <li class="act-card c1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14 C24 14 20 20 20 28 C20 34 24 38 28 40 V50 C28 55 34 56 36 52 M32 14 C40 14 44 20 44 28 C44 34 40 38 36 40 V50 M20 24 C10 18 4 26 8 36 C11 42 18 40 21 34 M44 24 C54 18 60 26 56 36 C53 42 46 40 43 34 M27 28 h.5 M37 28 h.5"/></svg><h3>Elephant gathering</h3><p>Hundreds of elephants at Minneriya, July to September.</p></li>
-          <li class="act-card c2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40 H56 C54 46 48 48 32 48 C16 48 10 46 8 40 Z M22 40 L32 16 M29 20 L36 24 M4 56 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0"/></svg><h3>White water rafting</h3><p>Rapids on the Kelani river at Kitulgala.</p></li>
-          <li class="act-card c3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 L26 14 L44 30 M12 28 V50 H40 V28 M22 50 V38 H30 V50 M50 50 V24 M50 24 C44 20 40 22 38 26 M50 24 C56 20 60 22 62 26 M50 24 C48 16 44 14 40 14 M50 24 C52 16 56 14 60 14 M4 54 H62"/></svg><h3>Village tour</h3><p>Bullock cart, lake canoe and a home-cooked lunch near Sigiriya.</p></li>
-          <li class="act-card c4"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 56 L29 20 H39 L41 56 Z M25 20 H43 M30 20 V12 H38 V20 M34 12 V8 M29 32 H39 M28 44 H40 M12 56 H56 M44 14 L54 10 M44 20 H56"/></svg><h3>Galle Fort walk</h3><p>The ramparts, lighthouse and old Dutch streets at sunset.</p></li>
-          <li class="act-card c1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 22 H46 V46 H18 Z M18 22 C18 18 46 18 46 22 M18 46 C18 50 46 50 46 46 M18 30 L46 38 M18 38 L46 30 M10 12 L22 24 M54 12 L42 24"/></svg><h3>Kandyan dance show</h3><p>Drummers, dancers and fire walkers in Kandy.</p></li>
-          <li class="act-card c2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46 V30 C8 22 14 18 22 18 H34 C42 18 48 23 48 31 V36 C48 40 51 42 55 42 M16 46 V38 M40 46 V38 M34 22 C29 25 29 32 34 35 M42 27 h.5 M6 52 H60 M26 10 c-1.5 -2.5 -5 -1 -3.5 1.5 l3.5 3.5 3.5 -3.5 c1.5 -2.5 -2 -4 -3.5 -1.5"/></svg><h3>Elephant sanctuary</h3><p>Watch rescued baby elephants at feeding time, like the Elephant Transit Home at Udawalawe.</p></li>
-          <li class="act-card c3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 40 C14 28 22 22 32 22 C42 22 50 28 50 40 Z M50 35 C54 33 58 34 58 37 C58 40 54 41 50 40 M18 40 L13 46 M44 40 L49 46 M22 31 L32 27 L42 31 M27 40 V32 M37 40 V32 M4 54 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0"/></svg><h3>Turtle hatchery</h3><p>Help release baby sea turtles into the ocean at a hatchery on the south coast, near Bentota and Kosgoda.</p></li>
+          <li class="act-card c1"><img src="images/acts/whales.webp" alt="A whale tail above the blue sea" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Whale watching</h3><p>Early boats from Mirissa, November to April.</p></li>
+          <li class="act-card c2"><img src="images/acts/ayurveda.webp" alt="Warm oil poured over the forehead in an Ayurveda treatment" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Ayurveda massage</h3><p>Traditional treatments to unwind after a long day.</p></li>
+          <li class="act-card c3"><img src="images/acts/safari.webp" alt="A safari jeep beside a wild elephant" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Safari jeeps</h3><p>Yala, Udawalawe and Wilpattu national parks.</p></li>
+          <li class="act-card c4"><img src="images/acts/train.webp" alt="Looking along the blue hill country train" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Train tickets</h3><p>The famous hill country ride. I bring your bags and meet you at the other end.</p></li>
+          <li class="act-card c1"><img src="images/acts/cooking.webp" alt="Sri Lankan rice and curry on a banana leaf" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Cooking class</h3><p>Learn to make a proper rice and curry.</p></li>
+          <li class="act-card c2"><img src="images/acts/food.webp" alt="Hoppers and curries on leaf-lined plates" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Local food stops</h3><p>Hoppers, kottu and fresh king coconut.</p></li>
+          <li class="act-card c3"><img src="images/acts/surf.webp" alt="A surfer riding a wave at sunset" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Surf lessons</h3><p>Beginner waves at Weligama (November to April) and Arugam Bay (May to October).</p></li>
+          <li class="act-card c4"><img src="images/acts/tea.webp" alt="A tea picker at work" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Tea factory visit</h3><p>See how Ceylon tea is picked and made.</p></li>
+          <li class="act-card c1"><img src="images/acts/gathering.webp" alt="A herd of elephants on the grass" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Elephant gathering</h3><p>Hundreds of elephants at Minneriya, July to September.</p></li>
+          <li class="act-card c2"><img src="images/acts/rafting.webp" alt="A raft going through white water" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>White water rafting</h3><p>Rapids on the Kelani river at Kitulgala.</p></li>
+          <li class="act-card c3"><img src="images/acts/village.webp" alt="Canoes on a quiet village lake" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Village tour</h3><p>Bullock cart, lake canoe and a home-cooked lunch near Sigiriya.</p></li>
+          <li class="act-card c4"><img src="images/acts/galle.webp" alt="Galle Fort lighthouse and ramparts" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Galle Fort walk</h3><p>The ramparts, lighthouse and old Dutch streets at sunset.</p></li>
+          <li class="act-card c1"><img src="images/acts/dance.webp" alt="A dancer in traditional Sri Lankan costume" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Kandyan dance show</h3><p>Drummers, dancers and fire walkers in Kandy.</p></li>
+          <li class="act-card c2"><img src="images/acts/sanctuary.webp" alt="Young elephants together" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Elephant sanctuary</h3><p>Rescued baby elephants at feeding time, like at Udawalawe.</p></li>
+          <li class="act-card c3"><img src="images/acts/turtles.webp" alt="Baby turtles on the sand" width="720" height="576" loading="lazy" decoding="async" draggable="false"><h3>Turtle hatchery</h3><p>Help release baby turtles into the sea near Bentota and Kosgoda.</p></li>
         </ul>
       </div>
     </div>
@@ -2183,7 +2175,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         var top = el.getBoundingClientRect().top + window.pageYOffset;
         if (el.classList.contains("hero")) return 0;
         // Pinned sections lay themselves out on screen, so stop exactly at their start
-        if (el.classList.contains("stack") || (el.id === "activities" && root.classList.contains("pin-mode"))) return Math.round(top);
+        if (el.classList.contains("stack") || (el.id === "activities" && /pin-mode|acts-roll/.test(root.className))) return Math.round(top);
         // Otherwise find where the first heading or photo starts and keep it below the bar
         var first = Infinity;
         [].forEach.call(el.querySelectorAll("h2, img, .btn"), function(c){
@@ -2199,7 +2191,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     // Inside the pinned poster stack or the pinned activities strip, their own scrolling takes over
     function inPinned(y){
       var on = { featured: (document.getElementById("featured") || {matches: function(){ return false; }}).matches(".stack,.fold"),
-                 activities: document.documentElement.classList.contains("pin-mode") };
+                 activities: /pin-mode|acts-roll/.test(document.documentElement.className) };
       return Object.keys(on).some(function(id){
         var el = document.getElementById(id);
         if (!el || !on[id]) return false;
@@ -2623,21 +2615,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   window.addEventListener("resize", update);
   update();
 
-  // Activity icons draw themselves in, once per card, then again when a mouse passes over
-  if (!reduce && "IntersectionObserver" in window) {
-    var draw = function(c){ c.classList.remove("undrawn"); c.classList.add("drawing"); };
-    var drawIO = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { drawIO.unobserve(e.target); draw(e.target); } });
-    }, { threshold: 0.15 });
-    actCards.forEach(function(c){
-      c.querySelectorAll("svg path").forEach(function(p){ p.setAttribute("pathLength", "1"); });
-      c.classList.add("undrawn");
-      c.addEventListener("animationend", function(){ c.classList.remove("drawing"); });
-      c.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse" && !c.classList.contains("undrawn")) draw(c); });
-      drawIO.observe(c);
-    });
-  }
-
   // "Say hello" letters lift towards the cursor
   if (!reduce && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
     var hop = document.getElementById("contact-h"), words = hop.textContent;
@@ -3032,6 +3009,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var root = document.documentElement, deck = false, pos = 0, target = 0, anim = 0, touched = false;
   var label = vp.getAttribute('aria-label');
   var FAN = [[0, 0, -2, 1], [24, 2, 4, .97], [44, 6, 9, .94], [44, 6, 9, .9]]; // x, y, tilt, size at each depth
+  var STEP = 120;                                  // px of page scroll per ticket
+  var acts = document.getElementById('activities'), roll = false, slot = 0, speed = 0;
+  function unit(v) { return Math.max(0, Math.min(1, v)); }
   function throwDist() { return (window.innerWidth + track.offsetWidth) / 2 + 60; }
   function paint() {
     var far = throwDist();
@@ -3045,23 +3025,68 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         st.translate = v[0].toFixed(1) + 'px ' + v[1].toFixed(1) + 'px';
         st.rotate = v[2].toFixed(2) + 'deg';
         st.scale = v[3].toFixed(4);
-        st.setProperty('--words', Math.max(0, Math.min(1, (1 - d) * 7)).toFixed(2)); // tickets behind stay blank until they start to come up
+        st.opacity = d < -.3 ? unit((d + 1) / .7).toFixed(3) : '';   // fades as it leaves
+        st.setProperty('--shade', (Math.max(0, Math.min(2, d)) * .16).toFixed(3));
+        // Tickets behind stay blank, then title and text come in one after the other
+        st.setProperty('--w1', unit((1 - d) * 4).toFixed(2));
+        st.setProperty('--w2', unit((.85 - d) * 3).toFixed(2));
       }
       st.zIndex = n - i;
     });
   }
-  function glide(to, ms, done) {
+  // A light spring: keeps its speed when a new target arrives mid-move, and settles with a small bounce
+  function glide(to, push, soft) {
     cancelAnimationFrame(anim);
-    var from = pos, t0 = performance.now();
-    if (reduce || !ms) { pos = to; paint(); if (done) done(); return; }
-    (function step(now) {
-      var t = Math.min(1, Math.max(0, (now - t0) / ms));
-      pos = from + (to - from) * (1 - Math.pow(1 - t, 3));
-      paint();
-      if (t < 1) anim = requestAnimationFrame(step); else if (done) done();
-    })(t0);
+    if (reduce) { crossfade(to); return; }
+    if (push !== undefined) speed = push;
+    var k = soft ? 90 : 210, c = soft ? 19 : 23, last = performance.now();
+    anim = requestAnimationFrame(function step(now) {
+      var dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+      for (var h = 0; h < 4; h++) { speed += (-k * (pos - to) - c * speed) * dt / 4; pos += speed * dt / 4; }
+      if (Math.abs(pos - to) < .002 && Math.abs(speed) < .02) { pos = to; speed = 0; paint(); return; }
+      paint(); anim = requestAnimationFrame(step);
+    });
   }
-  function deal(i) { target = Math.max(0, Math.min(n - 1, i)); touched = true; glide(target, 420); update(); }
+  // Reduced motion: no flying, one ticket softly fades into the other
+  function crossfade(to) {
+    var was = Math.max(0, Math.min(n - 1, Math.round(pos))), old = cards[was], keep = {}, ks = ['translate', 'rotate', 'scale', 'opacity'];
+    if (to > was) ks.forEach(function (k) { keep[k] = old.style[k]; });
+    pos = to; speed = 0; paint();
+    if (to === was || !old.animate) return;
+    if (to > was) {
+      ks.forEach(function (k) { old.style[k] = keep[k]; });
+      old.animate([{ opacity: 1, visibility: 'visible' }, { opacity: 0, visibility: 'visible' }], { duration: 260, easing: 'ease' });
+    } else cards[to].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
+  }
+  function deal(i, push) {
+    target = Math.max(0, Math.min(n - 1, i)); touched = true; glide(target, push); update();
+    // Keep the page scroll in step with swipes and arrows, so scrolling carries on from this ticket
+    if (roll) {
+      var top = acts.getBoundingClientRect().top, y = -top;
+      if (y >= 0 && y <= n * STEP) { slot = target; window.scrollTo({ top: window.pageYOffset + (target + .5) * STEP - y, behavior: 'instant' }); }
+    }
+  }
+  function slotNow() { return Math.max(0, Math.min(n - 1, Math.floor(-acts.getBoundingClientRect().top / STEP))); }
+  function onPage() {
+    if (!roll || drag) return;
+    var s = slotNow(); if (s === slot) return;
+    var to = Math.max(0, Math.min(n - 1, target + s - slot)); slot = s;
+    if (s === 0 || s === n - 1) to = s;
+    if (to === target) return;
+    target = to; touched = true; glide(target); update();
+  }
+  window.addEventListener('scroll', onPage, { passive: true });
+  function setRoll() {
+    // Only hold the section still when the whole deck fits on the screen
+    root.classList.remove('acts-roll');
+    var pin = document.getElementById('acts-pin'), cs = getComputedStyle(pin);
+    var need = pin.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    roll = deck && need + 70 <= window.innerHeight;
+    if (!roll) return;
+    root.classList.add('acts-roll');
+    acts.style.setProperty('--roll-h', (pin.offsetHeight + n * STEP) + 'px');
+    slot = slotNow();
+  }
   function setDeck() {
     var want = window.innerWidth < 900 && !root.classList.contains('pin-mode');
     if (want !== deck) {
@@ -3069,10 +3094,12 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       root.classList.toggle('acts-deck', deck);
       vp.scrollLeft = 0;
       vp.setAttribute('aria-label', deck ? 'Activities, swipe or use the arrow keys for more' : label);
-      if (!deck) { cancelAnimationFrame(anim); cards.forEach(function (c) { c.removeAttribute('aria-hidden'); ['visibility', 'translate', 'rotate', 'scale', 'zIndex'].forEach(function (k) { c.style[k] = ''; }); }); }
+      if (!deck) { cancelAnimationFrame(anim); cards.forEach(function (c) { c.removeAttribute('aria-hidden'); ['visibility', 'translate', 'rotate', 'scale', 'zIndex', 'opacity'].forEach(function (k) { c.style[k] = ''; }); }); }
     }
     if (deck) paint();
+    if (window.innerWidth !== wide) { wide = window.innerWidth; setRoll(); }   // not on every address bar show or hide
   }
+  var wide = 0;
   var drag = null;
   vp.addEventListener('pointerdown', function (e) {
     if (!deck || drag || e.button) return;
@@ -3094,12 +3121,12 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   function drop(e) {
     if (!drag || e.pointerId !== drag.id) return;
     var g = drag, dx = e.clientX - g.x; drag = null;
-    if (e.type === 'pointercancel') { glide(target, 300); return; }
-    if (!g.moved) { if (g.card && cards.indexOf(g.card) > target) deal(target + 1); else glide(target, 300); return; }
+    if (e.type === 'pointercancel') { glide(target); return; }
+    if (!g.moved) { if (g.card && cards.indexOf(g.card) > target) deal(target + 1); else glide(target); return; }
     var v = e.timeStamp - g.lt > 90 ? 0 : g.v, dir = 0;
     if (v < -.35 || (dx < -60 && v < .2)) dir = 1;
     else if (v > .35 || (dx > 60 && v > -.2)) dir = -1;
-    deal(g.home + dir);
+    deal(g.home + dir, -v * 1000 / throwDist());
   }
   window.addEventListener('pointerup', drop);
   window.addEventListener('pointercancel', drop);
@@ -3146,14 +3173,15 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   vp.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }, { passive: true });
   window.addEventListener('resize', function () { setDeck(); update(); });
   setDeck();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setRoll);
 
   // Until the first swipe, the top ticket slides aside and back whenever the deck comes into view (three times at most)
   if (!reduce && deck && 'IntersectionObserver' in window) {
     var peeks = 0, seen = false;
     var peek = function () {
-      if (!seen || touched || !deck || drag || peeks >= 3) return;
+      if (!seen || touched || roll || !deck || drag || peeks >= 3) return;
       peeks++;
-      glide(.17, 480, function () { setTimeout(function () { if (!touched && !drag) glide(0, 600); }, 120); });
+glide(.17, 0, true); setTimeout(function () { if (!touched && !drag) glide(0, 0, true); }, 650);
       clearTimeout(vp._pk); vp._pk = setTimeout(peek, 4200);
     };
     new IntersectionObserver(function (es) {
