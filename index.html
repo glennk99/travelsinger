@@ -405,9 +405,9 @@ section{scroll-margin-top:76px}
 .acts-viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1rem 0 1.5rem}
 .acts-viewport::-webkit-scrollbar{display:none}
 .acts-track{list-style:none;margin:0;padding:0 max(1.25rem, calc((100vw - 1200px) / 2));display:flex;gap:1.4rem;width:max-content;will-change:transform}
-.act-card{--stub:172px;position:relative;scroll-snap-align:start;flex:none;width:300px;min-height:380px;border-radius:var(--r-md);padding:1.8rem 1.6rem 1.4rem;display:flex;flex-direction:column;box-shadow:0 14px 22px rgba(141,21,58,.2)}
+.act-card{--stub:172px;position:relative;scroll-snap-align:start;flex:none;width:300px;min-height:380px;border-radius:var(--r-lg);padding:1.8rem 1.6rem 1.4rem;display:flex;flex-direction:column;box-shadow:0 14px 22px rgba(141,21,58,.2)}
 .pin-mode .act-card{will-change:transform}
-.act-photo{position:absolute;left:0;top:0;right:0;height:calc(100% - var(--stub));overflow:hidden;border-radius:var(--r-md) var(--r-md) 0 0}
+.act-photo{position:absolute;left:0;top:0;right:0;height:calc(100% - var(--stub));overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0}
 .act-photo img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
 .act-card h3{font-size:1.8rem;line-height:1.05;margin:auto 0 0}
 .act-card p{margin:.6rem 0 0;font-size:.98rem;line-height:1.45;min-height:4.35em}
@@ -740,16 +740,16 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .acts-deck .acts-viewport{overflow:visible;scroll-snap-type:none;padding:1rem 0 2rem;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .acts-deck .acts-viewport:active{cursor:grabbing}
 .acts-deck .acts-track{display:grid;width:min(320px,74vw);margin:0 auto;padding:0;gap:0;left:-14px;position:relative;will-change:auto}
-.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:400px;overflow:hidden;box-shadow:0 10px 26px rgba(60,4,22,.24);transform-origin:50% 100%}
+@media (max-width:600px){.acts-deck .acts-track{left:0;margin-left:1.25rem;width:min(340px,calc(100vw - 5.6rem))}}
+.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:400px;overflow:hidden;box-shadow:0 10px 28px rgba(141,21,58,.2);transform-origin:50% 100%}
 .acts-deck .act-card > h3{opacity:var(--w1,1)}
 .acts-deck .act-card > p{opacity:var(--w2,1)}
 /* The section holds still while page scrolling deals the tickets */
 .acts-roll .acts{height:var(--roll-h)}
 .acts-roll .acts-pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center}
 .acts-roll .acts-nav{margin-left:0;margin-right:0;max-width:none}
-.acts-deck .act-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#2b0210;border-radius:inherit;opacity:var(--shade,0)} /* cards further back sit in shade */
-/* A band of light crosses the card as it tilts away, and its photo drifts inside the frame */
-.acts-deck .act-card::after{content:"";position:absolute;z-index:2;top:-20%;bottom:-20%;left:-30%;width:60%;pointer-events:none;opacity:var(--glow,0);transform:translateX(var(--glowx,0)) rotate(14deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,246,224,.55),rgba(255,255,255,0))}
+.acts-deck .act-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--ink);border-radius:inherit;opacity:var(--shade,0)} /* cards further back sit in shade */
+/* The photo drifts a little inside its frame as the card leaves */
 .acts-deck .act-photo img{transform:translateX(var(--drift,0)) scale(var(--zoom,1))}
 .acts-deck .acts-nav,.acts-deck .acts-nav.many{justify-content:center}
 .acts-deck .acts-arrows{gap:1rem}
@@ -3012,9 +3012,9 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   // Deck: pos is which ticket is on top; a fraction means it is part way off to the left
   var root = document.documentElement, deck = false, pos = 0, target = 0, anim = 0, touched = false;
   var label = vp.getAttribute('aria-label');
-  var FAN = [[0, 0, -2, 1], [24, 2, 4, .97], [44, 6, 9, .94], [44, 6, 9, .9]]; // x, y, tilt, size at each depth
+  var FAN = [[0, 0, 0, 1], [22, 2, 3, .97], [40, 6, 6.5, .94], [40, 6, 6.5, .9]]; // x, y, tilt, size at each depth
   var STEP = 165;                                  // px of page scroll per ticket
-  var acts = document.getElementById('activities'), roll = false, speed = 0, goal = 0, off = 0, stiff = 130, damp = 19, clock = 0, idle = 0, held = false;
+  var acts = document.getElementById('activities'), roll = false, speed = 0, goal = 0, off = 0, stiff = 130, damp = 22, clock = 0, idle = 0, held = false, way = 1;
   function unit(v) { return Math.max(0, Math.min(1, v)); }
   function throwDist() { return (window.innerWidth + track.offsetWidth) / 2 + 60; }
   function paint() {
@@ -3023,18 +3023,16 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       var d = i - pos, st = c.style, v;
       if (d <= -1 || d >= 3) { st.visibility = 'hidden'; }
       else {
-        if (d < 0) v = reduce ? [d * far, 0, -2, 1] : [d * far, d * d * 34, -2 + d * 15, 1 + d * .05];
+        if (d < 0) v = reduce ? [d * far, 0, 0, 1] : [d * far, d * d * 26, d * 12, 1 + d * .05];
         else { var k = Math.floor(d), f = d - k, a = FAN[k], b = FAN[k + 1]; v = a.map(function (x, j) { return x + (b[j] - x) * f; }); }
         st.visibility = '';
         st.translate = v[0].toFixed(1) + 'px ' + v[1].toFixed(1) + 'px';
         st.rotate = v[2].toFixed(2) + 'deg';
         st.scale = v[3].toFixed(4);
         st.opacity = d < -.6 ? unit((d + 1) / .4).toFixed(3) : '';   // fades as it leaves
-        st.setProperty('--shade', (Math.max(0, Math.min(2, d)) * .16).toFixed(3));
+        st.setProperty('--shade', (Math.max(0, Math.min(2, d)) * .18).toFixed(3));
         if (!reduce) {
-          var out = unit(-d * 1.6), up = unit(d);
-          st.setProperty('--glow', (Math.sin(out * Math.PI) * .9).toFixed(3));
-          st.setProperty('--glowx', (out * 260 - 40).toFixed(1) + '%');
+          var up = unit(d);
           st.setProperty('--drift', (d < 0 ? -d * 9 : 0).toFixed(2) + '%');
           st.setProperty('--zoom', (1 + Math.min(1, -Math.min(0, d)) * .2 + up * .14).toFixed(4));
         }
@@ -3056,7 +3054,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   function halt() { cancelAnimationFrame(anim); anim = 0; }
   function glide(to, push, feel) {
     goal = to; if (push !== undefined) speed = push;
-    stiff = (feel ? feel[0] : 130) * (reduce ? 1.6 : 1); damp = feel ? feel[1] : 19;
+    stiff = (feel ? feel[0] : 130) * (reduce ? 1.6 : 1); damp = feel ? feel[1] : 22;
     if (!anim) { clock = performance.now(); anim = requestAnimationFrame(run); }
   }
   // Quietly line the page scroll up with the card on top, so scrolling carries on from there
@@ -3083,7 +3081,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     var a = along(); if (a === 0 || a === n - 1) off = 0;
     var to = Math.max(0, Math.min(n - 1, a + off));
     if (to === goal && !idle) return;
-    touched = true; glide(to, undefined, [170, 24]);
+    touched = true; if (Math.abs(to - goal) > .01) way = to > goal ? 1 : -1;
+    glide(to, undefined, [170, 26]);
     if (Math.round(to) !== target) { target = Math.round(to); update(); }
     rest();
   }
@@ -3091,9 +3090,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   function rest() {
     clearTimeout(idle);
     idle = setTimeout(function () {
-      idle = 0; if (held || drag || !roll || Math.abs(goal - target) < .01) return;
-      glide(target); sync();
-    }, 140);
+      idle = 0; if (held || drag || !roll || Math.abs(goal - Math.round(goal)) < .01) return;
+      target = Math.max(0, Math.min(n - 1, way > 0 ? Math.ceil(goal - .12) : Math.floor(goal + .12)));
+      glide(target); update(); sync();
+    }, 130);
   }
   window.addEventListener('touchstart', function () { held = true; }, { passive: true });
   ['touchend', 'touchcancel'].forEach(function (t) { window.addEventListener(t, function (e) { held = e.touches.length > 0; if (roll) rest(); }, { passive: true }); });
