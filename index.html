@@ -744,10 +744,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:400px;overflow:hidden;box-shadow:0 10px 28px rgba(141,21,58,.2);transform-origin:50% 100%}
 .acts-deck .act-card > h3{opacity:var(--w1,1)}
 .acts-deck .act-card > p{opacity:var(--w2,1)}
-/* The section holds still while page scrolling deals the tickets */
-.acts-roll .acts{height:var(--roll-h)}
-.acts-roll .acts-pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center}
-.acts-roll .acts-nav{margin-left:0;margin-right:0;max-width:none}
 .acts-deck .act-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--ink);border-radius:inherit;opacity:var(--shade,0)} /* cards further back sit in shade */
 /* The photo drifts a little inside its frame as the card leaves */
 .acts-deck .act-photo img{transform:translateX(var(--drift,0)) scale(var(--zoom,1))}
@@ -2177,7 +2173,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         var top = el.getBoundingClientRect().top + window.pageYOffset;
         if (el.classList.contains("hero")) return 0;
         // Pinned sections lay themselves out on screen, so stop exactly at their start
-        if (el.classList.contains("stack") || (el.id === "activities" && /pin-mode|acts-roll/.test(root.className))) return Math.round(top);
+        if (el.classList.contains("stack") || (el.id === "activities" && root.classList.contains("pin-mode"))) return Math.round(top);
         // Otherwise find where the first heading or photo starts and keep it below the bar
         var first = Infinity;
         [].forEach.call(el.querySelectorAll("h2, img, .btn"), function(c){
@@ -2193,7 +2189,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     // Inside the pinned poster stack or the pinned activities strip, their own scrolling takes over
     function inPinned(y){
       var on = { featured: (document.getElementById("featured") || {matches: function(){ return false; }}).matches(".stack,.fold"),
-                 activities: /pin-mode|acts-roll/.test(document.documentElement.className) };
+                 activities: document.documentElement.classList.contains("pin-mode") };
       return Object.keys(on).some(function(id){
         var el = document.getElementById(id);
         if (!el || !on[id]) return false;
@@ -2453,7 +2449,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   function update(){
     var y = window.scrollY, vh = window.innerHeight;
     nav.classList.toggle("scrolled", y > 20);
-    if (performance.now() - (window.actsSync || -1e4) > 200) nav.classList.toggle("hide", y > lastY && y > vh && !document.body.classList.contains("menu-open"));
+    nav.classList.toggle("hide", y > lastY && y > vh && !document.body.classList.contains("menu-open"));
     lastY = y;
     floatBtn.classList.toggle("show", y > heroH * 0.75);
     if (reduce || root.classList.contains("paused")) { ticking = false; return; }
@@ -3011,8 +3007,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var root = document.documentElement, deck = false, pos = 0, target = 0, anim = 0, touched = false;
   var label = vp.getAttribute('aria-label');
   var FAN = [[0, 0, 0, 1], [22, 2, 3, .97], [40, 6, 6.5, .94], [40, 6, 6.5, .9]]; // x, y, tilt, size at each depth
-  var STEP = 165;                                  // px of page scroll per ticket
-  var acts = document.getElementById('activities'), roll = false, speed = 0, goal = 0, off = 0, stiff = 130, damp = 22, clock = 0, idle = 0, held = false, way = 1;
+  var STEP = 150;                                  // px of page scroll per ticket
+  var speed = 0, goal = 0, stiff = 130, damp = 22, clock = 0, slot = 0, manual = false, tall = window.innerHeight;
   // The deck is a loop: pos and target count on past the last card, lap() says which card that is
   function lap(i) { return ((i % n) + n) % n; }
   function unit(v) { return Math.max(0, Math.min(1, v)); }
@@ -3057,57 +3053,24 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     stiff = (feel ? feel[0] : 130) * (reduce ? 1.6 : 1); damp = feel ? feel[1] : 22;
     if (!anim) { clock = performance.now(); anim = requestAnimationFrame(run); }
   }
-  // Quietly line the page scroll up with the card on top, so scrolling carries on from there
-  function sync() {
-    var y = -acts.getBoundingClientRect().top;
-    if (!roll || y < 0 || y > n * STEP) { off = target - Math.round(along()); return; }
-    var at = Math.max(0, Math.min(n - 1, target - off)); off = target - at;   // looping round never sends the page back to the start
-    window.actsSync = performance.now();
-    window.scrollTo({ top: window.pageYOffset + (at + .2) * STEP - y, behavior: 'instant' });
+  function deal(i, push, auto) {
+    target = i; touched = true; if (!auto) manual = true;
+    glide(target, push); update();
   }
-  function deal(i, push) {
-    target = i; touched = true; clearTimeout(idle);
-    glide(target, push); update(); if (roll) sync();
-  }
-  // Where the page scroll puts the deck: each card rests for a moment, then moves with the finger
-  function along() {
-    var u = -acts.getBoundingClientRect().top / STEP;
-    if (u <= 0) return 0;
-    if (u >= n - 1) return n - 1;
-    var i = Math.floor(u), t = unit((u - i - .4) / .6);
-    return i + t * t * (3 - 2 * t);
+  // As the deck travels up the screen the page deals up to three cards. The page itself never stops.
+  function slotNow() {
+    var start = Math.max(tall * .35, tall - track.offsetHeight - 60);
+    return Math.max(0, Math.min(3, Math.floor((start - vp.getBoundingClientRect().top) / STEP)));
   }
   function onPage() {
-    if (!roll || drag || performance.now() - (window.actsSync || -1e4) < 60) return;
-    var to = along() + off;
-    if (to === goal && !idle) return;
-    touched = true; if (Math.abs(to - goal) > .01) way = to > goal ? 1 : -1;
-    glide(to, undefined, [170, 26]);
-    if (Math.round(to) !== target) { target = Math.round(to); update(); }
-    rest();
+    if (!deck) return;
+    var b = vp.getBoundingClientRect(), s = slotNow();
+    if (b.bottom < 0 || b.top > tall) { manual = false; slot = s; return; }
+    if (s === slot) return;
+    var by = s - slot; slot = s;
+    if (!manual && !drag) deal(target + by, undefined, true);   // someone swiping by hand is left in charge
   }
-  // Scrolling stopped with a card half way: let it finish on its own
-  function rest() {
-    clearTimeout(idle);
-    idle = setTimeout(function () {
-      idle = 0; if (held || drag || !roll || Math.abs(goal - Math.round(goal)) < .01) return;
-      target = way > 0 ? Math.ceil(goal - .12) : Math.floor(goal + .12);
-      glide(target); update(); sync();
-    }, 130);
-  }
-  window.addEventListener('touchstart', function () { held = true; }, { passive: true });
-  ['touchend', 'touchcancel'].forEach(function (t) { window.addEventListener(t, function (e) { held = e.touches.length > 0; if (roll) rest(); }, { passive: true }); });
   window.addEventListener('scroll', onPage, { passive: true });
-  function setRoll() {
-    // Only hold the section still when the whole deck fits on the screen
-    root.classList.remove('acts-roll');
-    var pin = document.getElementById('acts-pin'), cs = getComputedStyle(pin);
-    var need = pin.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    roll = deck && need + 70 <= window.innerHeight;
-    if (!roll) return;
-    root.classList.add('acts-roll');
-    acts.style.setProperty('--roll-h', (pin.offsetHeight + n * STEP) + 'px');
-  }
   function setDeck() {
     var want = window.innerWidth < 900 && !root.classList.contains('pin-mode');
     if (want !== deck) {
@@ -3118,7 +3081,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       if (!deck) { halt(); cards.forEach(function (c) { c.removeAttribute('aria-hidden'); ['visibility', 'translate', 'rotate', 'scale', 'zIndex', 'opacity'].forEach(function (k) { c.style[k] = ''; }); }); }
     }
     if (deck) paint();
-    if (window.innerWidth !== wide) { wide = window.innerWidth; setRoll(); }   // not on every address bar show or hide
+    if (window.innerWidth !== wide) { wide = window.innerWidth; tall = window.innerHeight; slot = slotNow(); }   // not on every address bar show or hide
   }
   var wide = 0;
   var drag = null;
@@ -3192,13 +3155,12 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   vp.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }, { passive: true });
   window.addEventListener('resize', function () { setDeck(); update(); });
   setDeck();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setRoll);
 
   // Until the first swipe, the top ticket slides aside and back whenever the deck comes into view (three times at most)
   if (!reduce && deck && 'IntersectionObserver' in window) {
     var peeks = 0, seen = false;
     var peek = function () {
-      if (!seen || touched || roll || !deck || drag || peeks >= 3) return;
+      if (!seen || touched || !deck || drag || peeks >= 3) return;
       peeks++;
 glide(.17, 0, [90, 19]); setTimeout(function () { if (!touched && !drag) glide(0, 0, [90, 19]); }, 650);
       clearTimeout(vp._pk); vp._pk = setTimeout(peek, 4200);
