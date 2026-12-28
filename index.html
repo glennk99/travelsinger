@@ -554,65 +554,84 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .chip > span{transform-origin:var(--px,50%) var(--py,50%)}
 .chip i{font-style:normal}
 .pick-hint{margin:0 0 1rem;font-size:1rem;line-height:1.4;color:#6B4A52}
-form.stepped{gap:1.1rem}
-.step-nav .step-next[hidden],.step[hidden],.step-tabs[hidden],.step-nav[hidden],.my-trip[hidden]{display:none}
+form.stepped{gap:1.3rem}
+.step input:not([type="checkbox"]),.step select,.step textarea{background-color:var(--white);border-color:#A97F2C;min-height:54px;font-weight:600}
+.step input:not([type="checkbox"]):hover,.step select:hover,.step textarea:hover{border-color:var(--maroon)}
+.step select{-webkit-appearance:none;appearance:none;padding-right:2.6rem;cursor:pointer;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238D153A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center/20px}
+.pick-more.pick-more[hidden],.step-nav .step-next[hidden],.step[hidden],.step-tabs[hidden],.step-nav[hidden],.my-trip[hidden]{display:none}
 .step legend{font-size:1.55rem;line-height:1.1;margin-bottom:.35rem;outline:none}
 .step > input,.step > textarea,.step .row{margin-bottom:1rem}
 .row.is-pair{grid-template-columns:1fr 1fr}
 .step .my-trip{margin:.5rem 0 1.1rem}
 /* The four steps, tappable */
-.step-tabs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
-.step-tabs button{width:100%;min-height:44px;padding:.5rem 0 0;border:0;border-top:5px solid #F0DDAE;border-radius:0;background:none;color:#6B4A52;font:600 .88rem/1.2 var(--body);text-align:left;cursor:pointer;transition:border-color .3s ease}
-.step-tabs button.done{border-color:var(--gold)}
-.step-tabs button[aria-current]{border-color:var(--maroon);color:var(--maroon);font-weight:700}
+.step-tabs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+.step-tabs button{position:relative;width:100%;min-height:62px;padding:.4rem .1rem .45rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;border:2px solid var(--maroon);border-radius:var(--r-md);background:var(--white);box-shadow:0 3px 0 rgba(141,21,58,.28);color:var(--maroon);font:700 .84rem/1.1 var(--body);cursor:pointer}
+.step-tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step-tabs button.done{background:var(--gold)}
+.step-tabs button[aria-current]{background:var(--maroon);color:var(--gold);box-shadow:none;transform:translateY(3px)}
+.step-tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.step-tabs b{position:absolute;top:-9px;right:-5px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:99px;border:2px solid var(--white);background:#1F8A4C;color:var(--white);font-size:.75rem;font-weight:700;line-height:1}
 @media (max-width:760px){.step-nav{padding-right:3.1rem}.step-nav .btn:not([hidden]){min-width:8rem}} /* keeps Next clear of the WhatsApp button */
+/* Soft: boxes glow gently when you tap in, photos fade in once they have arrived */
+.step label{transition:color .3s ease}
+.step input:not([type="checkbox"]),.step select,.step textarea{transition:border-color .35s ease,box-shadow .45s var(--quint),background-color .35s ease}
+.step input:not([type="checkbox"]):focus,.step select:focus,.step textarea:focus{border-color:var(--maroon);background-color:#FFFBF0;box-shadow:0 0 0 5px rgba(255,190,41,.4)}
+.step label:has(+ :focus){color:#B4552A}
+.pick img.wait{opacity:0}
+.pick img{transition:opacity .5s ease}
+@media (prefers-reduced-motion:no-preference){
+  .pick img{transition:opacity .5s ease,scale .8s var(--quint)}
+  .pick img.wait{scale:1.08}
+  .pick:has(input:checked) img{scale:1.05}
+  .pick > span,.pill > span{transition:background-color .35s ease,border-color .35s ease,color .3s ease,box-shadow .35s ease,transform .6s var(--quint)}
+  .pick:active > span,.pill:active > span{transform:scale(.95);transition:transform .25s var(--quint)}
+  .pick em{transition:color .3s ease}
+  .step-tabs button{transition:background-color .35s ease,color .35s ease,box-shadow .3s ease,transform .3s var(--quint),scale .6s var(--quint)}
+}
 /* Small touches: presses squish and spring back, ticks pop, steps slide the way you are going */
 .pick > span,.pill > span,.pick-more,.step-back,.step-tabs button,.step-nav .btn{transform-origin:var(--px,50%) var(--py,50%)}
-.step-tabs button{position:relative}
-.step-tabs button::before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--quint),background-color .3s ease}
-.step-tabs button.done::before,.step-tabs button[aria-current]::before{transform:none}
-.step-tabs button[aria-current]::before{background:var(--maroon)}
-.step-tabs b{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;margin-left:.3rem;padding:0 .3rem;box-sizing:border-box;border-radius:99px;background:var(--gold);color:var(--maroon);font-size:.75rem;font-weight:700;line-height:1;vertical-align:1px}
 @media (prefers-reduced-motion:no-preference){
-  .pick img{transition:box-shadow .25s var(--quint),scale .8s var(--spring)}
-  .pick:active img{scale:.97;transition:box-shadow .2s var(--quint),scale var(--press-in) var(--quint)}
   .pick > span::after{transition:background-color .2s ease,border-color .2s ease}
   .pick:has(input:checked) > span::after{animation:tick-pop .5s var(--spring) both}
   .pick-more,.step-back,.step-tabs button,.step-nav .btn{transition:scale var(--press-out) var(--spring),background-color .2s ease,color .2s ease,box-shadow .2s ease}
   .pick-more:active,.step-nav .btn:active{scale:.95;transition:scale var(--press-in) var(--quint)}
   .step-back:active,.step-tabs button:active{scale:.92;transition:scale var(--press-in) var(--quint)}
-  .step.in-next{animation:step-next .42s var(--quint) both}
-  .step.in-back{animation:step-back .42s var(--quint) both}
+  .step.in-next{animation:step-next .55s var(--quint) both}
+  .step.in-back{animation:step-back .55s var(--quint) both}
   .pick.fresh{animation:pick-in .45s var(--quint) both;animation-delay:calc(var(--i,0) * 28ms)}
   .step.in-next .my-trip li{animation:chip-in .5s var(--spring) both;animation-delay:calc(.12s + var(--i,0) * 45ms)}
   .step-tabs b.bump{animation:tick-pop .45s var(--spring)}
 }
-@media (hover:hover){.pick:hover img{box-shadow:0 0 0 3px var(--gold)}.pick:has(input:checked):hover img{box-shadow:0 0 0 4px var(--maroon)}.pick-more:hover{background:var(--maroon);color:var(--gold)}}
+@media (hover:hover){.pick:hover > span,.pill:hover > span{border-color:var(--maroon)}.pick-more:hover{background:var(--maroon);color:var(--gold)}}
 @keyframes tick-pop{from{transform:scale(.3) rotate(-25deg)}to{transform:none}}
-@keyframes step-next{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
-@keyframes step-back{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes step-next{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes step-back{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes pick-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes chip-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .step-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .step-nav .btn:not([hidden]){min-width:9rem;min-height:52px}
-.step-back{min-height:48px;padding:0 .6rem 0 0;border:0;background:none;color:var(--maroon);font:700 1rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.step-back{min-height:52px;padding:0 1.2rem;border:2px solid var(--maroon);border-radius:var(--r-sm);background:var(--white);color:var(--maroon);font:400 1.25rem var(--display);text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
 /* Photos to tap */
 .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem .7rem}
 .picks.short .pick:nth-child(n+9):not(:has(input:checked)){display:none}
-.pick > span{display:block}
-.pick img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r-md);background:#F3E2BC;transition:box-shadow .2s ease}
-.pick em{display:block;margin-top:.35rem;font-style:normal;font-weight:600;font-size:.88rem;line-height:1.2;color:var(--ink)}
-.pick > span::after{content:"";position:absolute;top:.45rem;right:.45rem;width:26px;height:26px;box-sizing:border-box;border-radius:50%;border:2px solid var(--white);background:rgba(43,10,21,.28) center/15px no-repeat}
-.pick:has(input:checked) img{box-shadow:0 0 0 4px var(--maroon)}
-.pick:has(input:checked) em{color:var(--maroon)}
+.pick > span{position:relative;display:flex;flex-direction:column;height:100%;box-sizing:border-box;border:2px solid #A97F2C;border-radius:var(--r-md);overflow:hidden;background:var(--white);box-shadow:0 3px 0 rgba(169,127,44,.35);transition:background-color .2s ease,border-color .2s ease,transform var(--press-out) var(--spring)}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:1/.86;object-fit:cover;background:#F3E2BC}
+.pick em{flex:1;display:flex;align-items:center;justify-content:center;padding:.4rem .25rem .45rem;font-style:normal;font-weight:700;font-size:.88rem;line-height:1.15;text-align:center;color:var(--maroon)}
+.pick > span::after{content:"";position:absolute;top:.35rem;right:.35rem;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid var(--maroon);background:var(--white) center/15px no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='%238D153A' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.pick:has(input:checked) > span{background:var(--maroon);border-color:var(--maroon);box-shadow:0 0 0 2px var(--maroon)}
+.pick:has(input:checked) em{color:var(--gold)}
 .pick:has(input:checked) > span::after{border-color:var(--gold);background-color:var(--maroon);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23FFBE29' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.pick-more{display:block;width:100%;margin-top:1rem;min-height:46px;border-radius:var(--r-sm);border:2px solid var(--maroon);background:transparent;color:var(--maroon);font:700 1rem var(--body);cursor:pointer}
+.pick-more{width:100%;margin-top:1rem;min-height:46px;border-radius:var(--r-sm);border:2px solid var(--maroon);background:transparent;color:var(--maroon);font:700 1rem var(--body);cursor:pointer}
+.pick-more{display:flex;align-items:center;justify-content:center;gap:.5rem;box-shadow:0 3px 0 rgba(141,21,58,.28)}
+.pick-more::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.pick-more[aria-expanded="true"]::after{margin-top:5px;transform:rotate(225deg)}
 .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.pill > span{display:flex;align-items:center;min-height:44px;padding:.3rem .95rem;border-radius:999px;border:2px solid #E9CF92;background:var(--bg);font-weight:600;font-size:.92rem}
+.pill > span{display:flex;align-items:center;min-height:46px;padding:.3rem 1rem;border-radius:var(--r-md);border:2px solid #A97F2C;background:var(--white);box-shadow:0 3px 0 rgba(169,127,44,.35);color:var(--maroon);font-weight:700;font-size:.92rem}
+.pill em::before{content:"+";margin-right:.45rem;font-weight:700}
 .pill em{font-style:normal}
 .pill:has(input:checked) > span{background:var(--maroon);border-color:var(--maroon);color:var(--white)}
 .pill:has(input:checked) em::before{content:"\2713";margin-right:.4rem;color:var(--gold)}
-@media (max-width:760px){.picks{grid-template-columns:repeat(3,1fr);gap:.8rem .6rem}.picks.short .pick:nth-child(n+7):not(:has(input:checked)){display:none}.pick em{font-size:.84rem}.row.is-pair{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.picks{grid-template-columns:repeat(3,1fr);gap:.8rem .6rem}.picks.short .pick:nth-child(n+7):not(:has(input:checked)){display:none}.pick em{font-size:.82rem}.row.is-pair{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.chip > span{transition:none}.chip:active > span{transform:none}}
 .my-trip{padding:1rem 1.1rem;border-radius:var(--r-md);background:var(--maroon);color:var(--white)}
 .my-trip h4{margin:0 0 .55rem;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em;color:var(--gold)}
@@ -1761,10 +1780,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       <form id="trip-form" novalidate>
         <h3 class="form-title">Plan your trip</h3>
         <ol class="step-tabs" hidden>
-          <li><button type="button" data-step="0">When</button></li>
-          <li><button type="button" data-step="1">Places</button></li>
-          <li><button type="button" data-step="2">Activities</button></li>
-          <li><button type="button" data-step="3">Send</button></li>
+          <li><button type="button" data-step="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4"/></svg>When</button></li>
+          <li><button type="button" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>Places</button></li>
+          <li><button type="button" data-step="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.500 6 .800-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6L3.400 9.800l6-.800z"/></svg>Activities</button></li>
+          <li><button type="button" data-step="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.500l7 3 3 7zM10 13.500L21 3"/></svg>Send</button></li>
         </ol>
 
         <fieldset class="step">
@@ -2938,6 +2957,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     stepAt = Math.max(0, Math.min(steps.length - 1, i));
     steps.forEach(function(st, k){
       st.hidden = k !== stepAt; st.classList.remove("in-next", "in-back");
+      if (k === stepAt && !quiet) loadPics(st, true);
       if (k === stepAt && !quiet && was !== stepAt) st.classList.add(stepAt > was ? "in-next" : "in-back");
     });
     tabs4.forEach(function(t, k){ t.classList.toggle("done", k < stepAt); if (k === stepAt) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current"); });
@@ -2963,6 +2983,22 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       b.setAttribute("aria-expanded", open); b.textContent = open ? "Show fewer" : all;
     });
   });
+  // Photos: the first ones load well before the form is reached, the rest when their step opens. Each fades in when ready
+  function loadPics(box, all){
+    [].forEach.call(box.querySelectorAll(".pick img"), function(im, k){ if (all || k < 8) im.loading = "eager"; });
+  }
+  [].forEach.call(form.querySelectorAll(".pick img"), function(im){
+    if (im.complete && im.naturalWidth) return;
+    im.classList.add("wait");
+    ["load", "error"].forEach(function(t){ im.addEventListener(t, function(){ im.classList.remove("wait"); }, { once: true }); });
+  });
+  if ("IntersectionObserver" in window) {
+    var picIO = new IntersectionObserver(function(es){
+      if (!es[es.length - 1].isIntersecting) return;
+      picIO.disconnect(); steps.forEach(function(st){ loadPics(st); });
+    }, { rootMargin: "250% 0px" });
+    picIO.observe(form);
+  }
   form.querySelector(".step-tabs").hidden = stepNav.hidden = false; form.classList.add("stepped");
   function updateSend(){
     showTrip();
