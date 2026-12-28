@@ -666,7 +666,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .wa-float{position:fixed;right:1.1rem;bottom:calc(1.1rem + env(safe-area-inset-bottom));z-index:35;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--maroon);color:var(--white);text-decoration:none;box-shadow:0 10px 26px rgba(141,21,58,.35);opacity:0;visibility:hidden;transform:translateY(20px) scale(.9);transition:opacity .35s ease, transform .35s var(--ease), visibility 0s .35s}
 .wa-float svg{width:30px;height:30px}
 .wa-float .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.wa-float.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease, transform .35s var(--ease)}
+.wa-float.show{opacity:1;visibility:visible;transform:none;transition:translate .3s ease,opacity .35s ease, transform .35s var(--ease)}
 .wa-float:hover{background:var(--maroon-dk)}
 
 /* Responsive */
@@ -814,7 +814,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .gallery-tabs button,.acts-arrows button,.menu-btn{transition:background-color .2s var(--quint),color .2s var(--quint),border-color .2s var(--quint),opacity .2s var(--quint),scale var(--press-out) var(--spring)}
   .gallery-tabs button:active,.acts-arrows button:active,.menu-btn:active{scale:.92;transition:background-color .2s var(--quint),color .2s var(--quint),border-color .2s var(--quint),opacity .2s var(--quint),scale var(--press-in) var(--quint)}
   .wa-float{transition:opacity .35s ease,transform .35s var(--ease),visibility 0s .35s,scale var(--press-out) var(--spring)}
-  .wa-float.show{transition:opacity .35s ease,transform .35s var(--ease),scale var(--press-out) var(--spring)}
+  .wa-float.show{transition:translate .3s ease,opacity .35s ease,transform .35s var(--ease),scale var(--press-out) var(--spring)}
   .wa-float.show:active{scale:.88;transition:opacity .35s ease,transform .35s var(--ease),scale var(--press-in) var(--quint)}
 }
 /* Micro-interactions: field shake on errors, tick on send, loading shimmer on photos */
@@ -962,27 +962,28 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 }
 /* The form in one colour: maroon for what is chosen or next, one soft grey line for everything else */
 #trip-form{--line:#CFC3BC;--soft:0 2px 6px rgba(43,10,21,.07)}
-.step-tabs.step-tabs button{display:block;width:100%;box-sizing:border-box;margin:0;padding:0;border-radius:12px;font:600 .9rem/1 var(--body);text-align:center;cursor:pointer;transition:background-color .35s ease,color .35s ease,border-color .35s ease,scale .6s var(--quint);min-height:46px;border:1.5px solid var(--line);background:var(--white);box-shadow:var(--soft);color:var(--maroon)}
-.step-tabs.step-tabs button:active{scale:.95}
-.step-tabs.step-tabs button:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
-@media (max-width:380px){.step-tabs.step-tabs button{font-size:.8rem}}
-.step-tabs.step-tabs button[aria-current]{background:var(--maroon);border-color:var(--maroon);color:var(--white);box-shadow:none}
 .step.step input:not([type="checkbox"]),.step.step select,.step.step textarea{border:1.5px solid #8F7F78}
 .step.step input:not([type="checkbox"]):focus,.step.step select:focus,.step.step textarea:focus{border-color:var(--maroon);background-color:var(--white);box-shadow:0 0 0 4px rgba(141,21,58,.13)}
 .step label:has(+ :focus){color:var(--maroon)}
 .step .req,.step .opt{color:#6B5A60;font-weight:500}
-.pick.pick > span,.pill.pill > span{border:1.5px solid var(--line);box-shadow:var(--soft)}
+/* Buttons as everywhere else on the site: 8px corners, a 2px maroon outline, gold on maroon when chosen */
+.step-tabs.step-tabs button{display:block;width:100%;box-sizing:border-box;margin:0;padding:0;min-height:46px;border:2px solid var(--maroon);border-radius:var(--r-sm);background:var(--white);box-shadow:none;color:var(--maroon);font:400 .98rem/1 var(--display);letter-spacing:.02em;text-transform:uppercase;text-align:center;cursor:pointer;transition:background-color .35s ease,color .35s ease,scale .6s var(--quint)}
+.step-tabs.step-tabs button[aria-current]{background:var(--maroon);color:var(--gold)}
+.step-tabs.step-tabs button:active{scale:.95}
+.step-tabs.step-tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.step-back.step-back{border:2px solid var(--maroon);box-shadow:none}
+.step-nav.step-nav > button,.step .send-row .btn.btn{border-radius:var(--r-sm)}
+.pill.pill > span{border:2px solid var(--maroon);border-radius:var(--r-sm);box-shadow:none;font:400 1rem/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.pill.pill em::before{content:none}
+.pill.pill:has(input:checked) > span{background:var(--maroon);color:var(--gold)}
+.pick.pick > span{border:1.5px solid var(--line);box-shadow:var(--soft)}
 .pick.pick > span::after{opacity:0;border:0;background-color:var(--maroon)}
 .pick.pick:has(input:checked) > span{background:var(--white);border-color:var(--maroon);box-shadow:0 0 0 2px var(--maroon)}
 .pick.pick:has(input:checked) > span::after{opacity:1}
 .pick.pick:has(input:checked) em{color:var(--maroon)}
-.pill.pill:has(input:checked) > span{background:var(--white);border-color:var(--maroon);box-shadow:0 0 0 2px var(--maroon);color:var(--maroon)}
-.pill.pill em::before{content:none}
-.pill.pill:has(input:checked) em::before{content:"\2713";color:var(--maroon)}
 .pick-more.pick-more{border:0;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:5px;margin-top:.6rem}
 .pick-more.pick-more:hover{background:none;color:var(--maroon)}
 .step-nav .btn.btn,.step .send-row .btn.btn{box-shadow:none}
-.step-back.step-back{border:1.5px solid var(--line);box-shadow:var(--soft)}
 .step .my-trip{padding:0 0 1rem;border-radius:0;border-bottom:1.5px solid var(--line);background:none;color:var(--ink)}
 .step .my-trip h4{display:none}
 .step .my-trip ul{display:block;line-height:1.55}
@@ -1821,7 +1822,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
         <fieldset class="step">
           <legend tabindex="-1">When are you coming?</legend>
-          <p class="pick-hint">Not sure yet? Just tap Next.</p>
+          <p class="pick-hint">Not sure yet? Leave it blank.</p>
           <label for="arrive">Arrival date</label>
           <input id="arrive" name="arrive" type="date" aria-describedby="arrive-err">
           <p class="err" id="arrive-err" hidden>That date has already passed.</p>
@@ -1845,7 +1846,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
         <fieldset class="step">
           <legend tabindex="-1">Where would you love to go?</legend>
-          <p class="pick-hint">Tap any you like. Not sure? Just tap Next.</p>
+          <p class="pick-hint">Choose any you like.</p>
           <!-- Same places as the map and the Places to see cards -->
           <div class="picks" id="pick-places">
             <label class="chip pick"><input type="checkbox" switch role="checkbox" name="place" value="Sigiriya"><span><img src="images/pick/sigiriya.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Sigiriya</em></span></label>
@@ -1876,7 +1877,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
         <fieldset class="step">
           <legend tabindex="-1">What would you love to do?</legend>
-          <p class="pick-hint">Tap any you like, or just tap Next.</p>
+          <p class="pick-hint">Choose any you like.</p>
           <!-- Same activities as the Activities cards -->
           <div class="picks" id="pick-acts">
             <label class="chip pick"><input type="checkbox" switch role="checkbox" name="extra" value="Whale watching"><span><img src="images/pick/act-whales.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><em>Whale watching</em></span></label>
@@ -2521,6 +2522,22 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     el.style.setProperty("--py", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
   }, { passive: true, capture: true });
   var floatBtn = document.querySelector(".wa-float");
+  /* It stays on screen everywhere, but moves up when it would sit on top of the form's own buttons */
+  (function(){
+    var mine = [].slice.call(document.querySelectorAll(".step-next,.step-back,#send-wa,#send-mail")), was = 0, wait = false;
+    function place(){
+      wait = false;
+      var vh = document.documentElement.clientHeight, gap = 12, h = floatBtn.offsetHeight, x = floatBtn.offsetLeft, foot = vh - 18, lift = 0;
+      mine.map(function(e){ return e.getBoundingClientRect(); }).filter(function(b){ return b.width && b.right > x - 4; })
+        .sort(function(a, b){ return b.top - a.top; })
+        .forEach(function(b){ if (b.top < foot - lift + gap && b.bottom > foot - lift - h - gap) lift = foot - b.top + gap; });
+      if (lift === was) return;
+      was = lift; floatBtn.style.translate = lift ? "0 " + (-Math.round(lift)) + "px" : "";
+    }
+    function ask(){ if (!wait) { wait = true; requestAnimationFrame(place); } }
+    window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask);
+    if ("ResizeObserver" in window) new ResizeObserver(ask).observe(document.getElementById("trip-form"));
+  })();
   var hero = document.querySelector(".hero");
   var heroH = hero.offsetHeight;
   window.addEventListener("resize", function(){ heroH = hero.offsetHeight; }, { passive: true });
@@ -2875,6 +2892,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var current = places.filter(function(p){ return p.id === "jaffna"; })[0];
   var toast = document.getElementById("trip-toast"), toastText = document.getElementById("trip-toast-text"), toastTimer = 0;
   function boxesFor(p){ var b = document.querySelector('.chip input[value="' + (p.id === "airport" ? "Airport transfer only" : p.n) + '"]'); return b ? [b] : []; }
+  function pair(b){ // "just an airport transfer" and places rule each other out
+    if (!b.checked || b.name !== "place") return;
+    var solo = /^Airport/.test(b.value);
+    [].forEach.call(document.querySelectorAll('#trip-form input[name="place"]:checked'), function(o){ if (o !== b && (solo || /^Airport/.test(o.value))) o.checked = false; });
+  }
   function placeById(id){ return places.filter(function(p){ return p.id === id; })[0]; }
   function pinFor(p){ return pins[places.indexOf(p)]; }
   function syncFeat(){
@@ -2903,7 +2925,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   }
   add.addEventListener("click", function(){
     var boxes = boxesFor(current), on = add.getAttribute("aria-pressed") !== "true";
-    boxes.forEach(function(b){ b.checked = on; });
+    boxes.forEach(function(b){ b.checked = on; pair(b); });
     updateSend(); syncAdd();
     say(on ? "✓ Added to your trip" : "Removed from your trip");
   });
@@ -2912,7 +2934,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       var boxes = boxesFor(placeById(btn.getAttribute("data-place")));
       if (!boxes.length) return;
       var on = btn.getAttribute("aria-pressed") !== "true";
-      boxes.forEach(function(b){ b.checked = on; }); updateSend(); syncAdd();
+      boxes.forEach(function(b){ b.checked = on; pair(b); }); updateSend(); syncAdd();
       say(on ? "\u2713 Added to your trip" : "Removed from your trip");
     });
   });
@@ -3056,7 +3078,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   }
   function recheck(e){ checks.forEach(function(c){ if (c.el === e.target && c.el.hasAttribute("aria-invalid")) mark(c, c.bad()); }); }
   form.addEventListener("input", function(e){ recheck(e); updateSend(); });
-  form.addEventListener("change", function(e){ recheck(e); updateSend(); });
+  form.addEventListener("change", function(e){ if (e.target.type === "checkbox") pair(e.target); recheck(e); updateSend(); });
   /* Haptics. Android: a short vibration tick. iPhone: the tiles' checkboxes are native switches,
      so iOS plays its own Taptic tick when a finger taps them (navigator.vibrate doesn't exist there). */
   var canBuzz = typeof navigator.vibrate === "function";
