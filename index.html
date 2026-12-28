@@ -406,9 +406,7 @@ section{scroll-margin-top:76px}
 .acts-viewport::-webkit-scrollbar{display:none}
 .acts-track{list-style:none;margin:0;padding:0 max(1.25rem, calc((100vw - 1200px) / 2));display:flex;gap:1.4rem;width:max-content;will-change:transform}
 .act-card{--stub:172px;position:relative;scroll-snap-align:start;flex:none;width:300px;min-height:380px;border-radius:var(--r-md);padding:1.8rem 1.6rem 1.4rem;display:flex;flex-direction:column;box-shadow:0 14px 22px rgba(141,21,58,.2)}
-.act-card::before{content:"";position:absolute;left:-15px;right:-15px;bottom:calc(var(--stub) - 15px);height:30px;pointer-events:none;background:radial-gradient(circle 15px at 15px 50%,var(--paper) 96%,transparent) left/30px 30px no-repeat,radial-gradient(circle 15px at 15px 50%,var(--paper) 96%,transparent) right/30px 30px no-repeat}
 .pin-mode .act-card{will-change:transform}
-.act-card::after{content:"";position:absolute;left:22px;right:22px;bottom:var(--stub);border-top:2px dashed currentColor;opacity:.35}
 .act-card img{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--stub));object-fit:cover;border-radius:var(--r-md) var(--r-md) 0 0;-webkit-user-drag:none}
 .act-card h3{font-size:1.8rem;line-height:1.05;margin:auto 0 0}
 .act-card p{margin:.6rem 0 0;font-size:.98rem;line-height:1.45;min-height:4.35em}
@@ -741,17 +739,14 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 .acts-deck .acts-viewport{overflow:visible;scroll-snap-type:none;padding:1rem 0 2rem;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .acts-deck .acts-viewport:active{cursor:grabbing}
 .acts-deck .acts-track{display:grid;width:min(320px,74vw);margin:0 auto;padding:0;gap:0;left:-14px;position:relative;will-change:auto}
-.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:400px;box-shadow:none;transform-origin:50% 100%;
-  --hole:calc(100% - var(--stub));
-  -webkit-mask:radial-gradient(circle 15px at 0 var(--hole),transparent 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--hole),transparent 96%,#000) right/51% 100% no-repeat;
-  mask:radial-gradient(circle 15px at 0 var(--hole),transparent 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--hole),transparent 96%,#000) right/51% 100% no-repeat}
+.acts-deck .act-card{grid-area:1 / 1;width:auto;min-height:400px;box-shadow:none;transform-origin:50% 100%}
 .acts-deck .act-card > h3{opacity:var(--w1,1)}
 .acts-deck .act-card > p{opacity:var(--w2,1)}
 /* The section holds still while page scrolling deals the tickets */
 .acts-roll .acts{height:var(--roll-h)}
 .acts-roll .acts-pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center}
 .acts-roll .acts-nav{margin-left:0;margin-right:0;max-width:none}
-.acts-deck .act-card::before{inset:0;height:auto;z-index:1;background:#2b0210;border-radius:inherit;opacity:var(--shade,0)} /* tickets further back sit in shade; real punched holes here, so the ticket behind shows through */
+.acts-deck .act-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#2b0210;border-radius:inherit;opacity:var(--shade,0)} /* cards further back sit in shade */
 .acts-deck .acts-nav,.acts-deck .acts-nav.many{justify-content:center}
 .acts-deck .acts-arrows{gap:1rem}
 .acts-deck .acts-count{position:static;width:auto;min-width:4.2em;height:auto;clip:auto;overflow:visible;order:1;text-align:center;font-weight:600;color:var(--maroon);font-variant-numeric:tabular-nums}
