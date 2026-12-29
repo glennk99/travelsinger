@@ -22,6 +22,9 @@
 <meta name="theme-color" content="#FFBE29">
 <link rel="canonical" href="https://travelsinger.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%238D153A%22/%3E%3Cpath d=%22M14 44 C16 34 20 26 26 22 L38 21 C44 26 48 34 50 44 Z%22 fill=%22%23FFBE29%22/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -347,7 +350,8 @@ section{scroll-margin-top:76px}
 .feat.fold .feat-copy{padding:.2rem 1rem 1.1rem}
 .feat.fold .feat-nav{display:none}
 /* Phones and tablets fold the six favourites; the rest open as photo tiles */
-.feat.fold .feat-slide.is-extra,.feat:not(.fold) .feat-more{display:none}
+.feat .feat-slide.is-extra,.feat:not(.fold) .feat-more{display:none}
+.feat-rest:empty{display:none}.feat-rest{background:var(--paper)}
 .feat-more{padding-top:1.75rem}
 .feat-more > .btn{width:100%;max-width:26rem;margin-inline:auto;display:flex}
 .feat-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:1.25rem}
@@ -1020,6 +1024,46 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 #trip-form .pick > span::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--maroon);opacity:0;transition:opacity .45s ease}
 #trip-form .pick > span.pressed::before{opacity:.2;transition:opacity .14s ease-out}
 #trip-form .pick > span::after{z-index:2}
+/* Add an activity straight from its card */
+.act-card .act-add{flex:none;width:100%;box-sizing:border-box;min-height:46px;margin-top:.9rem;padding:.4rem .8rem;font-size:1.05rem;background:var(--gold);color:var(--maroon)}
+.act-card:is(.c2,.c4) .act-add{background:var(--maroon);color:var(--gold)}
+.act-card .act-add[aria-pressed="true"]{background:var(--white);color:var(--maroon)}
+.acts-deck .act-card .act-add{opacity:var(--w2,1)}
+.act-card.act-card{--stub:226px}
+.acts-deck .act-card{min-height:430px}
+@media (max-width:380px){.act-card.act-card{--stub:236px}}
+.rev-hint.feat-hint,.acts-swipe.feat-hint{opacity:.95}
+@media (min-width:1000px){.feat-tiles{grid-template-columns:repeat(7,minmax(0,1fr))}.feat-tile span{font-size:1.1rem}.feat-tile:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:auto}}
+/* Small icons keep their look but get a finger-sized tap area */
+.nav-mob .soc-sm,.nav-mob .menu-btn{position:relative}
+.nav-mob .soc-sm::after{content:"";position:absolute;inset:-9px -4px}
+.nav-mob .menu-btn::after{content:"";position:absolute;inset:-6px -8px -6px -3px}
+.trip-toast a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+@media (max-width:760px){.rev-ta-card .rev-who .ta-more.ta-more{min-height:44px}}
+/* Steps you have filled in turn gold with a tick */
+.step-tabs.step-tabs button{position:relative}
+.step-tabs.step-tabs button.has:not([aria-current]){background:var(--gold)}
+.step-tabs.step-tabs button.has::after{content:"";position:absolute;top:-9px;right:-7px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid var(--white);background:var(--maroon) center/12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5.5 5.5L20 7' fill='none' stroke='%23FFBE29' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){.step-tabs.step-tabs button.has::after{animation:chip-in .45s var(--spring) both}}
+@media (max-width:380px){.contact-grid{grid-template-columns:minmax(0,1fr)}.step-tabs.step-tabs button{font-size:.86rem}}
+/* Send is WhatsApp green, so it never looks like just another Next */
+#trip-form #send-wa.btn,#trip-form .trip-done .btn{background:#25D366;border-color:#25D366;color:var(--ink);box-shadow:0 3px 0 #15803D}
+#trip-form #send-wa.btn:hover,#trip-form .trip-done .btn:hover{background:#1EBE5B;border-color:#1EBE5B}
+#trip-form #send-wa.btn.pressed{background-color:#1BAF53}
+.wa-float.wa-float.off{opacity:0;visibility:hidden;pointer-events:none}
+/* The ending */
+.trip-done[hidden],.finished .step-tabs,.finished .form-title{display:none !important}
+.trip-done{text-align:center;color:var(--ink)}
+.trip-done img{display:block;width:112px;height:112px;margin:.3rem auto 1.1rem;border-radius:50%;border:4px solid var(--gold);object-fit:cover}
+.trip-done h3{margin:0 0 .7rem;font-size:2.1rem;line-height:1.05;color:var(--maroon);overflow-wrap:anywhere}
+.trip-done h3:focus{outline:none;box-shadow:none}
+.trip-done p{max-width:30ch;margin:0 auto 1.4rem;font-size:1.1rem;line-height:1.5}
+.trip-done .btn{width:100%;box-sizing:border-box;min-height:56px;font-size:1.25rem;border-radius:var(--r-md)}
+.trip-done .trip-back{min-height:44px;margin-top:.7rem;padding:0 1rem;border:0;background:none;color:var(--maroon);font:700 1rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+  .trip-done:not([hidden]) img{animation:chip-in .6s var(--spring) both}
+  .trip-done:not([hidden]) > :not(img){animation:pick-in .5s .12s var(--quint) both}
+}
 </style>
 </head>
 <body>
@@ -1209,8 +1253,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         </div>
       </div>
       <div>
-        <h2 class="glide" id="meet-h">Hi, I'm Damith</h2>
-        <p class="lead">I'm an English-speaking private driver taking guests all around Sri Lanka in a comfortable, <span class="nowrap">air-conditioned</span> car — from Colombo airport (CMB) pickups to custom multi-day tours.</p>
+        <h2 class="glide" id="meet-h">Meet your driver</h2>
+        <p class="lead">I'm an English-speaking private driver taking guests all around Sri Lanka in a comfortable, <span class="nowrap">air-conditioned</span> car, from Colombo airport (CMB) pickups to custom multi-day tours.</p>
         <p class="big">Tell me what you'd love to see and I'll plan an easy route, with good food stops on the way.</p>
         <a class="btn btn-maroon wa-link" href="https://wa.me/94771949981" target="_blank" rel="noopener">Say hello <span class="sr">on WhatsApp (opens in a new tab)</span></a>
       </div>
@@ -1294,7 +1338,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     <div class="feat-pin">
     <div class="wrap">
       <h2 class="glide" id="feat-h">Places to see</h2>
-      <div class="feat-carousel" role="region" aria-roledescription="carousel" aria-label="Places to see">
+      <div class="feat-carousel" role="region" aria-roledescription="carousel" aria-label="Place posters">
         <div class="feat-track" tabindex="0">
         <article class="feat-slide" id="see-jaffna" data-place="jaffna" aria-roledescription="slide" aria-label="1 of 19: Jaffna">
           <div class="feat-stage" style="--fs:33.7;--cy:0.135">
@@ -1614,6 +1658,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   </section>
 
   <!-- ============ PLACES ============ -->
+  <div class="feat-rest"><div class="wrap" id="feat-rest"></div></div>
+
   <section class="places" id="places" aria-labelledby="places-h">
     <div class="wrap">
       <div class="places-head">
@@ -1794,21 +1840,21 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       <div class="acts-viewport" tabindex="0" role="region" aria-label="Activities, scroll sideways for more">
         <!-- Activity photos, Unsplash License: whales Jeremy Mowery, ayurveda Charanjeet Dhiman, safari Tom Paisley, train Olga Bykova, cooking and food Zoshua Colah, surf Kevin Olson, tea Asantha Abeysooriya, gathering Shyaman Prasad, rafting Chandan Chaurasia, village Ishan Kahapola Arachchi, galle Rahul Singh Bhadoriya, dance Thilina Alagiyawanna, sanctuary Manun Thakur, turtles Josué Soto -->
         <ul class="acts-track" id="acts-track">
-          <li class="act-card c1"><span class="act-photo"><img src="images/acts/whales.webp" alt="A whale tail above the blue sea" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Whale watching</h3><p>Early boats from Mirissa, November to April.</p></li>
-          <li class="act-card c2"><span class="act-photo"><img src="images/acts/ayurveda.webp" alt="Warm oil poured over the forehead in an Ayurveda treatment" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Ayurveda massage</h3><p>Traditional treatments to unwind after a long day.</p></li>
-          <li class="act-card c3"><span class="act-photo"><img src="images/acts/safari.webp" alt="A safari jeep beside a wild elephant" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Safari jeeps</h3><p>Yala, Udawalawe and Wilpattu national parks.</p></li>
-          <li class="act-card c4"><span class="act-photo"><img src="images/acts/train.webp" alt="Looking along the blue hill country train" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Train tickets</h3><p>The famous hill country ride. I bring your bags and meet you at the other end.</p></li>
-          <li class="act-card c1"><span class="act-photo"><img src="images/acts/cooking.webp" alt="Sri Lankan rice and curry on a banana leaf" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Cooking class</h3><p>Learn to make a proper rice and curry.</p></li>
-          <li class="act-card c2"><span class="act-photo"><img src="images/acts/food.webp" alt="Hoppers and curries on leaf-lined plates" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Local food stops</h3><p>Hoppers, kottu and fresh king coconut.</p></li>
-          <li class="act-card c3"><span class="act-photo"><img src="images/acts/surf.webp" alt="A surfer riding a wave at sunset" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Surf lessons</h3><p>Beginner waves at Weligama (November to April) and Arugam Bay (May to October).</p></li>
-          <li class="act-card c4"><span class="act-photo"><img src="images/acts/tea.webp" alt="A tea picker at work" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Tea factory visit</h3><p>See how Ceylon tea is picked and made.</p></li>
-          <li class="act-card c1"><span class="act-photo"><img src="images/acts/gathering.webp" alt="A herd of elephants on the grass" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Elephant gathering</h3><p>Hundreds of elephants at Minneriya, July to September.</p></li>
-          <li class="act-card c2"><span class="act-photo"><img src="images/acts/rafting.webp" alt="A raft going through white water" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>White water rafting</h3><p>Rapids on the Kelani river at Kitulgala.</p></li>
-          <li class="act-card c3"><span class="act-photo"><img src="images/acts/village.webp" alt="Canoes on a quiet village lake" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Village tour</h3><p>Bullock cart, lake canoe and a home-cooked lunch near Sigiriya.</p></li>
-          <li class="act-card c4"><span class="act-photo"><img src="images/acts/galle.webp" alt="Galle Fort lighthouse and ramparts" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Galle Fort walk</h3><p>The ramparts, lighthouse and old Dutch streets at sunset.</p></li>
-          <li class="act-card c1"><span class="act-photo"><img src="images/acts/dance.webp" alt="A dancer in traditional Sri Lankan costume" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Kandyan dance show</h3><p>Drummers, dancers and fire walkers in Kandy.</p></li>
-          <li class="act-card c2"><span class="act-photo"><img src="images/acts/sanctuary.webp" alt="Young elephants together" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Elephant sanctuary</h3><p>Rescued baby elephants at feeding time, like at Udawalawe.</p></li>
-          <li class="act-card c3"><span class="act-photo"><img src="images/acts/turtles.webp" alt="Baby turtles on the sand" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Turtle hatchery</h3><p>Help release baby turtles into the sea near Bentota and Kosgoda.</p></li>
+          <li class="act-card c1"><span class="act-photo"><img src="images/acts/whales.webp" alt="A whale tail above the blue sea" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Whale watching</h3><p>Early boats from Mirissa, November to April.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c2"><span class="act-photo"><img src="images/acts/ayurveda.webp" alt="Warm oil poured over the forehead in an Ayurveda treatment" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Ayurveda massage</h3><p>Traditional treatments to unwind after a long day.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c3"><span class="act-photo"><img src="images/acts/safari.webp" alt="A safari jeep beside a wild elephant" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Safari jeeps</h3><p>Yala, Udawalawe and Wilpattu national parks.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c4"><span class="act-photo"><img src="images/acts/train.webp" alt="Looking along the blue hill country train" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Train tickets</h3><p>The famous hill country ride. I bring your bags and meet you at the other end.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c1"><span class="act-photo"><img src="images/acts/cooking.webp" alt="Sri Lankan rice and curry on a banana leaf" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Cooking class</h3><p>Learn to make a proper rice and curry.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c2"><span class="act-photo"><img src="images/acts/food.webp" alt="Hoppers and curries on leaf-lined plates" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Local food stops</h3><p>Hoppers, kottu and fresh king coconut.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c3"><span class="act-photo"><img src="images/acts/surf.webp" alt="A surfer riding a wave at sunset" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Surf lessons</h3><p>Beginner waves at Weligama (November to April) and Arugam Bay (May to October).</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c4"><span class="act-photo"><img src="images/acts/tea.webp" alt="A tea picker at work" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Tea factory visit</h3><p>See how Ceylon tea is picked and made.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c1"><span class="act-photo"><img src="images/acts/gathering.webp" alt="A herd of elephants on the grass" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Elephant gathering</h3><p>Hundreds of elephants at Minneriya, July to September.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c2"><span class="act-photo"><img src="images/acts/rafting.webp" alt="A raft going through white water" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>White water rafting</h3><p>Rapids on the Kelani river at Kitulgala.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c3"><span class="act-photo"><img src="images/acts/village.webp" alt="Canoes on a quiet village lake" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Village tour</h3><p>Bullock cart, lake canoe and a home-cooked lunch near Sigiriya.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c4"><span class="act-photo"><img src="images/acts/galle.webp" alt="Galle Fort lighthouse and ramparts" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Galle Fort walk</h3><p>The ramparts, lighthouse and old Dutch streets at sunset.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c1"><span class="act-photo"><img src="images/acts/dance.webp" alt="A dancer in traditional Sri Lankan costume" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Kandyan dance show</h3><p>Drummers, dancers and fire walkers in Kandy.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c2"><span class="act-photo"><img src="images/acts/sanctuary.webp" alt="Young elephants together" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Elephant sanctuary</h3><p>Rescued baby elephants at feeding time, like at Udawalawe.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
+          <li class="act-card c3"><span class="act-photo"><img src="images/acts/turtles.webp" alt="Baby turtles on the sand" width="720" height="576" loading="lazy" decoding="async" draggable="false"></span><h3>Turtle hatchery</h3><p>Help release baby turtles into the sea near Bentota and Kosgoda.</p><button type="button" class="btn act-add" aria-pressed="false">Add to my trip</button></li>
         </ul>
       </div>
     </div>
@@ -1963,6 +2009,14 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
           </div>
         </fieldset>
 
+        <div class="trip-done" id="trip-done" hidden>
+          <img src="images/damith-face.jpg" alt="Damith" width="300" height="300" loading="lazy" decoding="async">
+          <h3 tabindex="-1"></h3>
+          <p></p>
+          <a class="btn" id="done-wa" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Open WhatsApp again <span class="sr">(opens in a new tab)</span></a>
+          <button type="button" class="trip-back">Change my trip</button>
+        </div>
+
         <div class="step-nav" hidden>
           <button type="button" class="step-back">Back</button>
           <button type="button" class="btn btn-maroon step-next">Next</button>
@@ -2057,7 +2111,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     if (!track) return;
     var sec = document.getElementById("featured");
     var slides = [].slice.call(track.querySelectorAll(".feat-slide"));
-    // FAVOURITES: the places that fold on phones, in the order they appear on the page. The rest go behind "See all places"
+    // FAVOURITES: the places shown as posters, in the order they appear on the page. The rest go behind "See all places"
     var FAVOURITES = ["sigiriya", "kandy", "ella", "yala", "galle", "mirissa"];
     var everySlide = slides;
     var favSlides = everySlide.filter(function(s){ return FAVOURITES.indexOf(s.getAttribute("data-place")) > -1; });
@@ -2162,6 +2216,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       if (e.touches.length) return;
       finger = false; clearTimeout(foldTimer); foldTimer = setTimeout(foldRest, 130);
     }, { passive: true }); });
+    var moreBox = sec.querySelector(".feat-more"), foldHome = moreBox.parentNode, restBox = document.getElementById("feat-rest");
+    useSlides(favSlides);
     slides.forEach(function(s, i){
       var b = document.createElement("button");
       b.type = "button";
@@ -2221,7 +2277,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       if (want === stack && want) { onPageScroll(); return; }
       if (!want && sec.classList.contains("fold") && foldW === track.clientWidth) { foldPaint(); return; } // only the address bar moved
       stack = want;
-      useSlides(stack ? everySlide : favSlides); cur = -1;
+      useSlides(favSlides); cur = -1;
+      (stack ? restBox : foldHome).appendChild(moreBox);   // on desktop the section is pinned, so "See all places" sits just below it
       sec.classList.toggle("stack", stack);
       sec.classList.toggle("fold", !stack);
       sec.style.setProperty("--step", stepY() + "px");
@@ -2571,8 +2628,11 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   /* It stays on screen everywhere, but moves up when it would sit on top of the form's own buttons */
   (function(){
     var mine = [].slice.call(document.querySelectorAll(".step-next,.step-back,.own-add,#send-wa,#send-mail")), was = 0, wait = false;
+    // On the last step the form has its own WhatsApp button, with the whole trip in it
+    var ends = [].slice.call(document.querySelectorAll("#trip-form .step:last-of-type,#trip-done"));
     function place(){
       wait = false;
+      floatBtn.classList.toggle("off", root.classList.contains("trip-ready") && ends.some(function(e){ var b = e.getBoundingClientRect(); return b.height && b.top < window.innerHeight - 90 && b.bottom > 90; }));
       var gap = 8, h = floatBtn.offsetHeight, x = floatBtn.offsetLeft, lift = 0,
         moved = parseFloat((getComputedStyle(floatBtn).translate || "").split(" ")[1]) || 0, r = floatBtn.getBoundingClientRect(), foot = (r.top + r.bottom + h) / 2 - moved;
       mine.map(function(e){ return e.getBoundingClientRect(); }).filter(function(b){ return b.width && b.right > x - 4; })
@@ -2946,7 +3006,22 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   }
   function placeById(id){ return places.filter(function(p){ return p.id === id; })[0]; }
   function pinFor(p){ return pins[places.indexOf(p)]; }
+  // Activities: each card ticks the same activity in the form
+  function actBox(btn){
+    var n = btn.closest(".act-card").querySelector("h3").textContent;
+    return [].filter.call(document.querySelectorAll('#trip-form input[name="extra"]'), function(i){ return i.value === n; })[0];
+  }
+  var actAdds = [].slice.call(document.querySelectorAll(".act-add"));
+  actAdds.forEach(function(btn){
+    btn.setAttribute("aria-describedby", (btn.closest(".act-card").querySelector("h3").id = "act-" + actBox(btn).value.toLowerCase().replace(/[^a-z]+/g, "-")));
+    btn.addEventListener("click", function(){
+      var b = actBox(btn); b.checked = !b.checked; updateSend();
+      buzz(b.checked ? 18 : 11);
+      say(b.checked ? "\u2713 Added to your trip" : "Removed from your trip");
+    });
+  });
   function syncFeat(){
+    actAdds.forEach(function(btn){ var on = actBox(btn).checked; btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Added \u2713" : "Add to my trip"; });
     [].forEach.call(document.querySelectorAll(".feat-add"), function(btn){
       var bx = boxesFor(placeById(btn.getAttribute("data-place")));
       var on = bx.length > 0 && bx.every(function(b){ return b.checked; });
@@ -3067,12 +3142,33 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       b.textContent = v.length ? "Change" : "Add";
       b.setAttribute("aria-label", b.textContent + " " + li.querySelector("b").textContent.toLowerCase());
     });
+    [form.arrive.value || form.days.value, w.places.length, w.acts.length].forEach(function(v, k){
+      var t = tabs4[k], sr = t.querySelector(".sr");
+      t.classList.toggle("has", !!v);
+      if (v && !sr) t.insertAdjacentHTML("beforeend", '<span class="sr"> (filled in)</span>'); else if (!v && sr) sr.remove();
+    });
     tripBox.hidden = false; stepLabels();
   }
   /* One question at a time. Without JavaScript the whole form simply shows */
   var steps = [].slice.call(form.querySelectorAll(".step")), tabs4 = [].slice.call(form.querySelectorAll(".step-tabs button"));
   var stepNav = form.querySelector(".step-nav"), back = form.querySelector(".step-back"), nextStep = form.querySelector(".step-next"), stepAt = 0;
   var fixing = false;   // came from a Change button: one tap on Done goes straight back to the last step
+  /* The ending: a thank you from Damith. The person still has to press send in WhatsApp or their email, so it says so */
+  var done = document.getElementById("trip-done"), doneWa = document.getElementById("done-wa");
+  function finish(how){
+    var tall = form.offsetHeight, first = nameEl.value.trim().split(/\s+/)[0], wa = how === "WhatsApp";
+    done.querySelector("h3").textContent = "Thank you, " + first + "!";
+    done.querySelector("p").textContent = "Just press send in " + how + ". I'll reply with your route and one clear price.";
+    doneWa.hidden = !wa; doneWa.style.display = wa ? "" : "none"; doneWa.href = send.href;
+    steps.forEach(function(st){ st.hidden = true; });
+    stepNav.classList.add("one"); back.hidden = nextStep.hidden = true;
+    done.hidden = false; form.classList.add("finished");
+    var top = form.getBoundingClientRect().top;
+    if (top < 70 || top > window.innerHeight * .5) window.scrollTo({ top: window.pageYOffset + top - 80, behavior: "instant" });
+    done.querySelector("h3").focus({ preventScroll: true });
+    grow(tall);
+  }
+  done.querySelector(".trip-back").addEventListener("click", function(){ toStep(steps.length - 1); });
   function stepLabels(){ nextStep.textContent = fixing ? "Done" : "Next"; }
   function stepOk(){ // the date and days are checked before moving on
     if (stepAt !== 0) return true;
@@ -3108,6 +3204,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     addOwn(ownPlace); addOwn(ownExtra);
     var was = stepAt, tall = form.offsetHeight;
     fixing = !!fix;
+    done.hidden = true; form.classList.remove("finished");
     stepAt = Math.max(0, Math.min(steps.length - 1, i));
     steps.forEach(function(st, k){
       st.hidden = k !== stepAt; st.classList.remove("in-next", "in-back");
@@ -3202,6 +3299,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   });
   toStep(0, true);
   updateSend();
+  root.classList.add("trip-ready");
   var sentTimer = null, sendHTML = send.innerHTML;
   send.addEventListener("click", function(e){
     updateSend();
@@ -3210,7 +3308,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       send.classList.add("sent");
       send.innerHTML = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Opening WhatsApp</span>';
       clearTimeout(sentTimer);
-      sentTimer = setTimeout(function(){ send.classList.remove("sent"); send.innerHTML = sendHTML; }, 3000);
+      sentTimer = setTimeout(function(){ send.classList.remove("sent"); send.innerHTML = sendHTML; if (stepAt === steps.length - 1) finish("WhatsApp"); }, 900);
     }, 0);
   });
 
@@ -3222,7 +3320,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua);
   var SUBJECT = "Trip enquiry from travelsinger.com";
-  var mailBody = "";
+  var mailBody = "", fromForm = false;
   function enc(v){ return encodeURIComponent(v); }
   function gmailWeb(){ return "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(EMAIL) + "&su=" + enc(SUBJECT) + "&body=" + enc(mailBody); }
   function mailtoUrl(){ return "mailto:" + EMAIL + "?subject=" + enc(SUBJECT) + "&body=" + enc(mailBody); }
@@ -3233,7 +3331,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     return gmailWeb();
   }
   function openSheet(body){
-    mailBody = body;
+    mailBody = body; fromForm = false;
     optGmail.href = gmailHref();
     if (!isIOS && !isAndroid) { optGmail.target = "_blank"; optGmail.rel = "noopener"; } else { optGmail.removeAttribute("target"); }
     optMail.href = mailtoUrl();
@@ -3269,7 +3367,8 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   document.querySelectorAll(".email-link").forEach(function(a){
     a.addEventListener("click", function(e){ if (!EMAIL) return; e.preventDefault(); openSheet(helloBody); });
   });
-  sendMail.addEventListener("click", function(e){ if (!EMAIL) return; e.preventDefault(); updateSend(); if (validate()) openSheet(message()); });
+  sendMail.addEventListener("click", function(e){ if (!EMAIL) return; e.preventDefault(); updateSend(); if (validate()) { openSheet(message()); fromForm = true; } });
+  [optGmail, optMail].forEach(function(o){ o.addEventListener("click", function(){ if (!fromForm) return; setTimeout(function(){ closeSheet(); finish("your email"); }, 600); }); });
   form.addEventListener("submit", function(e){ e.preventDefault(); updateSend(); if (stepAt < steps.length - 1) nextStep.click(); else send.click(); });
 })();
 </script>
@@ -3397,7 +3496,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       root.classList.toggle('acts-deck', deck);
       vp.scrollLeft = 0;
       vp.setAttribute('aria-label', deck ? 'Activities, swipe or use the arrow keys for more' : label);
-      if (!deck) { halt(); cards.forEach(function (c) { c.removeAttribute('aria-hidden'); ['visibility', 'translate', 'rotate', 'scale', 'zIndex', 'opacity'].forEach(function (k) { c.style[k] = ''; }); }); }
+      if (!deck) { halt(); cards.forEach(function (c) { c.removeAttribute('aria-hidden'); c.querySelector('.act-add').tabIndex = 0; ['visibility', 'translate', 'rotate', 'scale', 'zIndex', 'opacity'].forEach(function (k) { c.style[k] = ''; }); }); }
     }
     if (deck) paint();
     if (window.innerWidth !== wide) { wide = window.innerWidth; tall = window.innerHeight; slot = slotNow(); }   // not on every address bar show or hide
@@ -3429,6 +3528,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     else if (v > .35 || (dx > 60 && v > -.2)) dir = -1;
     deal(g.home + dir, -v * 1000 / throwDist());
   }
+  var skip = false;
+  vp.addEventListener('pointerdown', function () { skip = false; }, true);
+  vp.addEventListener('pointerup', function (e) { var c = e.target.closest('.act-card'); skip = !!(deck && drag && (drag.moved || (c && cards.indexOf(c) !== lap(target)))); }, true);
+  vp.addEventListener('click', function (e) { if (skip && e.detail) { e.preventDefault(); e.stopPropagation(); } skip = false; }, true);
   window.addEventListener('pointerup', drop);
   window.addEventListener('pointercancel', drop);
   vp.addEventListener('keydown', function (e) {
@@ -3452,7 +3555,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
     count.textContent = (c + 1) + ' / ' + n;
     prev.disabled = !deck && c === 0;
     var atEnd = !deck && vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 4;
-    if (deck) cards.forEach(function (el, i) { el.setAttribute('aria-hidden', i === c ? 'false' : 'true'); });
+    if (deck) cards.forEach(function (el, i) { el.setAttribute('aria-hidden', i === c ? 'false' : 'true'); el.querySelector('.act-add').tabIndex = i === c ? 0 : -1; });
     next.disabled = atEnd;
     fade.classList.toggle('is-end', atEnd);
   }
@@ -3603,6 +3706,7 @@ glide(.17, 0, [90, 19]); setTimeout(function () { if (!touched && !drag) glide(0
   document.addEventListener("click", function(e){
     var a = e.target.closest("a, button"); if (!a) return;
     var href = a.getAttribute("href") || "", method = null;
+    if (a.id === "done-wa") return; /* already counted when they pressed Send */
     if (a.id === "send-wa") return formSent("trip_form_whatsapp", a);
     if (a.id === "send-mail") return formSent("trip_form_email", a);
     if (a.closest("#mail-sheet")) { /* the enquiry was counted when this chooser opened */
@@ -3615,6 +3719,7 @@ glide(.17, 0, [90, 19]); setTimeout(function () { if (!touched && !drag) glide(0
       return track(a.getAttribute("aria-pressed") === "true" ? "add_to_trip" : "remove_from_trip",
         { item: onMap ? document.getElementById("pc-name").textContent : placeName(a.getAttribute("data-place")), item_kind: "place", source: onMap ? "map" : "place_card" });
     }
+    if (a.matches(".act-add")) return track(a.getAttribute("aria-pressed") === "true" ? "add_to_trip" : "remove_from_trip", { item: a.closest(".act-card").querySelector("h3").textContent, item_kind: "activity", source: "activity_card" });
     if (a.matches(".pin")) return track("map_place", { item: a.getAttribute("aria-label"), source: "pin" });
     if (a.matches(".feat-map")) return track("map_place", { item: placeName(a.getAttribute("data-place")), source: "place_card" });
     if (href.indexOf("wa.me/") > -1) method = "whatsapp";
