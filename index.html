@@ -1064,6 +1064,90 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   .trip-done:not([hidden]) img{animation:chip-in .6s var(--spring) both}
   .trip-done:not([hidden]) > :not(img){animation:pick-in .5s .12s var(--quint) both}
 }
+
+/* ===== One tap colour. Gold means "you can press this". Everything else is ink, white or quiet paper; maroon is only a background ===== */
+:root{--paper:#FAF6EE;--quiet:#EFE8DC}
+main :is(.meet,.gallery,.feat,.places,.review,.acts),form.stepped,#trip-form,.trip-toast,.feat-tiles{--maroon:var(--ink)}
+main :is(.meet,.gallery,.feat,.places,.review,.acts){color:var(--ink)}
+/* Buttons */
+.btn-maroon.btn-maroon,.act-card.act-card .act-add,.acts-arrow.acts-arrow.next,.own-add.own-add{background:var(--gold);color:#2B0A15;border-color:var(--gold)}
+.btn-maroon.btn-maroon:hover{box-shadow:0 12px 26px rgba(43,10,21,.2)}
+.btn-gold,.nav-links a.btn,.menu-btn{color:#2B0A15}
+.btn-line:hover{background:var(--ink);color:var(--white)}
+:is(.act-card.act-card .act-add,.feat .btn,.place-card .btn)[aria-pressed="true"]{background:var(--white);color:var(--ink);border-color:var(--ink)}
+/* Hero: the greeting steps back so the WhatsApp button is the only gold */
+.ha-word.ha-word span,.hero .sub{color:#FFF8EA}
+/* Moving names, badge, play buttons, gallery tabs */
+.band{color:#FFF8EA;border-block-color:transparent}
+.exp-badge.exp-badge{background:var(--white);border-color:var(--white)}
+.exp-badge .exp-tag{color:var(--white);border-color:var(--white)}
+.gallery-tabs button[aria-pressed="true"]{color:var(--white)}
+.gallery-grid .play{background:var(--gold);color:var(--ink)}
+/* Place names on the photos */
+.feat .feat-stage[style*="--tc"]{--tc:#fff !important;--ts:var(--ink) !important}
+/* Map: gold dots are the thing to tap */
+.sea-label{opacity:.6}
+/* Activity cards */
+.act-card.act-card{background:var(--white);color:var(--ink);box-shadow:0 14px 26px rgba(43,10,21,.13)}
+.act-card.act-card h3{color:var(--ink)}
+/* Review cards */
+.rev-card.rev-card{background:var(--white);color:var(--ink);box-shadow:0 14px 34px rgba(43,10,21,.12)}
+.rev-card.rev-card :is(h3,.ta-src b,.rev-who b,.rev-who small,.ta-more){color:var(--ink)}
+.rev-card.rev-card::before,.rev-card.rev-card::after{opacity:0}
+.rev-avatar.rev-avatar{background:var(--quiet);color:var(--ink)}
+.rev-dots i{background:rgba(43,10,21,.2)}
+/* How it works */
+.how h2,.contact h2,.footer-mark{color:#FFF8EA}
+.how-steps.how-steps li{background:var(--white);color:var(--ink);--maroon:var(--ink)}
+.ways a,.foot{border-color:rgba(255,255,255,.2)}
+.ways a small{color:#F3DFE4}
+/* Trip form: dark = chosen, gold = next */
+#trip-form .step-tabs button[aria-current],#trip-form .pill:has(input:checked) > span{background:var(--ink);color:var(--white)}
+#trip-form .step-tabs button.has:not([aria-current]){background:var(--quiet)}
+#trip-form .step-nav .btn.btn-maroon{border-color:var(--gold)}
+#trip-form :is(.step-next,.own-add).pressed{background-color:#E9A512}
+#trip-form :is(.step-tabs button:not([aria-current]),.pill:not(:has(:checked)) > span,.step-back,.trip-edit).pressed{background-color:var(--quiet)}
+#trip-form .own-list button{background:var(--ink);color:var(--white)}
+main .btn-line{border-color:var(--ink);color:var(--ink)}
+main .btn-line:hover{background:var(--ink);color:var(--white)}
+.rev-card.rev-card blockquote,.rev-card.rev-card blockquote p{color:var(--ink)}
+.band .row:nth-child(2) span{-webkit-text-stroke-color:rgba(255,248,234,.75)}
+.rev-card .rev-route li{color:var(--ink);border-color:rgba(43,10,21,.3)}
+.island{fill:#8D153A}
+
+/* ---- Version B: Damith's maroon stays as the lettering colour, warm cream stays, gold is still only for tapping ---- */
+:root{--paper:#FFF6E3;--quiet:#FBE9C6}
+main :is(.meet,.gallery,.feat,.places,.review,.acts),form.stepped,#trip-form,.trip-toast,.feat-tiles,.how-steps.how-steps li{--maroon:#8D153A}
+main .btn-line{border-color:#8D153A;color:#8D153A}
+main .btn-line:hover{background:#8D153A;color:#fff}
+.act-card.act-card h3,.rev-card.rev-card h3{color:#8D153A}
+.meet .lead{color:var(--ink)}
+.exp-badge .exp-tag{background:#8D153A}
+.feat .feat-stage[style*="--tc"]{--tc:#FFF8EA !important;--ts:#8D153A !important}
+#trip-form .step-tabs button[aria-current],#trip-form .pill:has(input:checked) > span,#trip-form .own-list button{background:#8D153A;color:#fff}
+.rev-avatar.rev-avatar{color:#8D153A}
+.rev-dots i{background:rgba(141,21,58,.22)}
+:is(.act-card.act-card .act-add,.feat .btn,.place-card .btn)[aria-pressed="true"]{color:#8D153A;border-color:#8D153A}
+.act-card.act-card{box-shadow:0 14px 26px rgba(107,15,43,.16)}
+
+/* Cards waiting behind the top one are warm sand, not grey */
+.acts-deck .act-card.act-card::before{background:#B9722A}
+/* Hero keeps its gold greeting: it belongs to the sunset. The line under it is cream */
+.ha-word.ha-word span{color:var(--gold)}
+/* Reviews keep Damith's maroon. Only the link is gold */
+.rev-card.rev-card{background:#8D153A;color:#FFF4DC;box-shadow:0 20px 44px rgba(107,15,43,.24)}
+.rev-card.rev-card :is(h3,.ta-src b,.rev-who b,.rev-who small,blockquote,blockquote p){color:#FFF8EA}
+.rev-card.rev-card.rev-card .rev-who .ta-more.ta-more{color:var(--gold)}
+.rev-card.rev-card::before,.rev-card.rev-card::after{opacity:1}
+.rev-avatar.rev-avatar{background:#FFF4DC;color:#8D153A}
+.rev-card .rev-route li{color:#FFF4DC;border-color:rgba(255,244,220,.45)}
+/* Phone: the trip form comes before the list of contact links */
+@media (max-width:899px){
+  .contact-grid > div:first-child{display:contents}
+  .contact-grid .ways{order:3}
+  .contact-grid{gap:0}
+  .contact-grid .ways{margin-top:2.4rem}
+}
 </style>
 </head>
 <body>
@@ -1268,6 +1352,145 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 
   <!-- ============ GALLERY ============ -->
   <!-- TRIP PHOTOS: images/trip-N.jpg, plus a small copy for the tiles at images/thumbs/trip-N.webp. Add a list item per photo with data-cat="guests", "places" or "food". VIDEOS: videos/video-N.mp4 with a still at images/video-N.jpg and images/thumbs/video-N.webp; use data-cat="video", class="is-video" and data-video on the img. The first one under each tab is shown large. Missing photos are skipped. -->
+  <section class="review" id="reviews" aria-labelledby="review-h">
+    <div class="wrap review-grid">
+      <div class="rev-side">
+        <h2 class="glide" id="review-h">What guests say</h2>
+        <p class="rev-lead">Travelled with Damith? A short review helps other travellers find him.</p>
+        <div class="rev-plat" data-ta>
+          <span class="rev-logo rev-ta" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
+          <div class="rev-plat-txt"><b>Tripadvisor</b><span>Read and write reviews</span></div>
+          <div class="rev-btns">
+            <a class="btn btn-maroon ta-link" href="https://www.tripadvisor.com/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read reviews <span class="sr">(opens in a new tab)</span></a>
+            <a class="btn btn-line ta-write" href="https://www.tripadvisor.co.uk/UserReview-g293962-d34865549-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Write a review <span class="sr">(opens in a new tab)</span></a>
+          </div>
+        </div>
+        <div class="rev-plat" data-g>
+          <span class="rev-logo rev-g" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span>
+          <div class="rev-plat-txt"><b>Google</b><span>Reviews on Google Maps</span></div>
+          <div class="rev-btns">
+            <a class="btn btn-maroon g-link" href="#" target="_blank" rel="noopener">Read reviews <span class="sr">(opens in a new tab)</span></a>
+            <a class="btn btn-line g-write" href="#" target="_blank" rel="noopener">Write a review <span class="sr">(opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="rev-carousel" role="region" aria-roledescription="carousel" aria-label="Guest reviews">
+        <div class="rev-track" tabindex="0">
+        <figure class="rev-card rev-slide rev-ta-card" aria-roledescription="slide" aria-label="1 of 7">
+          <div class="ta-head">
+            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
+            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
+          </div>
+          <h3>You only live once!</h3>
+          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
+            <p>We had a fantastic experience with Damith during our time in Sri Lanka. He is an excellent guide who is approachable, attentive, knowledgeable and caring. He always went the extra mile to make sure we were comfortable and had the best possible experience.</p>
+            <p>We would highly recommend Damith to anyone visiting Sri Lanka. Thank you for making our trip so memorable!</p>
+          </blockquote>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">TK</span>
+            <span><b>Tommy K</b><small>Couples · November 2026</small></span>
+            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
+          </figcaption>
+        </figure>
+        <figure class="rev-card rev-slide rev-short rev-ta-card" aria-roledescription="slide" aria-label="2 of 7">
+          <div class="ta-head">
+            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
+            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
+          </div>
+          <h3>Superb- would recommend</h3>
+          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
+            <p>Great service and solid communication, flexible on arrangements and very professional drivers.</p>
+          </blockquote>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">HR</span>
+            <span><b>hannah rigby</b><small>Friends · December 2026</small></span>
+            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
+          </figcaption>
+        </figure>
+        <figure class="rev-card rev-slide rev-short rev-ta-card" aria-roledescription="slide" aria-label="3 of 7">
+          <div class="ta-head">
+            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
+            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
+          </div>
+          <h3>Friendly singer</h3>
+          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
+            <p>Great driver, very friendly, reliable and professional…</p>
+          </blockquote>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">N</span>
+            <span><b>.Nir</b><small>Rhodes, Greece · Friends · December 2026</small></span>
+            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
+          </figcaption>
+        </figure>
+        <figure class="rev-card rev-slide rev-short rev-ta-card" aria-roledescription="slide" aria-label="4 of 7">
+          <div class="ta-head">
+            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
+            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
+          </div>
+          <h3>Traveling in Sri Lanka</h3>
+          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
+            <p>damith is very nice guy, took us very where we wanted!!</p>
+          </blockquote>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">GK</span>
+            <span><b>Gilad K</b><small>Friends · December 2026</small></span>
+            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
+          </figcaption>
+        </figure>
+        <figure class="rev-card rev-slide rev-short rev-ta-card" aria-roledescription="slide" aria-label="5 of 7">
+          <div class="ta-head">
+            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
+            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
+          </div>
+          <h3>Trust worthy for solo traveler</h3>
+          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
+            <p>I went on a ride and felt safe and sound to go around the city</p>
+          </blockquote>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">TF</span>
+            <span><b>Tiffi F</b><small>Friends · December 2026</small></span>
+            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
+          </figcaption>
+        </figure>
+        <figure class="rev-card rev-slide rev-ta-card" aria-roledescription="slide" aria-label="6 of 7">
+          <div class="ta-head">
+            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
+            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="4 of 5 bubbles"><i></i><i></i><i></i><i></i><i class="off"></i></span></span>
+          </div>
+          <h3>Punctual and Polite</h3>
+          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
+            <p>We had a wonderful experience with our cab driver during our Sri Lanka trip. He was extremely punctual, professional, polite, and friendly throughout the journey. The car was clean and comfortable, and he drove safely. He was always on time, very cooperative…</p>
+          </blockquote>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">TA</span>
+            <span><b>Tripadvisor traveller</b><small>Family · December 2026</small></span>
+            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
+          </figcaption>
+        </figure>
+        <figure class="rev-card rev-slide" aria-roledescription="slide" aria-label="7 of 7">
+          <svg class="rev-q" viewBox="0 0 48 40" aria-hidden="true"><path fill="currentColor" d="M0 40V24C0 10.5 6.3 2.5 19 0l2 5.4C13.6 7.6 10.2 12 10 18h9v22H0Zm27 0V24C27 10.5 33.3 2.5 46 0l2 5.4C40.6 7.6 37.2 12 37 18h9v22H27Z"/></svg>
+          <div class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></div>
+          <h3>Great driver for our week in Sri Lanka</h3>
+          <blockquote>
+            <p>Damith took us from Colombo to Sigiriya, then Ella and the Nine Arch Bridge, and down to the beach at Weligama. He was always flexible with our timings, including late pickups, and never once made us feel rushed. He even sorted an early morning whale watching trip for us, which was one of the highlights of the holiday.</p>
+          </blockquote>
+          <ul class="rev-route" aria-label="Their route"><li>Colombo</li><li>Sigiriya</li><li>Ella</li><li>Weligama</li></ul>
+          <figcaption class="rev-who">
+            <span class="rev-avatar" aria-hidden="true">GJ</span>
+            <span><b>Glenn and Maya</b><small>London, honeymoon · November 2026</small></span>
+          </figcaption>
+        </figure>
+        </div>
+        <div class="rev-nav">
+          <button class="rev-arrow rev-prev" type="button" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="rev-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="rev-arrow rev-next" type="button" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="rev-hint feat-hint" aria-hidden="true">Swipe<i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="gallery" id="gallery" aria-labelledby="gallery-h">
     <div class="wrap">
       <h2 class="glide" id="gallery-h">On the road</h2>
@@ -1691,144 +1914,6 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   </section>
 
   <!-- ============ REVIEWS ============ -->
-  <section class="review" id="reviews" aria-labelledby="review-h">
-    <div class="wrap review-grid">
-      <div class="rev-side">
-        <h2 class="glide" id="review-h">What guests say</h2>
-        <p class="rev-lead">Travelled with Damith? A short review helps other travellers find him.</p>
-        <div class="rev-plat" data-ta>
-          <span class="rev-logo rev-ta" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
-          <div class="rev-plat-txt"><b>Tripadvisor</b><span>Read and write reviews</span></div>
-          <div class="rev-btns">
-            <a class="btn btn-maroon ta-link" href="https://www.tripadvisor.com/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read reviews <span class="sr">(opens in a new tab)</span></a>
-            <a class="btn btn-line ta-write" href="https://www.tripadvisor.co.uk/UserReview-g293962-d34865549-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Write a review <span class="sr">(opens in a new tab)</span></a>
-          </div>
-        </div>
-        <div class="rev-plat" data-g>
-          <span class="rev-logo rev-g" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span>
-          <div class="rev-plat-txt"><b>Google</b><span>Reviews on Google Maps</span></div>
-          <div class="rev-btns">
-            <a class="btn btn-maroon g-link" href="#" target="_blank" rel="noopener">Read reviews <span class="sr">(opens in a new tab)</span></a>
-            <a class="btn btn-line g-write" href="#" target="_blank" rel="noopener">Write a review <span class="sr">(opens in a new tab)</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="rev-carousel" role="region" aria-roledescription="carousel" aria-label="Guest reviews">
-        <div class="rev-track" tabindex="0">
-        <figure class="rev-card rev-slide rev-ta-card" aria-roledescription="slide" aria-label="1 of 7">
-          <div class="ta-head">
-            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
-            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
-          </div>
-          <h3>You only live once!</h3>
-          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
-            <p>We had a fantastic experience with Damith during our time in Sri Lanka. He is an excellent guide who is approachable, attentive, knowledgeable and caring. He always went the extra mile to make sure we were comfortable and had the best possible experience.</p>
-            <p>We would highly recommend Damith to anyone visiting Sri Lanka. Thank you for making our trip so memorable!</p>
-          </blockquote>
-          <figcaption class="rev-who">
-            <span class="rev-avatar" aria-hidden="true">TK</span>
-            <span><b>Tommy K</b><small>Couples · November 2026</small></span>
-            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
-          </figcaption>
-        </figure>
-        <figure class="rev-card rev-slide rev-short rev-ta-card" aria-roledescription="slide" aria-label="2 of 7">
-          <div class="ta-head">
-            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
-            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
-          </div>
-          <h3>Superb- would recommend</h3>
-          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
-            <p>Great service and solid communication, flexible on arrangements and very professional drivers.</p>
-          </blockquote>
-          <figcaption class="rev-who">
-            <span class="rev-avatar" aria-hidden="true">HR</span>
-            <span><b>hannah rigby</b><small>Friends · December 2026</small></span>
-            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
-          </figcaption>
-        </figure>
-        <figure class="rev-card rev-slide rev-short rev-ta-card" aria-roledescription="slide" aria-label="3 of 7">
-          <div class="ta-head">
-            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
-            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
-          </div>
-          <h3>Friendly singer</h3>
-          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
-            <p>Great driver, very friendly, reliable and professional…</p>
-          </blockquote>
-          <figcaption class="rev-who">
-            <span class="rev-avatar" aria-hidden="true">N</span>
-            <span><b>.Nir</b><small>Rhodes, Greece · Friends · December 2026</small></span>
-            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
-          </figcaption>
-        </figure>
-        <figure class="rev-card rev-slide rev-short rev-ta-card" aria-roledescription="slide" aria-label="4 of 7">
-          <div class="ta-head">
-            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
-            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
-          </div>
-          <h3>Traveling in Sri Lanka</h3>
-          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
-            <p>damith is very nice guy, took us very where we wanted!!</p>
-          </blockquote>
-          <figcaption class="rev-who">
-            <span class="rev-avatar" aria-hidden="true">GK</span>
-            <span><b>Gilad K</b><small>Friends · December 2026</small></span>
-            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
-          </figcaption>
-        </figure>
-        <figure class="rev-card rev-slide rev-short rev-ta-card" aria-roledescription="slide" aria-label="5 of 7">
-          <div class="ta-head">
-            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
-            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="5 of 5 bubbles"><i></i><i></i><i></i><i></i><i></i></span></span>
-          </div>
-          <h3>Trust worthy for solo traveler</h3>
-          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
-            <p>I went on a ride and felt safe and sound to go around the city</p>
-          </blockquote>
-          <figcaption class="rev-who">
-            <span class="rev-avatar" aria-hidden="true">TF</span>
-            <span><b>Tiffi F</b><small>Friends · December 2026</small></span>
-            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
-          </figcaption>
-        </figure>
-        <figure class="rev-card rev-slide rev-ta-card" aria-roledescription="slide" aria-label="6 of 7">
-          <div class="ta-head">
-            <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
-            <span class="ta-src"><b>Tripadvisor</b><span class="ta-bubbles" role="img" aria-label="4 of 5 bubbles"><i></i><i></i><i></i><i></i><i class="off"></i></span></span>
-          </div>
-          <h3>Punctual and Polite</h3>
-          <blockquote cite="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html">
-            <p>We had a wonderful experience with our cab driver during our Sri Lanka trip. He was extremely punctual, professional, polite, and friendly throughout the journey. The car was clean and comfortable, and he drove safely. He was always on time, very cooperative…</p>
-          </blockquote>
-          <figcaption class="rev-who">
-            <span class="rev-avatar" aria-hidden="true">TA</span>
-            <span><b>Tripadvisor traveller</b><small>Family · December 2026</small></span>
-            <a class="ta-more ta-link" href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d34865549-Reviews-Travel_Singer_Sri_Lanka_Damith-Colombo_Western_Province.html" target="_blank" rel="noopener">Read on Tripadvisor <span class="sr">(opens in a new tab)</span></a>
-          </figcaption>
-        </figure>
-        <figure class="rev-card rev-slide" aria-roledescription="slide" aria-label="7 of 7">
-          <svg class="rev-q" viewBox="0 0 48 40" aria-hidden="true"><path fill="currentColor" d="M0 40V24C0 10.5 6.3 2.5 19 0l2 5.4C13.6 7.6 10.2 12 10 18h9v22H0Zm27 0V24C27 10.5 33.3 2.5 46 0l2 5.4C40.6 7.6 37.2 12 37 18h9v22H27Z"/></svg>
-          <div class="rev-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></div>
-          <h3>Great driver for our week in Sri Lanka</h3>
-          <blockquote>
-            <p>Damith took us from Colombo to Sigiriya, then Ella and the Nine Arch Bridge, and down to the beach at Weligama. He was always flexible with our timings, including late pickups, and never once made us feel rushed. He even sorted an early morning whale watching trip for us, which was one of the highlights of the holiday.</p>
-          </blockquote>
-          <ul class="rev-route" aria-label="Their route"><li>Colombo</li><li>Sigiriya</li><li>Ella</li><li>Weligama</li></ul>
-          <figcaption class="rev-who">
-            <span class="rev-avatar" aria-hidden="true">GJ</span>
-            <span><b>Glenn and Maya</b><small>London, honeymoon · November 2026</small></span>
-          </figcaption>
-        </figure>
-        </div>
-        <div class="rev-nav">
-          <button class="rev-arrow rev-prev" type="button" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="rev-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <button class="rev-arrow rev-next" type="button" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="rev-hint feat-hint" aria-hidden="true">Swipe<i></i><i></i><i></i></span>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ ACTIVITIES ============ -->
   <section class="acts" id="activities" aria-labelledby="acts-h">
