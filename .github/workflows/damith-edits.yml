@@ -1,0 +1,38 @@
+# When Damith saves in Pages CMS, put his changes into the page and republish.
+name: Damith's edits
+on:
+  push:
+    branches: [main]
+    paths: ["content/**", "images/new/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: damith-edits
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.3.0
+      - run: python .github/scripts/build_content.py
+      - name: Save and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html images/new images/thumbs
+          if git diff --cached --quiet; then echo "No change to the page."; exit 0; fi
+          git config user.name "Travel Singer updates"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the page with Damith's edits"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # GitHub doesn't rebuild the site after a workflow's own push, so ask it to.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

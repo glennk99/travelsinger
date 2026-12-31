@@ -890,6 +890,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
 @media (max-width:760px){.exp-badge{width:104px;height:104px;left:-4px;top:-14px}.exp-badge .exp-tag{font-size:.75rem}}
 @media (prefers-reduced-motion:reduce){.exp-badge{animation:none}}
 
+/* Damith's notice: shown in the hero and above the trip form, only when he switches it on */
+.notice{margin:0;max-width:34rem;box-sizing:border-box;padding:.7rem 1rem;border-radius:var(--r-md);background:var(--gold);color:var(--ink);font-weight:700;font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
+.hero .notice{align-self:flex-start;margin:0 0 1rem}
+#trip-form .notice{max-width:none;margin:0 0 1.2rem}
 /* Reviews: platform cards and a quote card */
 .review{overflow-x:clip} /* the carousel runs a few px past the edge; keep it from widening the page */
 @media (min-width:1101px){.review-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
@@ -1196,6 +1200,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   <div class="wrap hero-copy" id="hero-copy">
     <h1><span class="line sr"><span>Ayubowan!</span></span><span class="line"><span>I'm Damith.</span></span></h1>
     <p class="sub">Your private driver in Sri Lanka</p>
+    <!-- CMS:notice --><!-- /CMS:notice -->
     <div class="hero-ctas">
       <a class="btn btn-gold wa-link" href="https://wa.me/94771949981" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>WhatsApp me <span class="sr">(opens in a new tab)</span></a>
       <a class="btn btn-light email-link" data-email-link href="#contact">Email me</a>
@@ -1280,7 +1285,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         <li><button type="button" data-filter="video" aria-pressed="false">Videos<span class="n">3</span></button></li>
       </ul>
       <ul class="gallery-grid">
-        <li data-cat="places" style="--focus:50% 50%"><button type="button" aria-label="View photo: Sigiriya"><img src="images/thumbs/trip-37.webp" data-full="images/trip-37.jpg" alt="Sigiriya" loading="lazy" decoding="async"></button></li>
+        <li data-cat="places" style="--focus:50% 50%"><button type="button" aria-label="View photo: Sigiriya"><img src="images/thumbs/trip-37.webp" data-full="images/trip-37.jpg" alt="Sigiriya" loading="lazy" decoding="async"></button></li><!-- CMS:photos --><!-- /CMS:photos -->
         <li data-cat="car" style="--focus:50% 55%"><button type="button" aria-label="View photo: Damith's car, an air-conditioned Toyota Prius"><img src="images/thumbs/car-1.webp" data-full="images/car-1.jpg" alt="Damith's car, an air-conditioned Toyota Prius" loading="lazy" decoding="async"></button></li>
         <li data-cat="car" style="--focus:60% 50%"><button type="button" aria-label="View photo: The car in the tea country"><img src="images/thumbs/car-2.webp" data-full="images/car-2.jpg" alt="The car in the tea country" loading="lazy" decoding="async"></button></li>
         <li data-cat="places" style="--focus:50% 55%"><button type="button" aria-label="View photo: Hill country viewpoint"><img src="images/thumbs/trip-17.webp" data-full="images/trip-17.jpg" alt="Hill country viewpoint" loading="lazy" decoding="async"></button></li>
@@ -1714,7 +1719,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
         </div>
       </div>
       <div class="rev-carousel" role="region" aria-roledescription="carousel" aria-label="Guest reviews">
-        <div class="rev-track" tabindex="0">
+        <div class="rev-track" tabindex="0"><!-- CMS:reviews -->
         <figure class="rev-card rev-slide rev-ta-card" aria-roledescription="slide" aria-label="1 of 7">
           <div class="ta-head">
             <span class="ta-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/></svg></span>
@@ -1819,10 +1824,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
             <span><b>Glenn and Maya</b><small>London, honeymoon · November 2026</small></span>
           </figcaption>
         </figure>
-        </div>
+        <!-- /CMS:reviews --></div>
         <div class="rev-nav">
           <button class="rev-arrow rev-prev" type="button" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="rev-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="rev-dots" aria-hidden="true"><!-- CMS:dots --><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><!-- /CMS:dots --></div>
           <button class="rev-arrow rev-next" type="button" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <span class="rev-hint feat-hint" aria-hidden="true">Swipe<i></i><i></i><i></i></span>
         </div>
@@ -1889,6 +1894,7 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
       </div>
 
       <form id="trip-form" novalidate>
+        <!-- CMS:notice-form --><!-- /CMS:notice-form -->
         <h3 class="form-title">Plan your trip</h3>
         <ol class="step-tabs" hidden>
           <li><button type="button" data-step="0">When</button></li>
@@ -2085,6 +2091,10 @@ footer{background:var(--maroon-dk);color:var(--paper);padding:3.5rem 0 2rem;over
   /* Browsers that can run scroll-linked motion on the compositor get it in CSS; the rest use the JS loop */
   var sda = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) && !reduce;
   if (sda) root.classList.add("sda");
+  /* Damith's notice takes itself down the day after its end date, Sri Lanka time */
+  document.querySelectorAll(".notice[data-until]").forEach(function(n){
+    if (new Date(Date.now() + 198e5).toISOString().slice(0, 10) > n.dataset.until) n.remove();
+  });
   document.getElementById("year").textContent = new Date().getFullYear();
   /* Scroll-linked motion on the graphics thread: the browser plays it straight from the scroll position, so a busy page
      can't make it stutter. Returns null where it isn't supported and the script moves things instead */
